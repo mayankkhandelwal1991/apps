@@ -11,7 +11,7 @@ WHAT YOU CAN DO
 • English and Hindi
 
 SAFE AND PRIVATE
-• Log in with your mobile number (OTP), no password to remember
+• Sign in with your Google account, no new password to remember
 • Only your account can see your shop's data
 • No ads. We do not sell your data
 • Delete your account and all data at any time from Settings

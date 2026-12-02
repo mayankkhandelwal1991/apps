@@ -30,7 +30,8 @@ class SettingsViewModel(
     private val _delete = MutableStateFlow(DeleteUiState())
     val delete: StateFlow<DeleteUiState> = _delete.asStateFlow()
 
-    val phone: String get() = auth.currentPhone.orEmpty()
+    /** Mobile number or Google email the user is logged in with. */
+    val account: String get() = auth.currentAccount.orEmpty()
 
     fun saveLanguage(profile: ShopProfile, tag: String) {
         viewModelScope.launch { runCatching { profiles.saveProfile(profile.copy(language = tag)) } }

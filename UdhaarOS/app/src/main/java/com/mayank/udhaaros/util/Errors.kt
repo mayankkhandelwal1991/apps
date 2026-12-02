@@ -30,6 +30,7 @@ fun AuthError.toMessageRes(): Int = when (this) {
     AuthError.QUOTA -> R.string.auth_err_quota
     AuthError.NOT_CONFIGURED -> R.string.auth_err_not_configured
     AuthError.RECENT_LOGIN_REQUIRED -> R.string.auth_err_recent_login
+    AuthError.GOOGLE_FAILED -> R.string.auth_err_google
     AuthError.UNKNOWN -> R.string.error_generic
 }
 

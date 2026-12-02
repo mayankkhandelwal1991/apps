@@ -17,7 +17,7 @@ sealed interface OtpEvent {
     data class Failed(val error: AuthError) : OtpEvent
 }
 
-enum class AuthError { INVALID_PHONE, INVALID_CODE, CODE_EXPIRED, TOO_MANY_REQUESTS, NETWORK, QUOTA, NOT_CONFIGURED, RECENT_LOGIN_REQUIRED, UNKNOWN }
+enum class AuthError { INVALID_PHONE, INVALID_CODE, CODE_EXPIRED, TOO_MANY_REQUESTS, NETWORK, QUOTA, NOT_CONFIGURED, RECENT_LOGIN_REQUIRED, GOOGLE_FAILED, UNKNOWN }
 
 class AuthException(val error: AuthError, cause: Throwable? = null) : Exception(error.name, cause)
 
@@ -26,6 +26,14 @@ interface AuthRepository {
     val uid: Flow<String?>
     val currentUid: String?
     val currentPhone: String?
+    /** Email of a Google-signed-in user, else null. */
+    val currentEmail: String?
+    /** What the user logged in with (mobile number or Google email), for display. */
+    val currentAccount: String? get() = currentPhone ?: currentEmail
+    /** True when the current user signed in with Google (re-verify with Google, not OTP). */
+    val isGoogleUser: Boolean
+    suspend fun signInWithGoogle(idToken: String)
+    suspend fun reauthenticateWithGoogle(idToken: String)
     fun sendOtp(activity: Activity, e164Phone: String, resendToken: Any? = null): Flow<OtpEvent>
     suspend fun verifyOtp(verificationId: String, code: String)
     /** Confirms identity again (needed before account deletion). */

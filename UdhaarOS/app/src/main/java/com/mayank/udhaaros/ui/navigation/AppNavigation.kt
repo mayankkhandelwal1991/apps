@@ -41,6 +41,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
+import com.mayank.udhaaros.BuildConfig
 import com.mayank.udhaaros.R
 import com.mayank.udhaaros.domain.ShopProfile
 import com.mayank.udhaaros.domain.TxnType
@@ -113,7 +114,7 @@ fun UdhaarRoot() {
         is SessionState.NeedsProfile -> {
             val vm: ProfileViewModel = viewModel(key = "onboard-${s.uid}") { ProfileViewModel(c.profileRepository, s.uid, s.phone) }
             ProfileForm(
-                vm, s.phone, stringResource(R.string.profile_setup_title), stringResource(R.string.profile_setup_subtitle),
+                vm, c.authRepository.currentAccount ?: s.phone, stringResource(R.string.profile_setup_title), stringResource(R.string.profile_setup_subtitle),
                 stringResource(R.string.profile_finish), showLanguage = true, onSaved = {},
                 modifier = Modifier.testTag("onboarding"),
             )
@@ -133,7 +134,11 @@ private fun AuthFlow(introSeen: Boolean, onIntroDone: () -> Unit) {
         }
         composable(Routes.LOGIN) {
             val vm: LoginViewModel = viewModel { LoginViewModel(c.authRepository) }
-            LoginScreen(vm, onOpenTerms = { nav.navigate(Routes.legal("terms")) })
+            val google = !BuildConfig.PHONE_LOGIN_ENABLED
+            LoginScreen(
+                vm, onOpenTerms = { nav.navigate(Routes.legal("terms")) }, googleMode = google,
+                title = stringResource(if (google) R.string.login_google_title else R.string.login_title),
+            )
         }
         composable(Routes.LEGAL, arguments = listOf(navArgument("kind") { type = NavType.StringType })) { e ->
             Scaffold(topBar = { BackBar(stringResource(R.string.settings_terms)) { nav.popBackStack() } }) { p ->
@@ -267,7 +272,7 @@ private fun MainApp(profile: ShopProfile) {
                 }
                 composable(Routes.PROFILE_EDIT) {
                     val vm: ProfileViewModel = viewModel { ProfileViewModel(c.profileRepository, profile.uid, profile.phone, profile) }
-                    ProfileForm(vm, profile.phone, stringResource(R.string.settings_profile), null, stringResource(R.string.action_save), showLanguage = false, onSaved = { nav.popBackStack() })
+                    ProfileForm(vm, c.authRepository.currentAccount ?: profile.phone, stringResource(R.string.settings_profile), null, stringResource(R.string.action_save), showLanguage = false, onSaved = { nav.popBackStack() })
                 }
                 composable(Routes.LEGAL, arguments = listOf(navArgument("kind") { type = NavType.StringType })) { e ->
                     LegalScreen(e.arguments?.getString("kind") ?: "privacy")
@@ -288,8 +293,10 @@ private fun MainApp(profile: ShopProfile) {
                             nav.previousBackStackEntry?.savedStateHandle?.set("verified", true)
                             nav.popBackStack()
                         },
-                        title = stringResource(R.string.auth_err_recent_login),
+                        title = stringResource(if (c.authRepository.isGoogleUser) R.string.auth_reverify_google else R.string.auth_err_recent_login),
                         lockedPhone = c.authRepository.currentPhone ?: profile.phone,
+                        googleMode = c.authRepository.isGoogleUser,
+                        showTerms = false,
                     )
                 }
             }

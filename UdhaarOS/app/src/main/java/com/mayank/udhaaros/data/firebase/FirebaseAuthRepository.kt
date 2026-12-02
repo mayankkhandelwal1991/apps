@@ -7,6 +7,7 @@ import com.google.firebase.FirebaseTooManyRequestsException
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.FirebaseAuthInvalidCredentialsException
 import com.google.firebase.auth.FirebaseAuthRecentLoginRequiredException
+import com.google.firebase.auth.GoogleAuthProvider
 import com.google.firebase.auth.PhoneAuthCredential
 import com.google.firebase.auth.PhoneAuthOptions
 import com.google.firebase.auth.PhoneAuthProvider
@@ -21,7 +22,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.tasks.await
 import java.util.concurrent.TimeUnit
 
-/** Firebase phone-number (SMS OTP) authentication. No fake OTP paths exist here. */
+/** Firebase authentication: phone number (SMS OTP) or Google. No fake OTP paths exist here. */
 class FirebaseAuthRepository(private val auth: FirebaseAuth) : AuthRepository {
 
     override val uid: Flow<String?> = callbackFlow {
@@ -31,7 +32,27 @@ class FirebaseAuthRepository(private val auth: FirebaseAuth) : AuthRepository {
     }
 
     override val currentUid: String? get() = auth.currentUser?.uid
-    override val currentPhone: String? get() = auth.currentUser?.phoneNumber
+    override val currentPhone: String? get() = auth.currentUser?.phoneNumber?.takeIf { it.isNotBlank() }
+    override val currentEmail: String? get() = auth.currentUser?.email?.takeIf { it.isNotBlank() }
+    override val isGoogleUser: Boolean
+        get() = auth.currentUser?.providerData?.any { it.providerId == GoogleAuthProvider.PROVIDER_ID } == true
+
+    override suspend fun signInWithGoogle(idToken: String) {
+        try {
+            auth.signInWithCredential(GoogleAuthProvider.getCredential(idToken, null)).await()
+        } catch (e: Exception) {
+            throw AuthException(map(e), e)
+        }
+    }
+
+    override suspend fun reauthenticateWithGoogle(idToken: String) {
+        val user = auth.currentUser ?: throw AuthException(AuthError.UNKNOWN)
+        try {
+            user.reauthenticate(GoogleAuthProvider.getCredential(idToken, null)).await()
+        } catch (e: Exception) {
+            throw AuthException(map(e), e)
+        }
+    }
 
     override fun sendOtp(activity: Activity, e164Phone: String, resendToken: Any?): Flow<OtpEvent> = callbackFlow {
         val callbacks = object : PhoneAuthProvider.OnVerificationStateChangedCallbacks() {

@@ -45,6 +45,11 @@
     <string name="login_subtitle">नंबर की पुष्टि के लिए हम SMS से 6 अंकों का OTP भेजेंगे।</string>
     <string name="login_phone_label">मोबाइल नंबर</string>
     <string name="login_send_otp">OTP भेजें</string>
+    <string name="login_google_title">UdhaarOS में लॉग इन करें</string>
+    <string name="login_google_subtitle">अपने Google अकाउंट से लॉग इन करें। आपकी दुकान का डेटा सिर्फ़ आपके अकाउंट में रहता है।</string>
+    <string name="login_google_button">Google से जारी रखें</string>
+    <string name="auth_err_google">Google लॉग इन नहीं हो पाया। इंटरनेट जाँचें और फिर कोशिश करें।</string>
+    <string name="auth_reverify_google">आपकी सुरक्षा के लिए, कृपया Google से फिर से लॉग इन करें।</string>
     <string name="login_terms">आगे बढ़कर आप नियम व शर्तें और गोपनीयता नीति से सहमत होते हैं।</string>
     <string name="otp_title">OTP डालें</string>
     <string name="otp_subtitle">%1$s पर भेजा गया</string>
@@ -66,7 +71,7 @@
     <string name="profile_setup_subtitle">यह जानकारी ग्राहकों को भेजे गए रिमाइंडर में दिखेगी।</string>
     <string name="profile_owner_name">आपका नाम</string>
     <string name="profile_shop_name">दुकान का नाम</string>
-    <string name="profile_phone">रजिस्टर्ड मोबाइल</string>
+    <string name="profile_phone">लॉग इन अकाउंट</string>
     <string name="profile_finish">सेटअप पूरा करें</string>
 
     <!-- Navigation -->
@@ -209,7 +214,7 @@
     <string name="delete_title">खाता और डेटा हटाएँ</string>
     <string name="delete_body">इससे आपकी दुकान की जानकारी, सभी ग्राहक और सभी एंट्री हमारे सर्वर से हमेशा के लिए हट जाएँगी। इसे वापस नहीं लाया जा सकता। ज़रूरी जानकारी पहले नोट कर लें।</string>
     <string name="delete_type_confirm">पुष्टि के लिए DELETE लिखें</string>
-    <string name="delete_verify">OTP से पुष्टि करें और हटाएँ</string>
+    <string name="delete_verify">पहचान की पुष्टि करें और हटाएँ</string>
     <string name="delete_in_progress">आपका डेटा हटाया जा रहा है…</string>
     <string name="delete_done">आपका खाता और डेटा हटा दिया गया है।</string>
 

@@ -72,7 +72,7 @@ fun SettingsScreen(
         Row(Icons.Filled.Menu, stringResource(R.string.settings_terms), null, onTerms)
         Row(Icons.Filled.Info, stringResource(R.string.settings_about), stringResource(R.string.settings_version, BuildConfig.VERSION_NAME), null)
         HorizontalDivider()
-        Row(Icons.Filled.ExitToApp, stringResource(R.string.settings_logout), profile.phone, { confirmLogout = true }, Modifier.testTag("settings_logout"))
+        Row(Icons.Filled.ExitToApp, stringResource(R.string.settings_logout), vm.account.ifEmpty { profile.phone }, { confirmLogout = true }, Modifier.testTag("settings_logout"))
         Row(Icons.Filled.Delete, stringResource(R.string.settings_delete_account), null, onDeleteAccount, Modifier.testTag("settings_delete"), danger = true)
         Spacer(Modifier.height(24.dp))
     }

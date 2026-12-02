@@ -6,7 +6,7 @@ UdhaarOS ("the app") is a digital bookkeeping app for shop owners to record cust
 UdhaarOS is published on Google Play by its independent developer ("we"). Contact: see the developer email on the app's Google Play listing.
 
 2. Data you provide
-• Your mobile number — used only to log you in with a one-time password (OTP) through Firebase Authentication.
+• Your login details — your Google account's email address, name and profile picture link if you sign in with Google, or your mobile number if you log in with a one-time password (OTP). They are used only to log you in, through Firebase Authentication.
 • Your name and shop name — shown in the app and in reminder messages you choose to send.
 • Your customers' names, optional mobile numbers and optional addresses — entered by you to maintain your khata.
 • Ledger entries — amounts, notes, dates and times of credit given and payments received.

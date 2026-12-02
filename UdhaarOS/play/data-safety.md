@@ -7,7 +7,7 @@ Keep in sync with `app/src/main/assets/legal/privacy_*.txt` and the manifest.
 |---|---|
 | Privacy policy URL | https://mayankkhandelwal1991.github.io/apps/UdhaarOS/web/privacy.html |
 | Ads | **No** ads |
-| App access | Login required: give reviewers a Firebase Auth **test phone number + fixed OTP** (Firebase Console → Authentication → Phone → test numbers). No real SMS |
+| App access | Login required (Google sign-in). Choose *All or some functionality is restricted* and add the instruction: "Tap Continue with Google and sign in with any Google account. No invitation, code or payment is needed." |
 | Target audience | 18+ only. Not designed for children |
 | Content rating | Utility / productivity. No violence, gambling, user-to-user communication or UGC shared with others |
 | Financial features declaration | **None of**: lending, loans, payments, crypto, banking. Bookkeeping/ledger only (app does not move or hold money) |
@@ -20,8 +20,9 @@ Encrypted in transit: **Yes**. Users can request deletion: **Yes**. Data shared 
 
 | Data type | Collected | Purpose | Optional? |
 |---|---|---|---|
-| Personal info → Phone number | Yes | Account management (OTP login) | Required |
-| Personal info → Name (owner name, shop name, customer names) | Yes | App functionality | Required |
+| Personal info → Email address | Yes | Account management (Google sign-in) | Required |
+| Personal info → Phone number | Yes | Account management (OTP login, when enabled) and shop profile | Optional |
+| Personal info → Name (owner name, shop name, customer names; Google account name) | Yes | App functionality, Account management | Required |
 | Personal info → Address (customer address) | Yes | App functionality | Optional |
 | Personal info → Other info (customer mobile numbers) | Yes | App functionality | Optional |
 | Financial info → Other financial info (credit/payment entries, balances) | Yes | App functionality | Required |

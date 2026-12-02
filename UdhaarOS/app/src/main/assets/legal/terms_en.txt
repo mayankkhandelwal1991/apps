@@ -4,7 +4,7 @@ UdhaarOS — Terms and Conditions
 UdhaarOS is a bookkeeping tool that helps you record credit given to customers and payments received. It is not a bank, lender, wallet, payment processor or credit bureau.
 
 2. Your account
-You log in with your mobile number. Keep your phone secure. You are responsible for activity on your account.
+You log in with your Google account or your mobile number. Keep your account and phone secure. You are responsible for activity on your account.
 
 3. Your records
 You are responsible for the accuracy of entries you record. Entries are never silently changed: corrections are made with reversal entries so the history stays auditable. Balances shown are calculated from your entries and are for your record-keeping only; they are not a legal statement of debt.

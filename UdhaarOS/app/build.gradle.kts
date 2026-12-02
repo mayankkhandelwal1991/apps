@@ -22,6 +22,20 @@ if (hasGoogleServices) {
 val useEmulator = (findProperty("useFirebaseEmulator") as String?)?.toBoolean() ?: !hasGoogleServices
 val emulatorHost = (findProperty("firebaseEmulatorHost") as String?) ?: "10.0.2.2"
 
+// Google sign-in needs the project's OAuth *web* client ID (client_type 3), which
+// google-services.json contains once Google is enabled in Firebase Authentication.
+@Suppress("UNCHECKED_CAST")
+val googleWebClientId: String = if (!hasGoogleServices) "" else runCatching {
+    val json = groovy.json.JsonSlurper().parse(file("google-services.json")) as Map<String, Any?>
+    (json["client"] as List<Map<String, Any?>>)
+        .flatMap { (it["oauth_client"] as? List<Map<String, Any?>>).orEmpty() }
+        .firstOrNull { it["client_type"].toString() == "3" }?.get("client_id")?.toString().orEmpty()
+}.getOrDefault("")
+
+// Login method: phone OTP needs the Firebase Blaze plan for real SMS. Until it is
+// enabled, the app signs in with Google. Flip with -PphoneLogin=true.
+val phoneLoginEnabled = (findProperty("phoneLogin") as String?)?.toBoolean() ?: false
+
 // Release signing: keystore + passwords live OUTSIDE the repository.
 // Path: $UDHAAROS_SIGNING_PROPS or ~/keystores/udhaaros/keystore.properties
 // Keys: storeFile, storePassword, keyAlias, keyPassword
@@ -43,6 +57,8 @@ android {
         targetSdk = 36
         versionCode = 1
         versionName = "1.0.0"
+        buildConfigField("String", "GOOGLE_WEB_CLIENT_ID", "\"$googleWebClientId\"")
+        buildConfigField("boolean", "PHONE_LOGIN_ENABLED", phoneLoginEnabled.toString())
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables { useSupportLibrary = true }
     }
@@ -117,6 +133,9 @@ kotlin {
 tasks.matching { it.name in setOf("bundleRelease", "assembleRelease") }.configureEach {
     doFirst {
         check(hasGoogleServices) { "app/google-services.json is missing: release builds need the UdhaarOS Firebase project (see docs/FIREBASE_SETUP.md)." }
+        check(phoneLoginEnabled || googleWebClientId.isNotBlank()) {
+            "Google sign-in is not configured: enable Google in Firebase Authentication and download a fresh app/google-services.json."
+        }
         check(signingProps.getProperty("storeFile") != null || project.hasProperty("allowUnsignedRelease")) {
             "Release signing is not configured (${signingPropsFile.path}). See docs/RELEASE.md."
         }
@@ -145,6 +164,9 @@ dependencies {
     implementation(libs.firebase.crashlytics)
     implementation(libs.firebase.analytics)
     implementation(libs.kotlinx.coroutines.play.services)
+    implementation(libs.androidx.credentials)
+    implementation(libs.androidx.credentials.play.services)
+    implementation(libs.googleid)
 
     testImplementation(libs.junit)
     testImplementation(libs.kotlinx.coroutines.test)

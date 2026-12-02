@@ -44,6 +44,11 @@
     <!-- Login -->
     <string name="login_title">Log in with your mobile number</string>
     <string name="login_subtitle">We will send a 6-digit OTP by SMS to verify your number.</string>
+    <string name="login_google_title">Log in to UdhaarOS</string>
+    <string name="login_google_subtitle">Use your Google account. Your shop data stays private to your account.</string>
+    <string name="login_google_button">Continue with Google</string>
+    <string name="auth_err_google">Google sign-in did not work. Check your internet connection and try again.</string>
+    <string name="auth_reverify_google">For your security, please sign in with Google again.</string>
     <string name="login_phone_label">Mobile number</string>
     <string name="login_send_otp">Send OTP</string>
     <string name="login_terms">By continuing you agree to the Terms and Privacy Policy.</string>
@@ -67,7 +72,7 @@
     <string name="profile_setup_subtitle">This appears on reminders you send to customers.</string>
     <string name="profile_owner_name">Your name</string>
     <string name="profile_shop_name">Shop name</string>
-    <string name="profile_phone">Registered mobile</string>
+    <string name="profile_phone">Logged in as</string>
     <string name="profile_finish">Finish setup</string>
 
     <!-- Navigation -->
@@ -210,7 +215,7 @@
     <string name="delete_title">Delete account and data</string>
     <string name="delete_body">This permanently deletes your shop profile, all customers and all entries from our servers. This cannot be undone. Export or note anything you need first.</string>
     <string name="delete_type_confirm">Type DELETE to confirm</string>
-    <string name="delete_verify">Verify with OTP and delete</string>
+    <string name="delete_verify">Verify it\'s you and delete</string>
     <string name="delete_in_progress">Deleting your data…</string>
     <string name="delete_done">Your account and data have been deleted.</string>
 

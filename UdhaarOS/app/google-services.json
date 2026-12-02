@@ -12,7 +12,20 @@
           "package_name": "com.mayank.udhaaros"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "1075244418803-uupoacol2lb4u5r7hgv3brt4rb0kg1og.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.mayank.udhaaros",
+            "certificate_hash": "a9ee91c886e0f37746aa2abdc445773dd315ae4b"
+          }
+        },
+        {
+          "client_id": "1075244418803-velcn3ck670unfhhd8n9ue23knchqrja.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyBoVRbODeXmlnyvgKcPyAdPCPS02pZqaAs"
@@ -20,7 +33,12 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "1075244418803-velcn3ck670unfhhd8n9ue23knchqrja.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
         }
       }
     },
@@ -31,7 +49,20 @@
           "package_name": "com.mayank.udhaaros.debug"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "1075244418803-dalmfb6s2n8od51g29k6n95iaspci265.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.mayank.udhaaros.debug",
+            "certificate_hash": "65306943286c3c011bb293a1c670eb45497ed823"
+          }
+        },
+        {
+          "client_id": "1075244418803-velcn3ck670unfhhd8n9ue23knchqrja.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyBoVRbODeXmlnyvgKcPyAdPCPS02pZqaAs"
@@ -39,7 +70,12 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "1075244418803-velcn3ck670unfhhd8n9ue23knchqrja.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
         }
       }
     }

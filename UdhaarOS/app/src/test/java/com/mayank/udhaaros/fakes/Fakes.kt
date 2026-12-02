@@ -107,6 +107,17 @@ class FakeAuthRepository(uid: String? = null) : AuthRepository {
     override val uid: Flow<String?> = uidFlow
     override val currentUid: String? get() = uidFlow.value
     override val currentPhone: String? get() = "+919876543210"
+    override val currentEmail: String? get() = null
+    override val isGoogleUser: Boolean get() = false
+    var googleUid = "g1"
+    override suspend fun signInWithGoogle(idToken: String) {
+        if (idToken.isBlank()) throw AuthException(AuthError.GOOGLE_FAILED)
+        uidFlow.value = googleUid
+    }
+    override suspend fun reauthenticateWithGoogle(idToken: String) {
+        if (idToken.isBlank()) throw AuthException(AuthError.GOOGLE_FAILED)
+        reauthed = true
+    }
     override fun sendOtp(activity: Activity, e164Phone: String, resendToken: Any?): Flow<OtpEvent> = flowOf(nextOtpEvent)
     override suspend fun verifyOtp(verificationId: String, code: String) {
         if (code != validCode) throw AuthException(AuthError.INVALID_CODE)

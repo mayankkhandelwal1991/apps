@@ -76,8 +76,7 @@ class ScreenshotTest {
         assumeTrue(BuildConfig.USE_FIREBASE_EMULATOR)
         seed()
         for (lang in listOf("en", "hi")) {
-            inst.runOnMainSync { AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(lang)) }
-            Thread.sleep(1500)
+            setLocale(lang)
             ActivityScenario.launch(MainActivity::class.java).use { sc ->
                 // Android 13+ applies app locales asynchronously: make sure the UI is in [lang].
                 val home = if (lang == "hi") "होम" else "Home"
@@ -113,6 +112,22 @@ class ScreenshotTest {
                 shot("${lang}_6_reports")
             }
         }
-        inst.runOnMainSync { AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags("en")) }
+        setLocale("en")
+    }
+
+    /**
+     * On Android 13+ the per-app locale lives in the system LocaleManager; setting it from inside the
+     * test process can be overwritten by AppCompat's first-launch sync, so set it through the shell
+     * (same as Settings → App languages). Older versions use AppCompat's own storage.
+     */
+    private fun setLocale(lang: String) {
+        if (android.os.Build.VERSION.SDK_INT >= 33) {
+            val pkg = inst.targetContext.packageName
+            inst.uiAutomation.executeShellCommand("cmd locale set-app-locales $pkg --locales $lang")
+                .use { java.io.FileInputStream(it.fileDescriptor).readBytes() }
+        } else {
+            inst.runOnMainSync { AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(lang)) }
+        }
+        Thread.sleep(1500)
     }
 }

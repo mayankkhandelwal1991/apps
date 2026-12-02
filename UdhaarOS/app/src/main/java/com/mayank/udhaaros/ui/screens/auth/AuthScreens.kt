@@ -32,6 +32,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -49,6 +50,7 @@ import com.mayank.udhaaros.R
 import com.mayank.udhaaros.ui.components.PrimaryButton
 import com.mayank.udhaaros.ui.theme.LocalLedgerColors
 import com.mayank.udhaaros.util.AppLanguage
+import kotlinx.coroutines.launch
 
 @Composable
 fun LanguageToggle(modifier: Modifier = Modifier, onChanged: (String) -> Unit = {}) {
@@ -112,8 +114,8 @@ fun WelcomeScreen(onStart: () -> Unit) {
 }
 
 /**
- * Phone + OTP screen. In [reauthMode] it verifies the already signed-in
- * number (before account deletion) and calls [onVerified].
+ * Login screen: Google sign-in ([googleMode]) or phone + OTP. With a [lockedPhone] / in
+ * re-auth mode it verifies the already signed-in user (before account deletion) and calls [onVerified].
  */
 @Composable
 fun LoginScreen(
@@ -122,16 +124,42 @@ fun LoginScreen(
     onOpenTerms: () -> Unit = {},
     title: String = stringResource(R.string.login_title),
     lockedPhone: String? = null,
+    googleMode: Boolean = false,
+    showTerms: Boolean = true,
 ) {
     val s by vm.state.collectAsStateWithLifecycle()
     val activity = LocalActivity.current
+    val scope = rememberCoroutineScope()
     LaunchedEffect(lockedPhone) { lockedPhone?.let { vm.prefillPhone(it) } }
     LaunchedEffect(s.signedIn) { if (s.signedIn) onVerified() }
 
     Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).imePadding()) {
         BrandHeader()
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(24.dp)) {
-            if (s.step == LoginUiState.Step.PHONE) {
+            if (googleMode) {
+                Text(title, style = MaterialTheme.typography.headlineSmall)
+                Spacer(Modifier.height(6.dp))
+                Text(stringResource(R.string.login_google_subtitle), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Spacer(Modifier.height(24.dp))
+                PrimaryButton(
+                    stringResource(R.string.login_google_button),
+                    {
+                        activity?.let { a ->
+                            vm.onGoogleStarted()
+                            scope.launch { vm.onGoogleResult(GoogleSignIn.requestIdToken(a)) }
+                        }
+                    },
+                    Modifier.testTag("login_google"),
+                    loading = s.googleLoading,
+                )
+                ErrorText(s.errorRes)
+                if (showTerms) {
+                    Spacer(Modifier.height(12.dp))
+                    TextButton(onClick = onOpenTerms, modifier = Modifier.fillMaxWidth()) {
+                        Text(stringResource(R.string.login_terms), style = MaterialTheme.typography.bodySmall, textAlign = TextAlign.Center)
+                    }
+                }
+            } else if (s.step == LoginUiState.Step.PHONE) {
                 Text(title, style = MaterialTheme.typography.headlineSmall)
                 Spacer(Modifier.height(6.dp))
                 Text(stringResource(R.string.login_subtitle), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)

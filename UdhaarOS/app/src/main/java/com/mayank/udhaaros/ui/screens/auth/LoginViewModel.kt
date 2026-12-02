@@ -26,6 +26,7 @@ data class LoginUiState(
     val resendSeconds: Int = 0,
     val errorRes: Int? = null,
     val signedIn: Boolean = false,
+    val googleLoading: Boolean = false,
 ) {
     enum class Step { PHONE, CODE }
     val e164: String? get() = Validators.toE164India(phone)
@@ -84,6 +85,26 @@ class LoginViewModel(private val auth: AuthRepository, private val reauthMode: B
                 _state.update { it.copy(verifying = false, errorRes = e.error.toMessageRes()) }
             } catch (e: Exception) {
                 _state.update { it.copy(verifying = false, errorRes = e.toMessageRes()) }
+            }
+        }
+    }
+
+    /** Google sign-in: the screen shows the account picker and hands the result here. */
+    fun onGoogleStarted() = _state.update { it.copy(googleLoading = true, errorRes = null) }
+
+    fun onGoogleResult(result: GoogleTokenResult) {
+        when (result) {
+            GoogleTokenResult.Cancelled -> _state.update { it.copy(googleLoading = false) }
+            is GoogleTokenResult.Failed -> _state.update { it.copy(googleLoading = false, errorRes = result.error.toMessageRes()) }
+            is GoogleTokenResult.Token -> viewModelScope.launch {
+                try {
+                    if (reauthMode) auth.reauthenticateWithGoogle(result.idToken) else auth.signInWithGoogle(result.idToken)
+                    _state.update { it.copy(googleLoading = false, signedIn = true) }
+                } catch (e: AuthException) {
+                    _state.update { it.copy(googleLoading = false, errorRes = e.error.toMessageRes()) }
+                } catch (e: Exception) {
+                    _state.update { it.copy(googleLoading = false, errorRes = e.toMessageRes()) }
+                }
             }
         }
     }

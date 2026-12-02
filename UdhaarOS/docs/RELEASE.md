@@ -38,7 +38,10 @@ build can never point at emulators (`USE_FIREBASE_EMULATOR=false`).
 * `listing/<locale>/` title, short and full description (en-US, hi-IN), within Play's length limits.
 * `release-notes/<ver>.txt` (+ `.hi.txt`), max 500 characters.
 * `data-safety.md` answers for App content and Data safety. Keep it in sync with the in-app privacy policy.
-* `graphics/icon-512.png`, `graphics/feature-1024x500.png` (`scripts/make_feature_graphic.py`). Still needed: at least 2 phone screenshots (`scripts/screenshots.sh`).
+* `graphics/icon-512.png`, `graphics/feature-1024x500.png` (`scripts/make_feature_graphic.py`), `screenshots/en_*.png` + `hi_*.png` (`scripts/screenshots.sh`).
+* Upload listing texts + graphics for both languages (app must exist, same service account as above):
+  `python3 tools/play/listing.py --dry-run` (local checks) → `--validate-only` (Play checks, nothing changed) → no flag (commit).
+  `--texts-only` / `--images-only` limit what is replaced.
 * Public pages (GitHub Pages from https://github.com/mayankkhandelwal1991/apps, folder `web/`), generated from
   the in-app texts by `python3 scripts/make_legal_pages.py`. Re-run it and commit whenever the legal texts change:
   * Privacy policy: https://mayankkhandelwal1991.github.io/apps/UdhaarOS/web/privacy.html

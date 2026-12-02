@@ -48,6 +48,14 @@ Click **Create app**. The package name is fixed by the first bundle you upload (
 
 ## 5. Main store listing
 **Grow users → Store presence → Main store listing**
+**Option A: script** (once the service account from `docs/RELEASE.md` is set up): uploads EN + HI texts, icon,
+feature graphic and screenshots in one go.
+```bash
+python3 tools/play/listing.py --dry-run         # local checks only
+python3 tools/play/listing.py --validate-only   # Play checks it, nothing is changed
+python3 tools/play/listing.py                   # upload and commit
+```
+**Option B: by hand**
 * App name / Short description / Full description: copy from `play/listing/en-US/`
 * Upload the icon, feature graphic and screenshots from step 4
 * **Add translation → Hindi (hi-IN)**: copy from `play/listing/hi-IN/`, and upload the Hindi screenshots

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- PaisaTrack mark: wallet with a coral clasp and a small rising bar chart. Original artwork. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#FFFFFF" android:pathData="M35,36 H73 A7,7 0 0 1 80,43 V69 A7,7 0 0 1 73,76 H35 A7,7 0 0 1 28,69 V43 A7,7 0 0 1 35,36 Z" />
+    <path android:fillColor="#FF7A59" android:pathData="M66,49 H84 V63 H66 A4,4 0 0 1 62,59 V53 A4,4 0 0 1 66,49 Z" />
+    <path android:fillColor="#FFFFFF" android:pathData="M67.4,56 a2.6,2.6 0 1,0 5.2,0 a2.6,2.6 0 1,0 -5.2,0" />
+    <path android:fillColor="#2F3A9E" android:pathData="M35,58 H39 V69 H35 Z M42,52 H46 V69 H42 Z M49,45 H53 V69 H49 Z" />
+</vector>

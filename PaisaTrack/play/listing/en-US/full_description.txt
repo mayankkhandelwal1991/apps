@@ -1,0 +1,21 @@
+PaisaTrack is a simple expense manager and family budget planner made for Indian households. Note every rupee in seconds, set a monthly budget, and see exactly where your salary goes, in English or Hindi.
+
+No sign-up. No ads. No internet needed. Your data stays on your phone.
+
+WHAT YOU CAN DO
+• Add an expense or income in seconds: amount, category, paid by Cash, UPI, Card or Bank, date and a short note
+• Ready-made categories for Indian homes: groceries, food, travel & fuel, bills & recharge, rent, EMI & loans, health, education, shopping, family & gifts and more
+• Monthly budget: see how much is left and how much you can spend each day for the rest of the month
+• Category limits: get a clear orange / red warning when food or shopping goes over your limit
+• Family members: record who spent what (you, your spouse, children, parents) and see spending per person
+• History: every entry grouped by day, with search and expense / income filters
+• Reports: last 6 months of income vs expense, spending by category, by payment mode and by family member
+• Backup and restore: save a CSV file to Google Drive or your phone and restore it on a new phone. The same file opens in Excel or Google Sheets
+• English and Hindi, light and dark mode
+
+PRIVATE BY DESIGN
+• PaisaTrack has no internet permission, no account and no tracking
+• We never see your data. It is stored only in the app on your phone
+• Delete any entry at any time, or clear the app's storage to remove everything
+
+PaisaTrack is a record-keeping app. It does not lend money, hold money or make payments.

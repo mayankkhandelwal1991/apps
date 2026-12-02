@@ -1,0 +1,20 @@
+package com.mayank.paisatrack.util
+
+import java.time.LocalDate
+import java.time.YearMonth
+import java.time.format.DateTimeFormatter
+import java.util.Locale
+
+/** Date formatting in the app's current language (month names localise; digits stay Latin). */
+object Dates {
+    fun locale(): Locale = Locale.getDefault().let {
+        if (it.language == "hi") Locale.Builder().setLanguage("hi").setRegion("IN").setExtension('u', "nu-latn").build() else Locale("en", "IN")
+    }
+    private fun f(p: String) = DateTimeFormatter.ofPattern(p, locale())
+    fun date(d: LocalDate): String = d.format(f("d MMM yyyy"))
+    fun dayLabel(d: LocalDate): String = d.format(f("EEE, d MMM"))
+    fun month(m: YearMonth): String = m.format(f("MMMM yyyy"))
+    fun shortMonth(m: YearMonth): String = m.format(f("MMM"))
+    fun time(millis: Long, zone: java.time.ZoneId): String =
+        java.time.Instant.ofEpochMilli(millis).atZone(zone).format(f("h:mm a"))
+}

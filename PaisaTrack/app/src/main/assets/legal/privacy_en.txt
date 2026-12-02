@@ -1,0 +1,35 @@
+PaisaTrack Privacy Policy
+
+PaisaTrack is a personal expense and family budget app published on Google Play by an independent developer ("we"). This policy explains what happens to your information when you use PaisaTrack.
+
+1. Summary
+• PaisaTrack works fully offline. It has no internet permission and no account or sign-up.
+• Everything you enter stays on your phone. We never receive, see, sell or share your data.
+• There are no ads, no analytics and no tracking.
+
+2. What PaisaTrack stores on your phone
+• The expenses and income you add: amount, category, payment mode (cash, UPI, card, bank), date, optional note and optional family member name.
+• Your monthly budget and category limits.
+• Your settings: app language and the family member names you add.
+This data is stored in the app's private storage on your phone. Other apps cannot read it.
+
+3. Backups you choose to make
+• "Save backup" in Settings writes a CSV file to a place you pick (for example Google Drive or your phone's files). That file is under your control; anyone you share it with can read it.
+• Android's own device backup (your Google account backup or phone-to-phone transfer) may include PaisaTrack's data if you have turned it on. This backup is managed by Google and your phone, is encrypted, and is not accessible to us. You can turn it off in your phone's settings.
+
+4. Data we collect
+We collect no personal or financial data. PaisaTrack does not connect to the internet, so it cannot send anything to us or to third parties.
+
+5. Children
+PaisaTrack is meant for adults managing their household money. It is not directed at children under 13.
+
+6. Deleting your data
+• Delete single entries in the app (open an entry → Delete).
+• Delete everything by clearing the app's storage (Android Settings → Apps → PaisaTrack → Storage → Clear storage) or by uninstalling the app.
+• Delete backup files you saved yourself from the place you saved them.
+
+7. Changes
+If this policy changes, the new version will be shown in the app and on this page with a new date.
+
+8. Contact
+Questions about privacy: write to the developer email shown on the PaisaTrack Google Play listing.

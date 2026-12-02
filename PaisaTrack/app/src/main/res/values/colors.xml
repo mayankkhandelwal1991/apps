@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="brand_indigo">#2F3A9E</color>
+    <color name="brand_coral">#FF7A59</color>
+    <color name="window_bg">#F7F7FB</color>
+    <color name="ic_launcher_background">#2F3A9E</color>
+</resources>

@@ -1,0 +1,27 @@
+PaisaTrack Terms of Use
+
+By using PaisaTrack you agree to these terms.
+
+1. What PaisaTrack is
+• PaisaTrack is a record-keeping tool for your personal and family expenses, income and budgets.
+• It does not lend money, hold money, make payments or give financial, tax or investment advice.
+
+2. Your data and backups
+• Your entries are stored only on your phone. If the phone is lost, reset, or the app is uninstalled without a backup, the data cannot be recovered by us.
+• Keep regular backups with Settings → Save backup, and keep the backup files safe.
+
+3. Accuracy
+• Totals, budgets and reports are calculated from what you enter. Check important figures before relying on them.
+• PaisaTrack is provided "as is", without warranties. To the extent the law allows, the developer is not liable for losses arising from use of the app or from lost data.
+
+4. Fair use
+Do not copy, modify or redistribute the app, or use it for anything unlawful.
+
+5. Changes
+These terms may be updated; the current version is always in the app and on the PaisaTrack website.
+
+6. Law
+These terms are governed by the laws of India.
+
+7. Contact
+Write to the developer email shown on the PaisaTrack Google Play listing.

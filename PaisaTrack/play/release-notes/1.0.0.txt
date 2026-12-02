@@ -1,0 +1,8 @@
+First release of PaisaTrack:
+• Add expenses and income in seconds (Cash, UPI, Card, Bank)
+• Monthly budget with daily spending allowance
+• Category limits with warnings
+• Family members: see who spent what
+• History with search, 6-month reports
+• CSV backup and restore
+• English and Hindi, fully offline, no sign-up

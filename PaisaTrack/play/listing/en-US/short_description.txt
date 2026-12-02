@@ -1,0 +1,1 @@
+Simple offline expense tracker & family budget in English and Hindi. No sign-up.

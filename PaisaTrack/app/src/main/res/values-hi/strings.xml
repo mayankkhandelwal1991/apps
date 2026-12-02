@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="legal_last_updated">अंतिम अपडेट: 2 दिसंबर 2026</string>
+
+    <string name="welcome_tagline">जानिए आपका पैसा कहाँ जाता है</string>
+    <string name="welcome_title">परिवार का पूरा हिसाब, एक आसान किताब में</string>
+    <string name="welcome_point_1">हर खर्च और आमदनी सेकंडों में लिखें</string>
+    <string name="welcome_point_2">महीने का बजट बनाएँ और देखें रोज़ कितना खर्च कर सकते हैं</string>
+    <string name="welcome_point_3">परिवार के हर सदस्य का खर्च अलग देखें</string>
+    <string name="welcome_point_4">कोई साइन-अप नहीं। सब कुछ आपके फ़ोन में ही रहता है।</string>
+    <string name="welcome_privacy">PaisaTrack बिना इंटरनेट चलता है और आपका डेटा कहीं अपलोड नहीं करता। फ़ोन बदलते समय सेटिंग्स से बैकअप फ़ाइल बना लें।</string>
+    <string name="welcome_start">शुरू करें</string>
+    <string name="language_label">भाषा / Language</string>
+
+    <string name="tab_home">होम</string>
+    <string name="tab_history">हिसाब</string>
+    <string name="tab_budget">बजट</string>
+    <string name="tab_reports">रिपोर्ट</string>
+    <string name="tab_settings">सेटिंग्स</string>
+
+    <string name="action_add_expense">खर्च जोड़ें</string>
+    <string name="action_add_income">आमदनी जोड़ें</string>
+    <string name="action_back">वापस</string>
+    <string name="action_cancel">रद्द करें</string>
+    <string name="action_delete">मिटाएँ</string>
+    <string name="action_ok">ठीक है</string>
+    <string name="action_remove">हटाएँ</string>
+    <string name="action_rename">नाम बदलें</string>
+    <string name="action_save">सेव करें</string>
+    <string name="action_see_all">सभी देखें</string>
+    <string name="month_previous">पिछला महीना</string>
+    <string name="month_next">अगला महीना</string>
+
+    <string name="home_spent">इस महीने खर्च</string>
+    <string name="home_income">आमदनी</string>
+    <string name="home_balance">बचत</string>
+    <string name="home_budget">महीने का बजट</string>
+    <string name="home_set_budget">बजट बनाएँ</string>
+    <string name="home_view_budget">बजट देखें</string>
+    <string name="home_where_money_went">पैसा कहाँ गया</string>
+    <string name="home_recent">हाल की एंट्री</string>
+    <string name="home_empty_title">अपना पहला खर्च जोड़ें</string>
+    <string name="home_empty_month_title">इस महीने कुछ नहीं जोड़ा गया</string>
+    <string name="home_empty_body">जब भी खर्च करें, \"खर्च जोड़ें\" दबाएँ। बस पाँच सेकंड लगते हैं।</string>
+
+    <string name="budget_title">बजट · %1$s</string>
+    <string name="budget_monthly">महीने का बजट</string>
+    <string name="budget_not_set">नहीं बना</string>
+    <string name="budget_tap_to_set">टैप करके तय करें कि इस महीने कितना खर्च करना है।</string>
+    <string name="budget_spent_so_far">अब तक खर्च: %1$s</string>
+    <string name="budget_used_of">%2$s में से %1$s</string>
+    <string name="budget_left">%1$s बाकी</string>
+    <string name="budget_left_of">%2$s में से %1$s बाकी</string>
+    <string name="budget_over_by">बजट से %1$s ज़्यादा</string>
+    <string name="budget_per_day">अगले %2$d दिन तक रोज़ %1$s खर्च कर सकते हैं</string>
+    <string name="budget_by_category">कैटेगरी की सीमा</string>
+    <string name="budget_by_category_hint">ज़रूरी नहीं। किसी कैटेगरी पर टैप करके महीने की सीमा तय करें।</string>
+    <string name="budget_no_limit">कोई सीमा नहीं · टैप करें</string>
+    <string name="budget_dialog_hint">महीने की रकम। सीमा हटाने के लिए खाली छोड़ें।</string>
+
+    <string name="entry_new_title">नई एंट्री</string>
+    <string name="entry_edit_title">एंट्री बदलें</string>
+    <string name="entry_amount">रकम</string>
+    <string name="entry_category">कैटेगरी</string>
+    <string name="entry_mode">भुगतान का तरीका</string>
+    <string name="entry_spent_by">किसने खर्च किया</string>
+    <string name="entry_earned_by">किसने कमाया</string>
+    <string name="entry_today">आज</string>
+    <string name="entry_note">टिप्पणी (वैकल्पिक)</string>
+    <string name="entry_save_expense">खर्च सेव करें</string>
+    <string name="entry_save_income">आमदनी सेव करें</string>
+    <string name="entry_delete_title">यह एंट्री मिटाएँ?</string>
+    <string name="entry_delete_body">यह आपके हिसाब, बजट और रिपोर्ट से हट जाएगी।</string>
+    <string name="error_amount">₹0.01 से ₹1,00,00,000 के बीच रकम लिखें</string>
+    <string name="error_category">कैटेगरी चुनें</string>
+    <string name="error_future_date">तारीख आगे की नहीं हो सकती</string>
+
+    <string name="filter_all">सभी</string>
+    <string name="filter_expense">खर्च</string>
+    <string name="filter_income">आमदनी</string>
+    <string name="history_search">टिप्पणी, कैटेगरी, नाम खोजें</string>
+    <string name="history_empty_title">कोई एंट्री नहीं</string>
+    <string name="history_empty_body">इस महीने जोड़ी गई एंट्री यहाँ दिखेंगी।</string>
+    <string name="history_no_match">खोज से कोई एंट्री नहीं मिली।</string>
+
+    <string name="reports_spent">खर्च</string>
+    <string name="reports_six_months">पिछले 6 महीने</string>
+    <string name="reports_expense_by_category">कैटेगरी के हिसाब से खर्च</string>
+    <string name="reports_income_by_category">कैटेगरी के हिसाब से आमदनी</string>
+    <string name="reports_by_mode">भुगतान के तरीके से खर्च</string>
+    <string name="reports_by_member">परिवार के सदस्य के हिसाब से खर्च</string>
+    <string name="reports_empty_title">इस महीने कोई खर्च नहीं</string>
+    <string name="reports_empty_body">खर्च जोड़ें और देखें पैसा कहाँ जाता है।</string>
+
+    <string name="settings_family">परिवार के सदस्य</string>
+    <string name="settings_family_hint">किसने क्या खर्च किया, यह लिखने के लिए सदस्य जोड़ें। ज़रूरी नहीं।</string>
+    <string name="settings_add_member">सदस्य जोड़ें</string>
+    <string name="settings_member_name">नाम</string>
+    <string name="settings_member_invalid">24 अक्षरों तक का नया नाम लिखें</string>
+    <string name="settings_remove_member_title">%1$s को हटाएँ?</string>
+    <string name="settings_remove_member_body">उनकी एंट्री बनी रहेंगी और \"मैं\" के नाम दिखेंगी।</string>
+    <string name="settings_backup">बैकअप</string>
+    <string name="settings_backup_hint">आपका डेटा सिर्फ़ इसी फ़ोन में है। बैकअप फ़ाइल (CSV, Excel या Google Sheets में खुलती है) Google Drive या फ़ाइलों में सेव करें और नए फ़ोन पर रीस्टोर करें।</string>
+    <string name="settings_export">बैकअप सेव करें</string>
+    <string name="settings_import">रीस्टोर</string>
+    <string name="settings_exported">%1$d एंट्री का बैकअप सेव हुआ</string>
+    <string name="settings_imported">%1$d एंट्री रीस्टोर हुईं (%2$d लाइनें छोड़ी गईं)</string>
+    <string name="settings_import_failed">यह PaisaTrack की बैकअप फ़ाइल नहीं है</string>
+    <string name="settings_file_error">फ़ाइल पढ़ी या लिखी नहीं जा सकी</string>
+    <string name="settings_restore_title">यह बैकअप रीस्टोर करें?</string>
+    <string name="settings_restore_body">इस फ़ोन की सभी एंट्री और बजट फ़ाइल वाली एंट्री से बदल जाएँगे।</string>
+    <string name="settings_restore_confirm">बदलें और रीस्टोर करें</string>
+    <string name="settings_about">जानकारी</string>
+    <string name="settings_privacy">प्राइवेसी पॉलिसी</string>
+    <string name="settings_terms">उपयोग की शर्तें</string>
+    <string name="settings_version">वर्शन %1$s</string>
+
+    <string name="member_me">मैं</string>
+    <string name="mode_cash">नकद</string>
+    <string name="mode_upi">UPI</string>
+    <string name="mode_card">कार्ड</string>
+    <string name="mode_bank">बैंक</string>
+
+    <string name="cat_food">खाना-पीना</string>
+    <string name="cat_grocery">राशन</string>
+    <string name="cat_transport">यात्रा और पेट्रोल</string>
+    <string name="cat_bills">बिल और रिचार्ज</string>
+    <string name="cat_rent">किराया और घर</string>
+    <string name="cat_shopping">खरीदारी</string>
+    <string name="cat_health">दवा और इलाज</string>
+    <string name="cat_education">पढ़ाई</string>
+    <string name="cat_emi">EMI और लोन</string>
+    <string name="cat_fun">मनोरंजन</string>
+    <string name="cat_family">परिवार और तोहफ़े</string>
+    <string name="cat_other_expense">अन्य</string>
+    <string name="cat_salary">सैलरी</string>
+    <string name="cat_business">कारोबार</string>
+    <string name="cat_interest">ब्याज</string>
+    <string name="cat_gift_in">मिला तोहफ़ा</string>
+    <string name="cat_other_income">अन्य आमदनी</string>
+</resources>

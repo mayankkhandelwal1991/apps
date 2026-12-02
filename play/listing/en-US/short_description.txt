@@ -1,0 +1,1 @@
+Record customer udhaar and payments, see balances and send WhatsApp reminders.

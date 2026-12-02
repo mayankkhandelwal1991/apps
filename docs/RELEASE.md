@@ -28,8 +28,19 @@ build can never point at emulators (`USE_FIREBASE_EMULATOR=false`).
 
 ## Publish
 1. First upload of a new app must be done in **Play Console** (Internal testing → Create release).
-2. Later uploads: `python3 tools/play/publish.py <aab> --notes play/release-notes/<ver>.txt --track internal`
+2. Later uploads (deps once: `python3 -m pip install --user -r tools/play/requirements.txt`):
+   `python3 tools/play/publish.py <aab> --notes play/release-notes/<ver>.txt --notes-hi play/release-notes/<ver>.hi.txt --track internal`
    (service account in `~/keystores/udhaaros/play-publisher.json`, invited with release rights for UdhaarOS only).
+   The script refuses the production track.
 3. Promote internal → closed → production in Play Console after testing. Production only with owner approval.
 
-Store listing text, data-safety answers and policy notes: `play/`.
+## Play Console content (`play/`)
+* `listing/<locale>/` title, short and full description (en-US, hi-IN), within Play's length limits.
+* `release-notes/<ver>.txt` (+ `.hi.txt`), max 500 characters.
+* `data-safety.md` answers for App content and Data safety. Keep it in sync with the in-app privacy policy.
+* `graphics/icon-512.png`. Still needed: feature graphic 1024×500 and at least 2 phone screenshots (`scripts/screenshots.sh`).
+* Public pages (GitHub Pages from https://github.com/mayankkhandelwal1991/apps, folder `web/`), generated from
+  the in-app texts by `python3 scripts/make_legal_pages.py`. Re-run it and commit whenever the legal texts change:
+  * Privacy policy: https://mayankkhandelwal1991.github.io/apps/UdhaarOS/web/privacy.html
+  * Account deletion: https://mayankkhandelwal1991.github.io/apps/UdhaarOS/web/delete-account.html
+  * Terms: https://mayankkhandelwal1991.github.io/apps/UdhaarOS/web/terms.html

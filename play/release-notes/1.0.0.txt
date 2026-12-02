@@ -1,0 +1,1 @@
+First release of UdhaarOS: record customer credit and payments, see balances, share WhatsApp reminders, daily and monthly reports. Works offline, in English and Hindi.

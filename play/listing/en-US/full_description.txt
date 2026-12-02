@@ -1,0 +1,20 @@
+UdhaarOS is a simple, reliable digital khata for kirana stores and small shops. Record the credit (udhaar) you give and the payments you receive, and always know who owes you how much.
+
+WHAT YOU CAN DO
+• Add customers with name, mobile number and address
+• Record credit given and payments received in seconds, with a note and date
+• See every customer's balance and full history
+• Fix a mistake safely: entries are never silently edited or deleted, a correction is added instead, so your history stays trustworthy
+• Share a polite payment reminder on WhatsApp, which you review and send yourself
+• Daily and monthly reports: credit given, payments received, outstanding balance
+• Works offline: entries are saved on your phone and sync when you are back online
+• English and Hindi
+
+SAFE AND PRIVATE
+• Log in with your mobile number (OTP), no password to remember
+• Only your account can see your shop's data
+• No ads. We do not sell your data
+• Delete your account and all data at any time from Settings
+
+PLEASE NOTE
+UdhaarOS is a bookkeeping app. It does not lend money, hold money or process payments.

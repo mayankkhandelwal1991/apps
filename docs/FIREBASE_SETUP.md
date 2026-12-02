@@ -30,7 +30,7 @@ firebase deploy --only firestore:rules,firestore:indexes --project $PROJECT
 6. Recommended: **App Check** with Play Integrity, then enforce for Firestore after monitoring.
 
 ## Decision: is `google-services.json` committed?
-Yes, in this private repository. It contains only client identifiers (project id, app id, API key) that
+Yes, even though the repository (github.com/mayankkhandelwal1991/apps) is **public**. It contains only client identifiers (project id, app id, API key) that
 ship inside every APK anyway; security is enforced by Firestore rules, API-key restrictions and App Check.
 Committing it makes builds reproducible. It must never be confused with a **service-account key** — those
 are gitignored and kept in `~/keystores/udhaaros/`.

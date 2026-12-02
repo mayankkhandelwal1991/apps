@@ -1,5 +1,17 @@
 # Firebase setup (UdhaarOS project — independent of kidsQuiz)
 
+## Current state (2 Dec 2026)
+| | |
+|---|---|
+| Project | `udhaaros-mk` (owner mayankkhandelwal1991@gmail.com), alias `prod` in `.firebaserc` |
+| Apps | `com.mayank.udhaaros` (1:1075244418803:android:c8bc62f3d370707269d986), `com.mayank.udhaaros.debug` (…:8452312f5c646f4369d986) |
+| Fingerprints added | upload key SHA-1/256 (release app), debug key SHA-1/256 (debug app) |
+| Firestore | `(default)` in `asia-south1`, rules + indexes deployed |
+| `app/google-services.json` | both apps, committed |
+| **TODO (owner)** | Blaze plan · Authentication → Get started → Phone · test number `+91 99999 00001`/`123456` · Play App Signing SHA-1/256 · API-key restriction (after the Play SHA) |
+
+Deploy rule changes: `firebase deploy --only firestore:rules,firestore:indexes --project prod`
+
 ## One-time, by the account owner
 ```bash
 firebase login                       # opens the browser; use your Google account

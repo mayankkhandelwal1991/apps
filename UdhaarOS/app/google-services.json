@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "1075244418803",
+    "project_id": "udhaaros-mk",
+    "storage_bucket": "udhaaros-mk.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1075244418803:android:c8bc62f3d370707269d986",
+        "android_client_info": {
+          "package_name": "com.mayank.udhaaros"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBoVRbODeXmlnyvgKcPyAdPCPS02pZqaAs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1075244418803:android:8452312f5c646f4369d986",
+        "android_client_info": {
+          "package_name": "com.mayank.udhaaros.debug"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBoVRbODeXmlnyvgKcPyAdPCPS02pZqaAs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

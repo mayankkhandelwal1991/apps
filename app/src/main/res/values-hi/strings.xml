@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_tagline">आपकी दुकान का डिजिटल खाता</string>
+
+    <!-- Common -->
+    <string name="action_save">सेव करें</string>
+    <string name="action_cancel">रद्द करें</string>
+    <string name="action_retry">फिर से कोशिश करें</string>
+    <string name="action_delete">हटाएँ</string>
+    <string name="action_edit">बदलें</string>
+    <string name="action_back">वापस</string>
+    <string name="action_close">बंद करें</string>
+    <string name="action_continue">आगे बढ़ें</string>
+    <string name="action_done">हो गया</string>
+    <string name="action_search">खोजें</string>
+    <string name="action_clear">साफ़ करें</string>
+    <string name="loading">लोड हो रहा है…</string>
+    <string name="error_generic">कुछ गड़बड़ हो गई। कृपया फिर से कोशिश करें।</string>
+    <string name="error_network">इंटरनेट कनेक्शन नहीं है। नेटवर्क जाँचें और फिर से कोशिश करें।</string>
+    <string name="error_permission">आपको इस डेटा की अनुमति नहीं है।</string>
+    <string name="offline_banner">आप ऑफ़लाइन हैं। एंट्री इस फ़ोन में सेव हैं और इंटरनेट आने पर अपने-आप सिंक हो जाएँगी।</string>
+    <string name="saved_offline">इस फ़ोन में सेव हो गया। इंटरनेट आने पर सिंक हो जाएगा।</string>
+    <string name="saved">सेव हो गया</string>
+
+    <!-- Validation -->
+    <string name="val_required">यह जानकारी ज़रूरी है</string>
+    <string name="val_too_long">बहुत लंबा है</string>
+    <string name="val_phone">सही 10 अंकों का मोबाइल नंबर डालें</string>
+    <string name="val_amount">₹0.01 से ₹1,00,00,000 के बीच राशि डालें</string>
+    <string name="val_future_date">तारीख और समय भविष्य का नहीं हो सकता</string>
+    <string name="val_customer">ग्राहक चुनें</string>
+
+    <!-- Welcome -->
+    <string name="welcome_title">आपकी दुकान का उधार, व्यवस्थित</string>
+    <string name="welcome_point_1">सेकंडों में उधार और भुगतान दर्ज करें</string>
+    <string name="welcome_point_2">हर ग्राहक का बकाया एक नज़र में देखें</string>
+    <string name="welcome_point_3">WhatsApp पर विनम्र रिमाइंडर भेजें</string>
+    <string name="welcome_point_4">ऑफ़लाइन भी चलता है। आपका डेटा सिर्फ़ आपकी दुकान के लिए।</string>
+    <string name="welcome_cta">शुरू करें</string>
+    <string name="welcome_language">भाषा / Language</string>
+    <string name="welcome_disclaimer">UdhaarOS एक हिसाब-किताब ऐप है। यह पैसे उधार नहीं देता, पैसे नहीं रखता और भुगतान प्रोसेस नहीं करता।</string>
+
+    <!-- Login -->
+    <string name="login_title">अपने मोबाइल नंबर से लॉग इन करें</string>
+    <string name="login_subtitle">नंबर की पुष्टि के लिए हम SMS से 6 अंकों का OTP भेजेंगे।</string>
+    <string name="login_phone_label">मोबाइल नंबर</string>
+    <string name="login_send_otp">OTP भेजें</string>
+    <string name="login_terms">आगे बढ़कर आप नियम व शर्तें और गोपनीयता नीति से सहमत होते हैं।</string>
+    <string name="otp_title">OTP डालें</string>
+    <string name="otp_subtitle">%1$s पर भेजा गया</string>
+    <string name="otp_label">6 अंकों का OTP</string>
+    <string name="otp_verify">पुष्टि करें और आगे बढ़ें</string>
+    <string name="otp_resend">OTP दोबारा भेजें</string>
+    <string name="otp_resend_in">%1$d सेकंड में OTP दोबारा भेजें</string>
+    <string name="otp_change_number">नंबर बदलें</string>
+    <string name="auth_err_invalid_phone">यह मोबाइल नंबर सही नहीं है।</string>
+    <string name="auth_err_invalid_code">OTP गलत है। जाँचकर फिर से डालें।</string>
+    <string name="auth_err_expired">यह OTP समाप्त हो गया है। नया OTP मँगाएँ।</string>
+    <string name="auth_err_too_many">बहुत ज़्यादा कोशिशें हुईं। थोड़ी देर बाद फिर कोशिश करें।</string>
+    <string name="auth_err_quota">अभी SMS की सीमा पूरी हो गई है। बाद में कोशिश करें।</string>
+    <string name="auth_err_not_configured">फ़ोन लॉग इन अभी उपलब्ध नहीं है। बाद में कोशिश करें।</string>
+    <string name="auth_err_recent_login">आपकी सुरक्षा के लिए, कृपया अपना नंबर फिर से सत्यापित करें।</string>
+
+    <!-- Onboarding profile -->
+    <string name="profile_setup_title">अपनी दुकान सेट करें</string>
+    <string name="profile_setup_subtitle">यह जानकारी ग्राहकों को भेजे गए रिमाइंडर में दिखेगी।</string>
+    <string name="profile_owner_name">आपका नाम</string>
+    <string name="profile_shop_name">दुकान का नाम</string>
+    <string name="profile_phone">रजिस्टर्ड मोबाइल</string>
+    <string name="profile_finish">सेटअप पूरा करें</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">होम</string>
+    <string name="nav_customers">ग्राहक</string>
+    <string name="nav_reports">रिपोर्ट</string>
+    <string name="nav_settings">सेटिंग्स</string>
+
+    <!-- Dashboard -->
+    <string name="dash_greeting">नमस्ते, %1$s</string>
+    <string name="dash_outstanding">कुल वसूली बाकी</string>
+    <string name="dash_collected">कुल वसूल हुआ</string>
+    <string name="dash_customers">ग्राहक</string>
+    <string name="dash_with_dues">बकाया वाले</string>
+    <string name="dash_total_credit">कुल दिया गया उधार</string>
+    <string name="dash_quick_actions">जल्दी करें</string>
+    <string name="dash_recent">हाल की एंट्री</string>
+    <string name="dash_view_all">सभी देखें</string>
+    <string name="dash_empty_title">अभी कोई एंट्री नहीं</string>
+    <string name="dash_empty_body">पहला ग्राहक जोड़ें, फिर उधार या भुगतान दर्ज करें।</string>
+    <string name="qa_add_customer">ग्राहक जोड़ें</string>
+    <string name="qa_give_credit">उधार दिया</string>
+    <string name="qa_got_payment">भुगतान मिला</string>
+
+    <!-- Customers -->
+    <string name="customers_title">ग्राहक</string>
+    <string name="customers_search_hint">नाम या मोबाइल से खोजें</string>
+    <string name="customers_sort_name">नाम</string>
+    <string name="customers_sort_balance">बकाया</string>
+    <string name="customers_sort_recent">हाल के</string>
+    <string name="customers_empty_title">अभी कोई ग्राहक नहीं</string>
+    <string name="customers_empty_body">खाता शुरू करने के लिए \"ग्राहक जोड़ें\" दबाएँ।</string>
+    <string name="customers_no_results">\"%1$s\" से कोई ग्राहक नहीं मिला</string>
+    <string name="customer_due">बकाया</string>
+    <string name="customer_advance">एडवांस</string>
+    <string name="customer_settled">हिसाब बराबर</string>
+    <string name="customer_add_title">ग्राहक जोड़ें</string>
+    <string name="customer_edit_title">ग्राहक बदलें</string>
+    <string name="customer_name">ग्राहक का नाम</string>
+    <string name="customer_phone">मोबाइल नंबर (वैकल्पिक)</string>
+    <string name="customer_address">पता (वैकल्पिक)</string>
+    <string name="customer_delete_title">ग्राहक हटाएँ?</string>
+    <string name="customer_delete_body">%1$s आपकी सूची से हट जाएँगे। आपके रिकॉर्ड के लिए उनकी एंट्री का इतिहास रखा जाएगा।</string>
+    <string name="customer_delete_has_balance">%1$s का %2$s बकाया अभी बाकी है। पहले हिसाब बराबर करें, या फिर भी हटाने के लिए DELETE लिखें।</string>
+    <string name="customer_delete_confirm_hint">DELETE लिखें</string>
+    <string name="customer_deleted">ग्राहक हटा दिया गया</string>
+    <string name="customer_not_found">यह ग्राहक अब मौजूद नहीं है।</string>
+
+    <!-- Customer detail / ledger -->
+    <string name="ledger_balance_due">बकाया राशि</string>
+    <string name="ledger_advance">आपके पास एडवांस</string>
+    <string name="ledger_settled">हिसाब बराबर</string>
+    <string name="ledger_total_credit">कुल उधार</string>
+    <string name="ledger_total_payment">कुल भुगतान</string>
+    <string name="ledger_history">एंट्री</string>
+    <string name="ledger_empty">इस ग्राहक की अभी कोई एंट्री नहीं।</string>
+    <string name="ledger_give_credit">उधार दिया</string>
+    <string name="ledger_got_payment">भुगतान मिला</string>
+    <string name="ledger_remind">याद दिलाएँ</string>
+    <string name="ledger_call">कॉल करें</string>
+    <string name="txn_credit">उधार दिया</string>
+    <string name="txn_payment">भुगतान मिला</string>
+    <string name="txn_reversal_of_credit">उधार की वापसी (रद्द)</string>
+    <string name="txn_reversal_of_payment">भुगतान की वापसी (रद्द)</string>
+    <string name="txn_reversed">रद्द की गई</string>
+    <string name="txn_reverse">यह एंट्री रद्द करें</string>
+    <string name="txn_reverse_title">एंट्री रद्द करें?</string>
+    <string name="txn_reverse_body">%1$s की एक नई एंट्री इसे रद्द करेगी। मूल एंट्री इतिहास में बनी रहेगी, ताकि आपका खाता जाँचने योग्य रहे।</string>
+    <string name="txn_reverse_reason">कारण (वैकल्पिक)</string>
+    <string name="txn_reversed_done">एंट्री रद्द हो गई</string>
+    <string name="txn_cannot_reverse">यह एंट्री रद्द नहीं की जा सकती।</string>
+
+    <!-- Add entry -->
+    <string name="entry_credit_title">उधार दें</string>
+    <string name="entry_payment_title">भुगतान मिला</string>
+    <string name="entry_customer">ग्राहक</string>
+    <string name="entry_choose_customer">ग्राहक चुनें</string>
+    <string name="entry_amount">राशि (₹)</string>
+    <string name="entry_note">टिप्पणी (वैकल्पिक)</string>
+    <string name="entry_note_hint">जैसे चावल, चीनी, तेल</string>
+    <string name="entry_date">तारीख</string>
+    <string name="entry_time">समय</string>
+    <string name="entry_save_credit">उधार सेव करें</string>
+    <string name="entry_save_payment">भुगतान सेव करें</string>
+    <string name="entry_balance_after">इस एंट्री के बाद बकाया: %1$s</string>
+    <string name="entry_no_customers">पहले एक ग्राहक जोड़ें।</string>
+
+    <!-- Reminder -->
+    <string name="reminder_title">भुगतान रिमाइंडर</string>
+    <string name="reminder_language">संदेश की भाषा</string>
+    <string name="reminder_english">English</string>
+    <string name="reminder_hindi">हिंदी</string>
+    <string name="reminder_review">भेजने से पहले संदेश पढ़ लें। कुछ भी अपने-आप नहीं भेजा जाता।</string>
+    <string name="reminder_whatsapp">WhatsApp पर भेजें</string>
+    <string name="reminder_share">दूसरे ऐप से भेजें</string>
+    <string name="reminder_copy">कॉपी करें</string>
+    <string name="reminder_copied">संदेश कॉपी हो गया</string>
+    <string name="reminder_no_dues">%1$s का कोई बकाया नहीं है।</string>
+    <string name="reminder_no_app">यह संदेश भेजने के लिए कोई ऐप नहीं मिला।</string>
+
+    <!-- Reports -->
+    <string name="reports_title">रिपोर्ट</string>
+    <string name="range_today">आज</string>
+    <string name="range_7_days">पिछले 7 दिन</string>
+    <string name="range_this_month">इस महीने</string>
+    <string name="range_last_month">पिछले महीने</string>
+    <string name="range_custom">अपनी तारीख</string>
+    <string name="range_label">%1$s – %2$s</string>
+    <string name="reports_credit">दिया गया उधार</string>
+    <string name="reports_payment">मिला भुगतान</string>
+    <string name="reports_net">बकाया में कुल बदलाव</string>
+    <plurals name="reports_entries">
+        <item quantity="one">%1$d एंट्री</item>
+        <item quantity="other">%1$d एंट्री</item>
+    </plurals>
+    <string name="reports_tab_daily">रोज़ाना</string>
+    <string name="reports_tab_monthly">मासिक</string>
+    <string name="reports_tab_customers">ग्राहकवार बकाया</string>
+    <string name="reports_outstanding_now">अभी बकाया</string>
+    <string name="reports_empty">इस अवधि में कोई एंट्री नहीं।</string>
+    <string name="reports_no_customers">अभी कोई ग्राहक नहीं।</string>
+
+    <!-- Settings -->
+    <string name="settings_title">सेटिंग्स</string>
+    <string name="settings_profile">दुकान की जानकारी</string>
+    <string name="settings_language">भाषा</string>
+    <string name="settings_currency">मुद्रा</string>
+    <string name="settings_currency_value">भारतीय रुपया (₹ INR)</string>
+    <string name="settings_privacy">गोपनीयता नीति</string>
+    <string name="settings_terms">नियम और शर्तें</string>
+    <string name="settings_about">UdhaarOS के बारे में</string>
+    <string name="settings_version">वर्शन %1$s</string>
+    <string name="settings_logout">लॉग आउट</string>
+    <string name="settings_logout_confirm">UdhaarOS से लॉग आउट करें? आपका डेटा आपके खाते में सुरक्षित रहेगा।</string>
+    <string name="settings_delete_account">खाता हटाएँ</string>
+    <string name="language_english">English (अंग्रेज़ी)</string>
+    <string name="language_hindi">हिंदी</string>
+
+    <!-- Delete account -->
+    <string name="delete_title">खाता और डेटा हटाएँ</string>
+    <string name="delete_body">इससे आपकी दुकान की जानकारी, सभी ग्राहक और सभी एंट्री हमारे सर्वर से हमेशा के लिए हट जाएँगी। इसे वापस नहीं लाया जा सकता। ज़रूरी जानकारी पहले नोट कर लें।</string>
+    <string name="delete_type_confirm">पुष्टि के लिए DELETE लिखें</string>
+    <string name="delete_verify">OTP से पुष्टि करें और हटाएँ</string>
+    <string name="delete_in_progress">आपका डेटा हटाया जा रहा है…</string>
+    <string name="delete_done">आपका खाता और डेटा हटा दिया गया है।</string>
+
+    <!-- Legal -->
+    <string name="legal_last_updated">अंतिम अपडेट: 2 दिसंबर 2026</string>
+</resources>

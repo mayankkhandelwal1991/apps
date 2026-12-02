@@ -1,0 +1,210 @@
+rules_version = '2';
+
+// UdhaarOS Firestore security rules.
+//
+// Model (docs/FIRESTORE_SCHEMA.md):
+//   users/{uid}                          shop profile (one Firebase user = one shop)
+//   users/{uid}/customers/{customerId}   customer + running totals (paise, integers)
+//   users/{uid}/transactions/{txnId}     immutable ledger entries
+//
+// Guarantees enforced here (not only in the app):
+//   * Isolation: only the signed-in owner (request.auth.uid == uid) can read or
+//     write anything under users/{uid}. Everything else is denied.
+//   * Ledger entries are append-only. The only permitted change is stamping
+//     reversedBy once, in the same batch that creates the reversal entry.
+//   * Customer totals change only together with exactly one new ledger entry
+//     (lastTxnId), by exactly that entry's amount: credit/payment/balance/count
+//     cannot drift from the history.
+//   * Amounts are integers in paise, 1 .. 1,00,00,000 rupees (1e9 paise).
+//   * Ledger history can be deleted only after the owner requested account deletion.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function isOwner(uid) { return signedIn() && request.auth.uid == uid; }
+
+    function userPath(uid) { return /databases/$(database)/documents/users/$(uid); }
+    function customerPath(uid, cid) { return /databases/$(database)/documents/users/$(uid)/customers/$(cid); }
+    function txnPath(uid, tid) { return /databases/$(database)/documents/users/$(uid)/transactions/$(tid); }
+
+    function deletionRequested(uid) {
+      return exists(userPath(uid)) && get(userPath(uid)).data.get('deletionRequested', false) == true;
+    }
+
+    function str(v, min, max) { return v is string && v.size() >= min && v.size() <= max; }
+    function optStr(v, max) { return v is string && v.size() <= max; }
+    function validPhone(v) { return v is string && (v == '' || v.matches('^[6-9][0-9]{9}$')); }
+
+    // ---------------- Shop profile ----------------
+    match /users/{uid} {
+      allow read: if isOwner(uid);
+
+      allow create: if isOwner(uid) && validProfile(request.resource.data)
+        && !('deletionRequested' in request.resource.data);
+
+      allow update: if isOwner(uid) && (
+        // normal profile edit
+        (validProfile(request.resource.data)
+          && request.resource.data.diff(resource.data).affectedKeys()
+               .hasOnly(['ownerName', 'shopName', 'phone', 'language', 'updatedAt', 'schemaVersion'])
+          && !resource.data.get('deletionRequested', false))
+        ||
+        // start of account deletion (one-way flag)
+        (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['deletionRequested'])
+          && request.resource.data.deletionRequested == true)
+      );
+
+      allow delete: if isOwner(uid) && resource.data.get('deletionRequested', false) == true;
+
+      function validProfile(d) {
+        return d.keys().hasOnly(['ownerName', 'shopName', 'phone', 'language', 'updatedAt', 'schemaVersion', 'deletionRequested'])
+          && str(d.ownerName, 1, 60)
+          && str(d.shopName, 1, 80)
+          && optStr(d.phone, 20)
+          && d.language in ['en', 'hi']
+          && d.updatedAt == request.time
+          && d.schemaVersion is int;
+      }
+
+      // ---------------- Customers ----------------
+      match /customers/{cid} {
+        allow read: if isOwner(uid);
+
+        allow create: if isOwner(uid)
+          && validCustomerFields(request.resource.data)
+          && request.resource.data.totalCreditPaise == 0
+          && request.resource.data.totalPaymentPaise == 0
+          && request.resource.data.balancePaise == 0
+          && request.resource.data.txnCount == 0
+          && request.resource.data.lastTxnId == ''
+          && request.resource.data.archived == false
+          && request.resource.data.createdAt == request.time
+          && request.resource.data.updatedAt == request.time
+          && request.resource.data.lastActivityAt == request.time;
+
+        allow update: if isOwner(uid)
+          && validCustomerFields(request.resource.data)
+          && request.resource.data.createdAt == resource.data.createdAt
+          && (profileEdit() || archiveEdit() || ledgerUpdate());
+
+        // Hard delete only as part of account deletion.
+        allow delete: if isOwner(uid) && deletionRequested(uid);
+
+        function validCustomerFields(d) {
+          return d.keys().hasOnly(['name', 'nameLower', 'phone', 'address', 'totalCreditPaise', 'totalPaymentPaise',
+                                   'balancePaise', 'txnCount', 'lastTxnId', 'archived', 'createdAt', 'updatedAt', 'lastActivityAt'])
+            && str(d.name, 1, 60)
+            && d.nameLower == d.name.lower()
+            && validPhone(d.phone)
+            && optStr(d.address, 200)
+            && d.totalCreditPaise is int
+            && d.totalPaymentPaise is int
+            && d.balancePaise is int
+            && d.balancePaise == d.totalCreditPaise - d.totalPaymentPaise
+            && d.txnCount is int
+            && d.lastTxnId is string
+            && d.archived is bool;
+        }
+
+        function changed() { return request.resource.data.diff(resource.data).affectedKeys(); }
+
+        // Name / phone / address edits never touch money fields.
+        function profileEdit() {
+          return changed().hasOnly(['name', 'nameLower', 'phone', 'address', 'updatedAt'])
+            && request.resource.data.updatedAt == request.time
+            && resource.data.archived == false;
+        }
+
+        // Soft delete (hide). History is kept; un-archiving is not allowed.
+        function archiveEdit() {
+          return changed().hasOnly(['archived', 'updatedAt'])
+            && resource.data.archived == false
+            && request.resource.data.archived == true
+            && request.resource.data.updatedAt == request.time;
+        }
+
+        // Totals move only with a brand-new entry created in the same batch, by exactly its amount.
+        function ledgerUpdate() {
+          let d = request.resource.data;
+          let tid = d.lastTxnId;
+          let t = getAfter(txnPath(uid, tid)).data;
+          let sign = t.reversalOf == null ? 1 : -1;
+          let dc = t.type == 'CREDIT' ? sign * t.amountPaise : 0;
+          let dp = t.type == 'PAYMENT' ? sign * t.amountPaise : 0;
+          return changed().hasOnly(['totalCreditPaise', 'totalPaymentPaise', 'balancePaise', 'txnCount', 'lastTxnId', 'lastActivityAt', 'updatedAt'])
+            && tid != resource.data.lastTxnId
+            && !exists(txnPath(uid, tid))
+            && existsAfter(txnPath(uid, tid))
+            && t.customerId == cid
+            && d.totalCreditPaise == resource.data.totalCreditPaise + dc
+            && d.totalPaymentPaise == resource.data.totalPaymentPaise + dp
+            && d.txnCount == resource.data.txnCount + 1
+            && d.updatedAt == request.time
+            && d.lastActivityAt == request.time;
+        }
+      }
+
+      // ---------------- Ledger entries ----------------
+      match /transactions/{tid} {
+        allow read: if isOwner(uid);
+
+        allow create: if isOwner(uid) && validTxn(request.resource.data) && customerMovedWithMe() && reversalLinked();
+
+        // Only stamping reversedBy, exactly once, by a reversal created in the same batch.
+        allow update: if isOwner(uid)
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['reversedBy'])
+          && resource.data.reversedBy == null
+          && resource.data.reversalOf == null
+          && request.resource.data.reversedBy is string
+          && !exists(txnPath(uid, request.resource.data.reversedBy))
+          && getAfter(txnPath(uid, request.resource.data.reversedBy)).data.reversalOf == tid;
+
+        allow delete: if isOwner(uid) && deletionRequested(uid);
+
+        function validTxn(d) {
+          return d.keys().hasOnly(['customerId', 'customerName', 'type', 'amountPaise', 'note', 'occurredAt', 'createdAt', 'reversalOf', 'reversedBy'])
+            && str(d.customerId, 1, 128)
+            && str(d.customerName, 1, 60)
+            && d.type in ['CREDIT', 'PAYMENT']
+            && d.amountPaise is int
+            && d.amountPaise > 0
+            && d.amountPaise <= 1000000000
+            && optStr(d.note, 200)
+            && d.occurredAt is timestamp
+            && d.occurredAt <= request.time + duration.value(1, 'd')
+            && d.createdAt == request.time
+            && d.reversedBy == null
+            && (d.reversalOf == null || d.reversalOf is string);
+        }
+
+        // The customer's totals must be updated in the same batch, pointing at this entry.
+        function customerMovedWithMe() {
+          let cp = customerPath(uid, request.resource.data.customerId);
+          return exists(cp)
+            && get(cp).data.archived == false
+            && getAfter(cp).data.lastTxnId == tid;
+        }
+
+        // A reversal must mirror its original and stamp it in the same batch.
+        function reversalLinked() {
+          let d = request.resource.data;
+          return d.reversalOf == null || (
+            exists(txnPath(uid, d.reversalOf))
+            && get(txnPath(uid, d.reversalOf)).data.reversedBy == null
+            && get(txnPath(uid, d.reversalOf)).data.reversalOf == null
+            && get(txnPath(uid, d.reversalOf)).data.customerId == d.customerId
+            && get(txnPath(uid, d.reversalOf)).data.type == d.type
+            && get(txnPath(uid, d.reversalOf)).data.amountPaise == d.amountPaise
+            && getAfter(txnPath(uid, d.reversalOf)).data.reversedBy == tid
+          );
+        }
+      }
+    }
+
+    // Deny everything else.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

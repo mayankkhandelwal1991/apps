@@ -1,0 +1,39 @@
+UdhaarOS — Privacy Policy
+
+UdhaarOS ("the app") is a digital bookkeeping app for shop owners to record customer credit (udhaar) and payments. This policy explains what data the app handles and why.
+
+1. Who we are
+UdhaarOS is published on Google Play by its independent developer ("we"). Contact: see the developer email on the app's Google Play listing.
+
+2. Data you provide
+• Your mobile number — used only to log you in with a one-time password (OTP) through Firebase Authentication.
+• Your name and shop name — shown in the app and in reminder messages you choose to send.
+• Your customers' names, optional mobile numbers and optional addresses — entered by you to maintain your khata.
+• Ledger entries — amounts, notes, dates and times of credit given and payments received.
+
+3. How the data is stored and protected
+• Data is stored in Google Cloud Firestore (Firebase) under your account. Security rules allow only your signed-in account to read or write your shop's data. Other users and other shops cannot access it.
+• Data is encrypted in transit (HTTPS/TLS) and at rest by Google Cloud.
+• A local copy is cached on your phone so the app works offline. It is not included in device backups.
+
+4. Diagnostics
+• Firebase Crashlytics collects crash reports (device model, OS version, stack trace) to fix bugs.
+• Firebase Analytics collects basic, non-advertising app usage events (for example, screens opened). The advertising ID is not collected and no ad personalisation is used.
+• We do not show ads and do not sell or share your data with advertisers or data brokers.
+
+5. What we do NOT do
+• We do not lend money, hold money, or process payments.
+• We do not send messages on your behalf. Payment reminders are prepared for you to review and send yourself through WhatsApp or another app of your choice.
+• We do not read your contacts, SMS, location, camera or files.
+
+6. Your customers' data
+You are responsible for having a legitimate reason to record your customers' details (for example, an existing credit relationship) and for informing them where required by law.
+
+7. Retention and deletion
+Your data is kept while your account is active. You can delete your account and all associated data at any time from Settings → Delete account. This permanently removes your profile, customers and ledger entries from our servers. If you cannot access the app, contact us at the developer email on the Google Play listing to request deletion.
+
+8. Children
+The app is meant for adult business owners and is not directed at children.
+
+9. Changes
+We may update this policy. The "Last updated" date shows the latest version.

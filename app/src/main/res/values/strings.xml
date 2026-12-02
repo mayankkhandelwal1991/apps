@@ -1,0 +1,219 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">UdhaarOS</string>
+    <string name="app_tagline">Digital khata for your shop</string>
+
+    <!-- Common -->
+    <string name="action_save">Save</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_retry">Retry</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_edit">Edit</string>
+    <string name="action_back">Back</string>
+    <string name="action_close">Close</string>
+    <string name="action_continue">Continue</string>
+    <string name="action_done">Done</string>
+    <string name="action_search">Search</string>
+    <string name="action_clear">Clear</string>
+    <string name="loading">Loading…</string>
+    <string name="error_generic">Something went wrong. Please try again.</string>
+    <string name="error_network">No internet connection. Check your network and try again.</string>
+    <string name="error_permission">You don\'t have access to this data.</string>
+    <string name="offline_banner">You are offline. Entries are saved on this phone and will sync automatically.</string>
+    <string name="saved_offline">Saved on this phone. It will sync when you are back online.</string>
+    <string name="saved">Saved</string>
+
+    <!-- Validation -->
+    <string name="val_required">This field is required</string>
+    <string name="val_too_long">Too long</string>
+    <string name="val_phone">Enter a valid 10-digit mobile number</string>
+    <string name="val_amount">Enter an amount between ₹0.01 and ₹1,00,00,000</string>
+    <string name="val_future_date">Date and time cannot be in the future</string>
+    <string name="val_customer">Select a customer</string>
+
+    <!-- Welcome -->
+    <string name="welcome_title">Your shop\'s udhaar, organised</string>
+    <string name="welcome_point_1">Record credit and payments in seconds</string>
+    <string name="welcome_point_2">See every customer\'s balance at a glance</string>
+    <string name="welcome_point_3">Send polite WhatsApp reminders</string>
+    <string name="welcome_point_4">Works offline. Your data stays private to your shop.</string>
+    <string name="welcome_cta">Get started</string>
+    <string name="welcome_language">भाषा / Language</string>
+    <string name="welcome_disclaimer">UdhaarOS is a bookkeeping app. It does not lend money, hold money or process payments.</string>
+
+    <!-- Login -->
+    <string name="login_title">Log in with your mobile number</string>
+    <string name="login_subtitle">We will send a 6-digit OTP by SMS to verify your number.</string>
+    <string name="login_phone_label">Mobile number</string>
+    <string name="login_send_otp">Send OTP</string>
+    <string name="login_terms">By continuing you agree to the Terms and Privacy Policy.</string>
+    <string name="otp_title">Enter OTP</string>
+    <string name="otp_subtitle">Sent to %1$s</string>
+    <string name="otp_label">6-digit OTP</string>
+    <string name="otp_verify">Verify and continue</string>
+    <string name="otp_resend">Resend OTP</string>
+    <string name="otp_resend_in">Resend OTP in %1$ds</string>
+    <string name="otp_change_number">Change number</string>
+    <string name="auth_err_invalid_phone">This mobile number is not valid.</string>
+    <string name="auth_err_invalid_code">Incorrect OTP. Please check and try again.</string>
+    <string name="auth_err_expired">This OTP has expired. Request a new one.</string>
+    <string name="auth_err_too_many">Too many attempts. Please wait a while and try again.</string>
+    <string name="auth_err_quota">SMS limit reached for now. Please try again later.</string>
+    <string name="auth_err_not_configured">Phone login is not available right now. Please try again later.</string>
+    <string name="auth_err_recent_login">For your security, please verify your number again.</string>
+
+    <!-- Onboarding profile -->
+    <string name="profile_setup_title">Set up your shop</string>
+    <string name="profile_setup_subtitle">This appears on reminders you send to customers.</string>
+    <string name="profile_owner_name">Your name</string>
+    <string name="profile_shop_name">Shop name</string>
+    <string name="profile_phone">Registered mobile</string>
+    <string name="profile_finish">Finish setup</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_customers">Customers</string>
+    <string name="nav_reports">Reports</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Dashboard -->
+    <string name="dash_greeting">Namaste, %1$s</string>
+    <string name="dash_outstanding">Total to collect</string>
+    <string name="dash_collected">Total collected</string>
+    <string name="dash_customers">Customers</string>
+    <string name="dash_with_dues">With dues</string>
+    <string name="dash_total_credit">Total credit given</string>
+    <string name="dash_quick_actions">Quick actions</string>
+    <string name="dash_recent">Recent entries</string>
+    <string name="dash_view_all">View all</string>
+    <string name="dash_empty_title">No entries yet</string>
+    <string name="dash_empty_body">Add your first customer, then record credit or payments.</string>
+    <string name="qa_add_customer">Add customer</string>
+    <string name="qa_give_credit">Give credit</string>
+    <string name="qa_got_payment">Got payment</string>
+
+    <!-- Customers -->
+    <string name="customers_title">Customers</string>
+    <string name="customers_search_hint">Search name or mobile</string>
+    <string name="customers_sort_name">Name</string>
+    <string name="customers_sort_balance">Balance</string>
+    <string name="customers_sort_recent">Recent</string>
+    <string name="customers_empty_title">No customers yet</string>
+    <string name="customers_empty_body">Tap \"Add customer\" to start your khata.</string>
+    <string name="customers_no_results">No customers match \"%1$s\"</string>
+    <string name="customer_due">Due</string>
+    <string name="customer_advance">Advance</string>
+    <string name="customer_settled">Settled</string>
+    <string name="customer_add_title">Add customer</string>
+    <string name="customer_edit_title">Edit customer</string>
+    <string name="customer_name">Customer name</string>
+    <string name="customer_phone">Mobile number (optional)</string>
+    <string name="customer_address">Address (optional)</string>
+    <string name="customer_delete_title">Delete customer?</string>
+    <string name="customer_delete_body">%1$s will be removed from your list. Their entry history is kept for your records.</string>
+    <string name="customer_delete_has_balance">%1$s still has a balance of %2$s. Settle the balance first, or type DELETE to remove anyway.</string>
+    <string name="customer_delete_confirm_hint">Type DELETE</string>
+    <string name="customer_deleted">Customer deleted</string>
+    <string name="customer_not_found">This customer no longer exists.</string>
+
+    <!-- Customer detail / ledger -->
+    <string name="ledger_balance_due">Balance due</string>
+    <string name="ledger_advance">Advance with you</string>
+    <string name="ledger_settled">All settled</string>
+    <string name="ledger_total_credit">Total credit</string>
+    <string name="ledger_total_payment">Total paid</string>
+    <string name="ledger_history">Entries</string>
+    <string name="ledger_empty">No entries for this customer yet.</string>
+    <string name="ledger_give_credit">Give credit</string>
+    <string name="ledger_got_payment">Got payment</string>
+    <string name="ledger_remind">Remind</string>
+    <string name="ledger_call">Call</string>
+    <string name="txn_credit">Credit given</string>
+    <string name="txn_payment">Payment received</string>
+    <string name="txn_reversal_of_credit">Reversal of credit</string>
+    <string name="txn_reversal_of_payment">Reversal of payment</string>
+    <string name="txn_reversed">Reversed</string>
+    <string name="txn_reverse">Reverse this entry</string>
+    <string name="txn_reverse_title">Reverse entry?</string>
+    <string name="txn_reverse_body">A new entry of %1$s will cancel this one. The original stays in history so your khata remains auditable.</string>
+    <string name="txn_reverse_reason">Reason (optional)</string>
+    <string name="txn_reversed_done">Entry reversed</string>
+    <string name="txn_cannot_reverse">This entry cannot be reversed.</string>
+
+    <!-- Add entry -->
+    <string name="entry_credit_title">Give credit (udhaar)</string>
+    <string name="entry_payment_title">Payment received</string>
+    <string name="entry_customer">Customer</string>
+    <string name="entry_choose_customer">Choose customer</string>
+    <string name="entry_amount">Amount (₹)</string>
+    <string name="entry_note">Note (optional)</string>
+    <string name="entry_note_hint">e.g. rice, sugar, oil</string>
+    <string name="entry_date">Date</string>
+    <string name="entry_time">Time</string>
+    <string name="entry_save_credit">Save credit</string>
+    <string name="entry_save_payment">Save payment</string>
+    <string name="entry_balance_after">Balance after this entry: %1$s</string>
+    <string name="entry_no_customers">Add a customer first.</string>
+
+    <!-- Reminder -->
+    <string name="reminder_title">Payment reminder</string>
+    <string name="reminder_language">Message language</string>
+    <string name="reminder_english">English</string>
+    <string name="reminder_hindi">हिंदी</string>
+    <string name="reminder_review">Review the message before sending. Nothing is sent automatically.</string>
+    <string name="reminder_whatsapp">Send on WhatsApp</string>
+    <string name="reminder_share">Share via other app</string>
+    <string name="reminder_copy">Copy</string>
+    <string name="reminder_copied">Message copied</string>
+    <string name="reminder_no_dues">%1$s has no pending balance.</string>
+    <string name="reminder_no_app">No app found to share this message.</string>
+
+    <!-- Reports -->
+    <string name="reports_title">Reports</string>
+    <string name="range_today">Today</string>
+    <string name="range_7_days">Last 7 days</string>
+    <string name="range_this_month">This month</string>
+    <string name="range_last_month">Last month</string>
+    <string name="range_custom">Custom</string>
+    <string name="range_label">%1$s – %2$s</string>
+    <string name="reports_credit">Credit given</string>
+    <string name="reports_payment">Payment received</string>
+    <string name="reports_net">Net change in dues</string>
+    <plurals name="reports_entries">
+        <item quantity="one">%1$d entry</item>
+        <item quantity="other">%1$d entries</item>
+    </plurals>
+    <string name="reports_tab_daily">Daily</string>
+    <string name="reports_tab_monthly">Monthly</string>
+    <string name="reports_tab_customers">Customer balances</string>
+    <string name="reports_outstanding_now">Outstanding now</string>
+    <string name="reports_empty">No entries in this period.</string>
+    <string name="reports_no_customers">No customers yet.</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_profile">Shop profile</string>
+    <string name="settings_language">Language</string>
+    <string name="settings_currency">Currency</string>
+    <string name="settings_currency_value">Indian Rupee (₹ INR)</string>
+    <string name="settings_privacy">Privacy policy</string>
+    <string name="settings_terms">Terms and conditions</string>
+    <string name="settings_about">About UdhaarOS</string>
+    <string name="settings_version">Version %1$s</string>
+    <string name="settings_logout">Log out</string>
+    <string name="settings_logout_confirm">Log out of UdhaarOS? Your data stays safe in your account.</string>
+    <string name="settings_delete_account">Delete account</string>
+    <string name="language_english">English</string>
+    <string name="language_hindi">हिंदी (Hindi)</string>
+
+    <!-- Delete account -->
+    <string name="delete_title">Delete account and data</string>
+    <string name="delete_body">This permanently deletes your shop profile, all customers and all entries from our servers. This cannot be undone. Export or note anything you need first.</string>
+    <string name="delete_type_confirm">Type DELETE to confirm</string>
+    <string name="delete_verify">Verify with OTP and delete</string>
+    <string name="delete_in_progress">Deleting your data…</string>
+    <string name="delete_done">Your account and data have been deleted.</string>
+
+    <!-- Legal -->
+    <string name="legal_last_updated">Last updated: 2 December 2026</string>
+</resources>

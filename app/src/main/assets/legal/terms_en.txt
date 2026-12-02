@@ -1,0 +1,25 @@
+UdhaarOS — Terms and Conditions
+
+1. The service
+UdhaarOS is a bookkeeping tool that helps you record credit given to customers and payments received. It is not a bank, lender, wallet, payment processor or credit bureau.
+
+2. Your account
+You log in with your mobile number. Keep your phone secure. You are responsible for activity on your account.
+
+3. Your records
+You are responsible for the accuracy of entries you record. Entries are never silently changed: corrections are made with reversal entries so the history stays auditable. Balances shown are calculated from your entries and are for your record-keeping only; they are not a legal statement of debt.
+
+4. Reminders
+The app helps you prepare reminder messages. You review and send them yourself. Do not use reminders to harass, threaten or mislead anyone. Sending a reminder does not mean payment was received.
+
+5. Acceptable use
+Do not use the app for unlawful lending, debt collection practices prohibited by law, or to store data you have no right to hold.
+
+6. Availability
+We aim for the app to be reliable but it is provided "as is". Keep your own copies of important records. We are not liable for indirect losses arising from use of the app, to the extent permitted by law.
+
+7. Termination
+You may delete your account at any time from Settings. We may suspend accounts that misuse the service.
+
+8. Governing law
+These terms are governed by the laws of India.

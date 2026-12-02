@@ -14,6 +14,14 @@
       },
       "oauth_client": [
         {
+          "client_id": "1075244418803-6ru0lls47bojbbht85nqrkq58okarcj6.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.mayank.udhaaros",
+            "certificate_hash": "7c8e04ca95f289fded03c2cedf415a1578a70f37"
+          }
+        },
+        {
           "client_id": "1075244418803-uupoacol2lb4u5r7hgv3brt4rb0kg1og.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {

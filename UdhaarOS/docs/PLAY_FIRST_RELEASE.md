@@ -96,6 +96,8 @@ scripts/verify-release.sh app/build/outputs/bundle/release/app-release.aab
 
 ### ⚠ Required right after the first upload: Firebase phone login
 Play re-signs the app with **Google's app signing key**, so OTP login will fail until Firebase knows that key:
+(Play Console now shows these under **Protected with Play**; easier: read them with the API. Play-built APKs
+from `generatedapks` carry the app signing certificate, `apksigner verify --print-certs` prints SHA-1/SHA-256.)
 1. Play Console → **Test and release → Setup → App signing** → copy the **SHA-1** and **SHA-256** of the *App signing key certificate* (also copy the *Upload key certificate* fingerprints).
 2. Firebase Console → project `udhaaros-mk` → Project settings → Android app `com.mayank.udhaaros` → **Add fingerprint**: add all of them.
 3. Download the new `google-services.json` into `app/`, rebuild, and test OTP login on the Play-installed build.
@@ -129,10 +131,11 @@ python3 tools/play/publish.py app/build/outputs/bundle/release/app-release.aab \
 - [ ] App created (Free, Business)
 - [x] Feature graphic
 - [x] Screenshots
-- [ ] Store listing EN + HI
+- [x] Store listing EN + HI (uploaded with `tools/play/listing.py`)
 - [ ] All App content sections green (incl. reviewer test number + OTP)
 - [ ] Internal release uploaded, Play App Signing accepted
-- [ ] App-signing SHA-1/SHA-256 added to Firebase, OTP works on Play build
+- [x] App-signing SHA-1/SHA-256 added to Firebase (Play key SHA-1 `7c8e04ca…`)
+- [ ] OTP + Google sign-in tested on the Play-installed build
 - [ ] Closed test: 12+ testers × 14 days (personal account)
 - [ ] Production access approved
 - [ ] Production release sent for review

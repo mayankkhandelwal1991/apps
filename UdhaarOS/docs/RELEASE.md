@@ -31,6 +31,9 @@ build can never point at emulators (`USE_FIREBASE_EMULATOR=false`).
 2. Later uploads (deps once: `python3 -m pip install --user -r tools/play/requirements.txt`):
    `python3 tools/play/publish.py <aab> --notes play/release-notes/<ver>.txt --notes-hi play/release-notes/<ver>.hi.txt --track internal`
    (service account in `~/keystores/udhaaros/play-publisher.json`, invited with release rights for UdhaarOS only).
+   One service account per app: `play-publisher@udhaaros-mk.iam.gserviceaccount.com` (no Cloud roles), Play Console
+   *App permissions* for UdhaarOS only: View app information, Edit store listing, Release to testing tracks.
+   Never use the `firebase-adminsdk` account for this: its key has admin access to all Firebase data.
    The script refuses the production track.
 3. Promote internal → closed → production in Play Console after testing. Production only with owner approval.
 

@@ -1,0 +1,41 @@
+PadhaiPlan Privacy Policy
+
+PadhaiPlan is a study planner app published on Google Play by an independent developer ("we"). This policy explains what happens to your information when you use PadhaiPlan.
+
+1. Summary
+• PadhaiPlan works fully offline. It has no internet permission and no account or sign-up.
+• Everything you enter stays on your phone. We never receive, see, sell or share your data.
+• PadhaiPlan does not use your location, camera, contacts or microphone, and it has no chat, social features or in-app purchases.
+• There are no ads, no analytics and no tracking.
+
+2. What PadhaiPlan stores on your phone
+• The subjects you add: name, icon, colour, exam date and weekly study goal.
+• The chapters or topics you add: title, target date, when you finished them and how many times you revised them.
+• Your study sessions: subject, date, minutes studied and an optional note, plus the start time of a running study timer.
+• Your settings: app language, whether daily reminders are on and the time they are shown.
+This data is stored in the app's private storage on your phone. Other apps cannot read it.
+
+3. Notifications
+• PadhaiPlan asks for permission to show notifications so it can remind you about chapters that are due, exams that are close, and days you have not studied yet. The reminder is created on your phone from your own data; nothing is sent anywhere.
+• You can turn reminders off in PadhaiPlan's Settings or block notifications in your phone's settings at any time.
+
+4. Backups you choose to make
+• "Save backup" in Settings writes a CSV file to a place you pick (for example Google Drive or your phone's files). That file is under your control; anyone you share it with can read it.
+• Android's own device backup (your Google account backup or phone-to-phone transfer) may include PadhaiPlan's data if you have turned it on. This backup is managed by Google and your phone, is encrypted, and is not accessible to us. You can turn it off in your phone's settings.
+
+5. Data we collect
+We collect no personal or financial data. PadhaiPlan does not connect to the internet, so it cannot send anything to us or to third parties.
+
+6. Children
+PadhaiPlan is meant for adults: students aged 13 and over, and adults preparing for exams. It is not directed at children under 13.
+
+7. Deleting your data
+• Delete a subject, a chapter or a study session in the app.
+• Delete everything by clearing the app's storage (Android Settings → Apps → PadhaiPlan → Storage → Clear storage) or by uninstalling the app.
+• Delete backup files you saved yourself from the place you saved them.
+
+8. Changes
+If this policy changes, the new version will be shown in the app and on this page with a new date.
+
+9. Contact
+Questions about privacy: write to the developer email shown on the PadhaiPlan Google Play listing.

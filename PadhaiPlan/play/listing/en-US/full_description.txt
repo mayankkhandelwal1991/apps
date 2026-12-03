@@ -1,0 +1,29 @@
+Know exactly what to study today. PadhaiPlan keeps your subjects, chapters and exam dates in one place, times your study sessions and shows your progress, so you finish the syllabus before the exam. For school, college, board exams and competitive exam preparation. In English and Hindi.
+
+SYLLABUS CHECKLIST
+• Add your subjects with an icon and colour
+• Add chapters or topics and tick them off as you finish
+• Give chapters a target date; overdue ones are shown first
+• Mark chapters as revised and see how many times you went over them
+• See how much of each subject's syllabus is done
+
+STUDY TIMER AND STREAKS
+• Start a timer for a subject with one tap; it keeps running even if you close the app
+• Stop and save, or add study time by hand
+• A daily streak for every day you study
+• Set a weekly study goal for each subject and see your daily target
+
+EXAM COUNTDOWN AND REMINDERS
+• Add exam dates and see how many days are left
+• One daily reminder at the time you choose: chapters due, exams within a week, or a nudge if you have not studied yet
+
+PROGRESS
+• Study minutes for the last 7 days as a simple chart
+• This week by subject against your goal
+• Recent study sessions
+
+PRIVATE AND OFFLINE
+• No sign-up, no ads, no internet permission, no chat or social features
+• Your data stays on your phone. Save a backup file (CSV, opens in Excel or Google Sheets) and restore it on a new phone
+
+PadhaiPlan is a personal planner. It does not provide study material and is not linked to any school, board or exam body.

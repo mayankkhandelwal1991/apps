@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated from strings.py; edit there. Shared texts: strings_common.xml -->
+<resources>
+    <string name="app_name" translatable="false">PadhaiPlan</string>
+    <string name="welcome_title">Plan your studies, finish your syllabus</string>
+    <string name="welcome_tagline">A simple study planner for school, college and exam prep</string>
+    <string name="welcome_point_1">Add subjects and tick off chapters as you finish them</string>
+    <string name="welcome_point_2">Time your study sessions and keep a daily streak</string>
+    <string name="welcome_point_3">Count down to exams and get a daily reminder</string>
+    <string name="welcome_point_4">Works offline. Your data stays on your phone</string>
+    <string name="welcome_privacy">No account, no ads, no internet access.</string>
+    <string name="legal_last_updated">Last updated: 3 December 2026</string>
+    <string name="tab_today">Today</string>
+    <string name="tab_subjects">Subjects</string>
+    <string name="tab_progress">Progress</string>
+    <string name="action_add_subject">Add subject</string>
+    <string name="action_start_timer">Start study timer</string>
+    <string name="action_stop_save">Stop &amp; save</string>
+    <string name="action_discard">Discard</string>
+    <string name="action_log_time">Add study time</string>
+    <string name="action_revised">Mark revised once more</string>
+    <string name="today_empty_title">Add your first subject</string>
+    <string name="today_empty_body">Then add chapters, set your exam date and start the study timer.</string>
+    <string name="today_studied">Studied today</string>
+    <string name="today_goal">Daily goal: %1$s</string>
+    <string name="today_start_timer">Start studying</string>
+    <string name="today_exams">Exams coming up</string>
+    <string name="today_due">Due now</string>
+    <string name="today_nothing_due">No chapters due in the next 2 days. Add target dates to chapters to plan ahead.</string>
+    <string name="timer_running">Studying %1$s</string>
+    <string name="streak_none">Study today to start a streak</string>
+    <string name="exam_today">Exam today</string>
+    <string name="subject_syllabus">Syllabus done</string>
+    <string name="subject_total">Total study time: %1$s</string>
+    <string name="subject_topics">Chapters &amp; topics</string>
+    <string name="subject_no_topics">Add the chapters of this subject to track your syllabus.</string>
+    <string name="subject_sessions">Study sessions</string>
+    <string name="subject_no_sessions">No study time yet. Start the timer or add time.</string>
+    <string name="subject_add_title">Add subject</string>
+    <string name="subject_edit_title">Edit subject</string>
+    <string name="topics_done">%1$d of %2$d done</string>
+    <string name="topics_none">No chapters yet</string>
+    <string name="week_time">This week %1$s</string>
+    <string name="topic_add_title">Add chapter</string>
+    <string name="topic_edit_title">Chapter</string>
+    <string name="topic_done_on">Done %1$s</string>
+    <string name="field_topic">Chapter / topic</string>
+    <string name="field_topic_hint">e.g. Ch 3 Motion, Essay practice</string>
+    <string name="field_target_date">Target date</string>
+    <string name="field_subject">Subject</string>
+    <string name="field_subject_hint">e.g. Physics, Maths, GK</string>
+    <string name="field_icon">Icon</string>
+    <string name="field_colour">Colour</string>
+    <string name="field_weekly_goal">Weekly study goal</string>
+    <string name="goal_none">No goal</string>
+    <string name="field_exam_date">Exam date</string>
+    <string name="field_hours">Hours</string>
+    <string name="field_minutes">Minutes</string>
+    <string name="error_time">Enter between 1 minute and 16 hours</string>
+    <string name="min_value">%1$dm</string>
+    <string name="hour_value">%1$dh</string>
+    <string name="hour_min_value">%1$dh %2$dm</string>
+    <string name="progress_week">Studied in the last 7 days</string>
+    <string name="progress_total">All time: %1$s</string>
+    <string name="progress_last_7">Last 7 days</string>
+    <string name="progress_by_subject">This week by subject</string>
+    <string name="progress_recent">Recent sessions</string>
+    <string name="progress_empty_title">Nothing to show yet</string>
+    <string name="progress_empty_body">Add subjects and study time to see your progress.</string>
+    <string name="delete_subject_title">Delete this subject?</string>
+    <string name="delete_subject_body">Its chapters and study sessions will also be deleted.</string>
+    <string name="delete_session_title">Delete this study session?</string>
+    <string name="notif_study_today">You have not studied today. A short session keeps your streak going.</string>
+    <plurals name="streak_days">
+        <item quantity="one">🔥 %1$d day streak</item>
+        <item quantity="other">🔥 %1$d day streak</item>
+    </plurals>
+    <plurals name="days_left">
+        <item quantity="one">%1$d day left</item>
+        <item quantity="other">%1$d days left</item>
+    </plurals>
+    <plurals name="exam_in">
+        <item quantity="one">exam in %1$d day</item>
+        <item quantity="other">exam in %1$d days</item>
+    </plurals>
+    <plurals name="exam_in_days">
+        <item quantity="one">%1$s exam in %2$d day</item>
+        <item quantity="other">%1$s exam in %2$d days</item>
+    </plurals>
+    <plurals name="revised_times">
+        <item quantity="one">revised %1$d time</item>
+        <item quantity="other">revised %1$d times</item>
+    </plurals>
+</resources>

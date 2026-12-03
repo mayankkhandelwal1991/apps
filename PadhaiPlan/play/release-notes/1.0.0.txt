@@ -1,0 +1,7 @@
+First release of PadhaiPlan:
+• Subjects with chapter checklist and syllabus progress
+• Study timer that keeps running, plus manual time
+• Daily streak and weekly goals
+• Exam countdown and daily reminder
+• 7-day progress chart, CSV backup
+• English and Hindi, fully offline, no sign-up

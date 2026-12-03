@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated from strings.py; edit there. Shared texts: strings_common.xml -->
+<resources>
+    <string name="welcome_title">पढ़ाई की योजना बनाएँ, सिलेबस पूरा करें</string>
+    <string name="welcome_tagline">स्कूल, कॉलेज और प्रतियोगी परीक्षा के लिए आसान स्टडी प्लानर</string>
+    <string name="welcome_point_1">विषय जोड़ें और चैप्टर पूरे होते ही टिक करें</string>
+    <string name="welcome_point_2">पढ़ाई का समय मापें और रोज़ की लय बनाए रखें</string>
+    <string name="welcome_point_3">परीक्षा तक के दिन गिनें और रोज़ रिमाइंडर पाएँ</string>
+    <string name="welcome_point_4">बिना इंटरनेट चलता है। आपका डेटा आपके फ़ोन पर ही रहता है</string>
+    <string name="welcome_privacy">न अकाउंट, न विज्ञापन, न इंटरनेट।</string>
+    <string name="legal_last_updated">अंतिम अपडेट: 3 दिसंबर 2026</string>
+    <string name="tab_today">आज</string>
+    <string name="tab_subjects">विषय</string>
+    <string name="tab_progress">प्रगति</string>
+    <string name="action_add_subject">विषय जोड़ें</string>
+    <string name="action_start_timer">स्टडी टाइमर शुरू करें</string>
+    <string name="action_stop_save">रोकें और सेव करें</string>
+    <string name="action_discard">छोड़ें</string>
+    <string name="action_log_time">पढ़ाई का समय जोड़ें</string>
+    <string name="action_revised">एक बार और दोहराया</string>
+    <string name="today_empty_title">अपना पहला विषय जोड़ें</string>
+    <string name="today_empty_body">फिर चैप्टर जोड़ें, परीक्षा की तारीख़ डालें और स्टडी टाइमर शुरू करें।</string>
+    <string name="today_studied">आज पढ़ाई</string>
+    <string name="today_goal">रोज़ का लक्ष्य: %1$s</string>
+    <string name="today_start_timer">पढ़ाई शुरू करें</string>
+    <string name="today_exams">आने वाली परीक्षाएँ</string>
+    <string name="today_due">अभी करना है</string>
+    <string name="today_nothing_due">अगले 2 दिनों में कोई चैप्टर नहीं। आगे की योजना के लिए चैप्टर पर तारीख़ डालें।</string>
+    <string name="timer_running">पढ़ाई जारी: %1$s</string>
+    <string name="streak_none">लय शुरू करने के लिए आज पढ़ें</string>
+    <string name="exam_today">परीक्षा आज</string>
+    <string name="subject_syllabus">सिलेबस पूरा</string>
+    <string name="subject_total">कुल पढ़ाई: %1$s</string>
+    <string name="subject_topics">चैप्टर और टॉपिक</string>
+    <string name="subject_no_topics">सिलेबस ट्रैक करने के लिए इस विषय के चैप्टर जोड़ें।</string>
+    <string name="subject_sessions">पढ़ाई के सत्र</string>
+    <string name="subject_no_sessions">अभी कोई समय नहीं। टाइमर शुरू करें या समय जोड़ें।</string>
+    <string name="subject_add_title">विषय जोड़ें</string>
+    <string name="subject_edit_title">विषय बदलें</string>
+    <string name="topics_done">%2$d में से %1$d पूरे</string>
+    <string name="topics_none">अभी कोई चैप्टर नहीं</string>
+    <string name="week_time">इस हफ़्ते %1$s</string>
+    <string name="topic_add_title">चैप्टर जोड़ें</string>
+    <string name="topic_edit_title">चैप्टर</string>
+    <string name="topic_done_on">पूरा %1$s</string>
+    <string name="field_topic">चैप्टर / टॉपिक</string>
+    <string name="field_topic_hint">जैसे अध्याय 3 गति, निबंध अभ्यास</string>
+    <string name="field_target_date">लक्ष्य तारीख़</string>
+    <string name="field_subject">विषय</string>
+    <string name="field_subject_hint">जैसे भौतिकी, गणित, सामान्य ज्ञान</string>
+    <string name="field_icon">आइकन</string>
+    <string name="field_colour">रंग</string>
+    <string name="field_weekly_goal">हफ़्ते का पढ़ाई लक्ष्य</string>
+    <string name="goal_none">कोई लक्ष्य नहीं</string>
+    <string name="field_exam_date">परीक्षा की तारीख़</string>
+    <string name="field_hours">घंटे</string>
+    <string name="field_minutes">मिनट</string>
+    <string name="error_time">1 मिनट से 16 घंटे के बीच डालें</string>
+    <string name="min_value">%1$d मि</string>
+    <string name="hour_value">%1$d घं</string>
+    <string name="hour_min_value">%1$d घं %2$d मि</string>
+    <string name="progress_week">पिछले 7 दिनों में पढ़ाई</string>
+    <string name="progress_total">अब तक कुल: %1$s</string>
+    <string name="progress_last_7">पिछले 7 दिन</string>
+    <string name="progress_by_subject">इस हफ़्ते विषय के हिसाब से</string>
+    <string name="progress_recent">हाल के सत्र</string>
+    <string name="progress_empty_title">अभी दिखाने को कुछ नहीं</string>
+    <string name="progress_empty_body">प्रगति देखने के लिए विषय और पढ़ाई का समय जोड़ें।</string>
+    <string name="delete_subject_title">यह विषय हटाएँ?</string>
+    <string name="delete_subject_body">इसके चैप्टर और पढ़ाई के सत्र भी हट जाएँगे।</string>
+    <string name="delete_session_title">यह पढ़ाई का सत्र हटाएँ?</string>
+    <string name="notif_study_today">आज आपने पढ़ाई नहीं की। थोड़ी देर पढ़ें और अपनी लय बनाए रखें।</string>
+    <plurals name="streak_days">
+        <item quantity="one">🔥 %1$d दिन की लय</item>
+        <item quantity="other">🔥 %1$d दिन की लय</item>
+    </plurals>
+    <plurals name="days_left">
+        <item quantity="one">%1$d दिन बाकी</item>
+        <item quantity="other">%1$d दिन बाकी</item>
+    </plurals>
+    <plurals name="exam_in">
+        <item quantity="one">परीक्षा %1$d दिन में</item>
+        <item quantity="other">परीक्षा %1$d दिन में</item>
+    </plurals>
+    <plurals name="exam_in_days">
+        <item quantity="one">%1$s की परीक्षा %2$d दिन में</item>
+        <item quantity="other">%1$s की परीक्षा %2$d दिन में</item>
+    </plurals>
+    <plurals name="revised_times">
+        <item quantity="one">%1$d बार दोहराया</item>
+        <item quantity="other">%1$d बार दोहराया</item>
+    </plurals>
+</resources>

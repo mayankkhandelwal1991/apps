@@ -1,0 +1,30 @@
+PadhaiPlan Terms of Use
+
+By using PadhaiPlan you agree to these terms.
+
+1. What PadhaiPlan is
+• PadhaiPlan is a personal planner for your study time, syllabus and exam dates.
+• It does not provide study material, coaching, results or exam information, and it is not linked to any school, board, university or exam body.
+
+2. Reminders
+• Reminders depend on your phone: battery saving, "do not disturb", blocked notifications, a wrong date or time, or the app being force-stopped can delay or stop them.
+• Exam dates and targets come from what you enter. Always check official exam schedules. The developer is not responsible for missed exams or deadlines.
+
+3. Your data and backups
+• Your subjects, chapters and study sessions are stored only on your phone. If the phone is lost, reset, or the app is uninstalled without a backup, the data cannot be recovered by us.
+• Keep regular backups with Settings → Save backup, and keep the backup files safe.
+
+4. No warranty
+PadhaiPlan is provided "as is", without warranties. To the extent the law allows, the developer is not liable for losses arising from use of the app or from lost data.
+
+5. Fair use
+Do not copy, modify or redistribute the app, or use it for anything unlawful.
+
+6. Changes
+These terms may be updated; the current version is always in the app and on the PadhaiPlan website.
+
+7. Law
+These terms are governed by the laws of India.
+
+8. Contact
+Write to the developer email shown on the PadhaiPlan Google Play listing.

@@ -7,6 +7,7 @@
 | **BillBuddy** — bill, EMI & subscription reminders | Android | [`BillBuddy/`](BillBuddy/) | [Privacy](https://mayankkhandelwal1991.github.io/apps/BillBuddy/web/privacy.html) · [Terms](https://mayankkhandelwal1991.github.io/apps/BillBuddy/web/terms.html) |
 | **GaadiCare** — vehicle reminders (insurance, PUC, service), fuel & costs | Android | [`GaadiCare/`](GaadiCare/) | [Privacy](https://mayankkhandelwal1991.github.io/apps/GaadiCare/web/privacy.html) · [Terms](https://mayankkhandelwal1991.github.io/apps/GaadiCare/web/terms.html) |
 | **KiraayaBook** — rent tracker for landlords | Android | [`KiraayaBook/`](KiraayaBook/) | [Privacy](https://mayankkhandelwal1991.github.io/apps/KiraayaBook/web/privacy.html) · [Terms](https://mayankkhandelwal1991.github.io/apps/KiraayaBook/web/terms.html) |
+| **PadhaiPlan** — study planner: syllabus, timer, exam countdown | Android | [`PadhaiPlan/`](PadhaiPlan/) | [Privacy](https://mayankkhandelwal1991.github.io/apps/PadhaiPlan/web/privacy.html) · [Terms](https://mayankkhandelwal1991.github.io/apps/PadhaiPlan/web/terms.html) |
 
 GitHub Pages serves this repository as-is (`.nojekyll`); each app keeps its public pages in `<App>/web/`.
 

@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated from strings.py; edit there. Shared texts: strings_common.xml -->
+<resources>
+    <string name="app_name" translatable="false">DocSafe</string>
+    <string name="welcome_title">Never miss a document renewal</string>
+    <string name="welcome_tagline">Passport, licence, insurance, PUC, shop licences, warranties and more</string>
+    <string name="welcome_point_1">Reminders before every expiry date, for the whole family</string>
+    <string name="welcome_point_2">Keep photos of each document, ready to share</string>
+    <string name="welcome_point_3">Optional lock with your fingerprint or phone PIN</string>
+    <string name="welcome_point_4">Works offline. Nothing is uploaded anywhere</string>
+    <string name="welcome_privacy">No account, no ads, no internet access.</string>
+    <string name="legal_last_updated">Last updated: 3 December 2026</string>
+    <string name="tab_docs">Documents</string>
+    <string name="action_add_doc">Add document</string>
+    <string name="action_renew">Renewed: set new expiry date</string>
+    <string name="action_take_photo">📷 Take photo</string>
+    <string name="action_pick_photo">🖼️ From gallery</string>
+    <string name="action_share_details">Share details</string>
+    <string name="action_show">Show</string>
+    <string name="action_hide">Hide</string>
+    <string name="action_copy">Copy</string>
+    <string name="action_close">Close</string>
+    <string name="docs_empty_title">Add your first document</string>
+    <string name="docs_empty_body">Start with the ones that expire: driving licence, vehicle insurance, PUC, passport, health insurance. DocSafe reminds you before each one runs out.</string>
+    <string name="docs_attention">Need renewal</string>
+    <string name="docs_counts">%1$d expired · %2$d expiring soon · %3$d documents</string>
+    <string name="docs_renew_soon">Renew soon</string>
+    <string name="docs_all_valid">✅ Everything is valid. Nothing to renew right now.</string>
+    <string name="docs_all">All documents</string>
+    <string name="docs_search">Search name, person or number</string>
+    <string name="docs_everyone">Everyone</string>
+    <string name="docs_none_match">Nothing here.</string>
+    <string name="doc_no_expiry">No expiry</string>
+    <string name="doc_expires_today">Expires today</string>
+    <string name="doc_valid_till">Valid till %1$s</string>
+    <string name="doc_photos">Photos</string>
+    <string name="doc_photos_hint">Add photos of the front and back. They stay only on this phone.</string>
+    <string name="doc_photo_failed">That file could not be opened as a picture.</string>
+    <string name="doc_remind_before">Reminder starts %1$d days before expiry.</string>
+    <string name="doc_add_title">Add document</string>
+    <string name="doc_edit_title">Edit document</string>
+    <string name="field_category">Type</string>
+    <string name="field_title">Name</string>
+    <string name="field_title_hint">e.g. Driving licence, Car insurance</string>
+    <string name="field_owner">Whose? (optional)</string>
+    <string name="field_owner_hint">e.g. Me, Papa, Shop</string>
+    <string name="field_number">Number</string>
+    <string name="field_number_optional">Document / policy number (optional)</string>
+    <string name="field_has_expiry">Has an expiry date</string>
+    <string name="field_expiry">Expires on</string>
+    <string name="field_remind">Remind me before</string>
+    <string name="field_note_hint">e.g. Renew at RTO, agent\'s number, where the original is kept</string>
+    <string name="renew_title">Renewed?</string>
+    <string name="renew_body">Enter the new expiry date. Reminders start again before it.</string>
+    <string name="delete_doc_title">Delete this document?</string>
+    <string name="delete_doc_body">Its details and photos will be deleted from this phone.</string>
+    <string name="cat_id">ID card</string>
+    <string name="cat_passport">Passport / visa</string>
+    <string name="cat_licence">Driving licence</string>
+    <string name="cat_vehicle">Vehicle papers</string>
+    <string name="cat_insurance">Insurance</string>
+    <string name="cat_property">Home / rent</string>
+    <string name="cat_business">Business licence</string>
+    <string name="cat_education">Education</string>
+    <string name="cat_warranty">Warranty / bill</string>
+    <string name="cat_medical">Medical</string>
+    <string name="cat_other">Other</string>
+    <string name="catx_id">Aadhaar, PAN, voter ID, office ID. Most have no expiry; you can still keep photos.</string>
+    <string name="catx_passport">Passport, visa, OCI. Many countries need 6 months of validity, so the reminder starts early.</string>
+    <string name="catx_licence">Driving licence, learner licence, international driving permit.</string>
+    <string name="catx_vehicle">RC, vehicle insurance, PUC, fitness, permit, FASTag.</string>
+    <string name="catx_insurance">Health, life, term, home or travel insurance.</string>
+    <string name="catx_property">Rent agreement, property tax, society NOC, gas connection.</string>
+    <string name="catx_business">GST, FSSAI, shop and establishment, trade licence, Udyam, fire NOC.</string>
+    <string name="catx_education">Marksheets, degrees, certificates, course and exam documents.</string>
+    <string name="catx_warranty">Bills and warranty cards for phones, appliances and electronics.</string>
+    <string name="catx_medical">Prescriptions, reports, vaccination and health cards.</string>
+    <string name="catx_other">Anything else with a date to remember.</string>
+    <string name="lock_section">App lock</string>
+    <string name="lock_setting">Lock DocSafe</string>
+    <string name="lock_setting_hint">Ask for your fingerprint, face or phone screen lock when opening the app. DocSafe never sees your PIN or fingerprint.</string>
+    <string name="lock_unavailable">Set a screen lock (PIN, pattern or password) on your phone first.</string>
+    <string name="lock_prompt">Unlock DocSafe</string>
+    <string name="lock_title">DocSafe is locked</string>
+    <string name="lock_body">Use your fingerprint, face or phone screen lock to open it.</string>
+    <string name="lock_unlock">Unlock</string>
+    <string name="settings_backup_photos">The backup file has document details only. Photos stay on this phone and are not copied anywhere.</string>
+    <string name="notif_expires_today">%1$s expires today</string>
+    <plurals name="doc_expires_in">
+        <item quantity="one">Expires in %1$d day</item>
+        <item quantity="other">Expires in %1$d days</item>
+    </plurals>
+    <plurals name="doc_expired_ago">
+        <item quantity="one">Expired %1$d day ago</item>
+        <item quantity="other">Expired %1$d days ago</item>
+    </plurals>
+    <plurals name="notif_expires_in">
+        <item quantity="one">%1$s expires in %2$d day</item>
+        <item quantity="other">%1$s expires in %2$d days</item>
+    </plurals>
+    <plurals name="notif_expired">
+        <item quantity="one">%1$s expired %2$d day ago</item>
+        <item quantity="other">%1$s expired %2$d days ago</item>
+    </plurals>
+    <plurals name="remind_days">
+        <item quantity="one">%1$d day</item>
+        <item quantity="other">%1$d days</item>
+    </plurals>
+</resources>

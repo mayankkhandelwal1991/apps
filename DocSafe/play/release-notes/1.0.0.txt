@@ -1,0 +1,7 @@
+First release of DocSafe:
+• Expiry reminders for every document, for the whole family
+• Choose how early to be reminded; renew in one tap
+• Up to 4 photos per document, ready to share
+• Hidden document numbers, search and filter by person
+• Optional fingerprint / PIN app lock, CSV backup
+• English and Hindi, fully offline, no sign-up

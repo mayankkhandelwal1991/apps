@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shared only with an app the user picks: a document photo to send, or the camera writing a new photo. -->
+<paths>
+    <files-path name="photos" path="photos/" />
+    <cache-path name="capture" path="capture/" />
+</paths>

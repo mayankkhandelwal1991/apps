@@ -1,0 +1,25 @@
+Stop paying fines for expired papers. DocSafe keeps every document with an expiry date in one place and reminds you before it runs out: driving licence, vehicle insurance, PUC, passport, health insurance, rent agreement, FSSAI and trade licences, warranties and more, for you, your family and your business. Keep photos of each document on your phone, ready to send when someone asks. In English and Hindi.
+
+REMINDERS BEFORE EXPIRY
+• Add the expiry date and choose how early to be reminded: 7 days to 6 months
+• Sensible defaults for each type (passports remind 6 months ahead, warranties 15 days)
+• One daily notification at the time you choose with what is expiring or already expired
+• Renewed? Enter the new date in one tap and the reminders start again
+
+ALL YOUR DOCUMENTS IN ONE LIST
+• Types: ID cards, passport and visa, driving licence, vehicle papers, insurance, home and rent, business licences, education, warranties and bills, medical, other
+• Whose document it is: you, family members, your shop or office
+• Search by name, person or number; filter by person
+• Document numbers are hidden until you tap Show, and can be copied in one tap
+
+PHOTOS, READY TO SHARE
+• Up to 4 photos per document from the camera or gallery
+• Send a photo straight to WhatsApp, email or any app when someone asks for a copy
+• Photos stay in the app's private storage on your phone
+
+PRIVATE AND OFFLINE
+• Optional app lock with your fingerprint, face or phone PIN
+• No sign-up, no ads, no internet permission, no camera permission
+• Save a backup of your document list (CSV, opens in Excel or Google Sheets) and restore it on a new phone
+
+DocSafe is a personal reminder app. It is not DigiLocker or a government service, and its photos are not official copies.

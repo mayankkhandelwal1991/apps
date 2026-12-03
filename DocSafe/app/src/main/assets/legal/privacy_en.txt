@@ -1,0 +1,41 @@
+DocSafe Privacy Policy
+
+DocSafe is a document and renewal reminder app published on Google Play by an independent developer ("we"). This policy explains what happens to your information when you use DocSafe.
+
+1. Summary
+• DocSafe works fully offline. It has no internet permission and no account or sign-up.
+• Everything you enter stays on your phone. We never receive, see, sell or share your data.
+• DocSafe does not use your location, contacts or microphone. It has no camera permission: when you take a photo, your phone's camera app takes it and hands it to DocSafe. The optional app lock uses your phone's own fingerprint, face or screen lock; DocSafe never sees or stores your fingerprint, face or PIN.
+• There are no ads, no analytics and no tracking.
+
+2. What DocSafe stores on your phone
+• The documents you add: name, type, whose document it is, an optional document or policy number, expiry date, how early to remind you and an optional note.
+• Photos of documents that you take or pick, stored in the app's private storage on your phone. Photos are not included in the backup file or in Android's cloud backup, and are deleted when you delete the photo or the document.
+• Whether the app lock is turned on.
+• Your settings: app language, whether daily reminders are on and the time they are shown.
+This data is stored in the app's private storage on your phone. Other apps cannot read it.
+
+3. Notifications
+• DocSafe asks for permission to show notifications so it can remind you about documents that expire soon and documents that expired in the last 30 days. The reminder is created on your phone from your own data; nothing is sent anywhere.
+• You can turn reminders off in DocSafe's Settings or block notifications in your phone's settings at any time.
+
+4. Backups you choose to make
+• "Save backup" in Settings writes a CSV file to a place you pick (for example Google Drive or your phone's files). That file is under your control; anyone you share it with can read it.
+• Android's own device backup (your Google account backup or phone-to-phone transfer) may include DocSafe's data if you have turned it on. This backup is managed by Google and your phone, is encrypted, and is not accessible to us. You can turn it off in your phone's settings.
+
+5. Data we collect
+We collect no personal or financial data. DocSafe does not connect to the internet, so it cannot send anything to us or to third parties.
+
+6. Children
+DocSafe is meant for adults: adults (18 and over) keeping track of their own, their family's or their business's documents. It is not directed at children under 13.
+
+7. Deleting your data
+• Delete a document or a photo in the app.
+• Delete everything by clearing the app's storage (Android Settings → Apps → DocSafe → Storage → Clear storage) or by uninstalling the app.
+• Delete backup files you saved yourself from the place you saved them.
+
+8. Changes
+If this policy changes, the new version will be shown in the app and on this page with a new date.
+
+9. Contact
+Questions about privacy: write to the developer email shown on the DocSafe Google Play listing.

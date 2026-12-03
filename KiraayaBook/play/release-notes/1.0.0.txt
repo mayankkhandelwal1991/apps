@@ -1,0 +1,7 @@
+First release of KiraayaBook:
+• Tenants with monthly rent added automatically
+• Late, due soon and paid-up at a glance
+• Payments, partial payments, advances and extra charges
+• Receipts and reminders through WhatsApp or SMS
+• Monthly collections, CSV backup
+• English and Hindi, fully offline, no sign-up

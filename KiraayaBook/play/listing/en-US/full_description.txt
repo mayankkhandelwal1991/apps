@@ -1,0 +1,30 @@
+Stop keeping rent in a notebook. KiraayaBook adds each tenant's rent every month on its own, shows who has paid and who is late, and reminds you on time. For flats, rooms, PGs, shops and offices. In English and Hindi.
+
+RENT THAT ADDS ITSELF
+• Add a tenant with monthly rent, the day it is due and the month it starts
+• Rent is added on the due date every month until the tenant moves out
+• Change the rent any time; earlier months stay as they were
+• Waive or change a single month when you need to
+
+WHO HAS PAID, WHO IS LATE
+• Home screen: total still to collect, late tenants first, then due soon and paid up
+• Partial payments and advances are handled: payments clear the oldest dues first
+• Add electricity, water, maintenance, repair or late-fee charges to any tenant
+• Daily reminder notification when rent is due in 3 days or is late
+
+RECEIPTS AND REMINDERS ON WHATSAPP
+• Record payments by cash, UPI, bank transfer or cheque
+• Share a rent receipt with one tap through WhatsApp, SMS or any app
+• Send a polite rent reminder message to a tenant
+• Call a tenant straight from their page
+
+MONTHLY COLLECTIONS
+• See what you received each month against the rent and charges billed
+• Totals by payment mode
+
+PRIVATE AND OFFLINE
+• No sign-up, no ads, no internet permission
+• Does not read your SMS, contacts or bank accounts
+• Your data stays on your phone. Save a backup file (CSV, opens in Excel or Google Sheets) and restore it on a new phone
+
+KiraayaBook is a record-keeping app. It does not collect rent or process payments, and its receipts are not a rent agreement or a tax document.

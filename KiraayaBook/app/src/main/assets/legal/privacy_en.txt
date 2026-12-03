@@ -1,0 +1,41 @@
+KiraayaBook Privacy Policy
+
+KiraayaBook is a rent tracking app for landlords published on Google Play by an independent developer ("we"). This policy explains what happens to your information when you use KiraayaBook.
+
+1. Summary
+• KiraayaBook works fully offline. It has no internet permission and no account or sign-up.
+• Everything you enter stays on your phone. We never receive, see, sell or share your data.
+• KiraayaBook does not read your contacts, SMS or bank accounts, and it cannot send or receive money. Messages to tenants are sent only when you choose to share them through another app such as WhatsApp.
+• There are no ads, no analytics and no tracking.
+
+2. What KiraayaBook stores on your phone
+• The tenants you add: name, phone number (optional), flat / room / shop, monthly rent, security deposit, rent due day, start and move-out dates and an optional note. You are responsible for having your tenants' agreement to keep their details.
+• Rent and other charges (for example electricity or water): type, date, amount and an optional note.
+• The payments you record: date, amount, how it was paid (cash, UPI, bank, cheque) and an optional note.
+• Your settings: app language, whether daily reminders are on and the time they are shown.
+This data is stored in the app's private storage on your phone. Other apps cannot read it.
+
+3. Notifications
+• KiraayaBook asks for permission to show notifications so it can remind you about rent that is due soon or late. The reminder is created on your phone from your own data; nothing is sent anywhere.
+• You can turn reminders off in KiraayaBook's Settings or block notifications in your phone's settings at any time.
+
+4. Backups you choose to make
+• "Save backup" in Settings writes a CSV file to a place you pick (for example Google Drive or your phone's files). That file is under your control; anyone you share it with can read it.
+• Android's own device backup (your Google account backup or phone-to-phone transfer) may include KiraayaBook's data if you have turned it on. This backup is managed by Google and your phone, is encrypted, and is not accessible to us. You can turn it off in your phone's settings.
+
+5. Data we collect
+We collect no personal or financial data. KiraayaBook does not connect to the internet, so it cannot send anything to us or to third parties.
+
+6. Children
+KiraayaBook is meant for adults: landlords and property owners managing their own rentals. It is not directed at children under 13.
+
+7. Deleting your data
+• Delete a tenant, a charge or a payment in the app.
+• Delete everything by clearing the app's storage (Android Settings → Apps → KiraayaBook → Storage → Clear storage) or by uninstalling the app.
+• Delete backup files you saved yourself from the place you saved them.
+
+8. Changes
+If this policy changes, the new version will be shown in the app and on this page with a new date.
+
+9. Contact
+Questions about privacy: write to the developer email shown on the KiraayaBook Google Play listing.

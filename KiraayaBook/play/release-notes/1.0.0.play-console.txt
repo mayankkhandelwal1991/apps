@@ -1,0 +1,18 @@
+<en-US>
+First release of KiraayaBook:
+• Tenants with monthly rent added automatically
+• Late, due soon and paid-up at a glance
+• Payments, partial payments, advances and extra charges
+• Receipts and reminders through WhatsApp or SMS
+• Monthly collections, CSV backup
+• English and Hindi, fully offline, no sign-up
+</en-US>
+<hi-IN>
+KiraayaBook का पहला संस्करण:
+• किरायेदार और हर महीने अपने-आप जुड़ता किराया
+• देर, जल्द देय और पूरा भुगतान एक नज़र में
+• भुगतान, आंशिक भुगतान, एडवांस और अतिरिक्त खर्च
+• WhatsApp या SMS से रसीद और रिमाइंडर
+• महीने की वसूली, CSV बैकअप
+• हिंदी और अंग्रेज़ी, बिना इंटरनेट, बिना साइन-अप
+</hi-IN>

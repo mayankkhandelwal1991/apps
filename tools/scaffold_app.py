@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Creates a new app folder from the shared parts of an existing one (default: GaadiCare).
+"""Creates a new app folder from the shared parts of an existing one (default: KiraayaBook).
 
     python3 tools/scaffold_app.py KiraayaBook kiraayabook [--no-reminders]
 
@@ -11,7 +11,7 @@ strings.xml, legal texts, listing and icon are then written per app.
 import pathlib, re, shutil, sys
 
 APPS = pathlib.Path(__file__).resolve().parent.parent
-SRC_NAME, SRC_PKG = "GaadiCare", "gaadicare"
+SRC_NAME, SRC_PKG = "KiraayaBook", "kiraayabook"  # override: --from=GaadiCare
 
 GENERIC = [
     "settings.gradle.kts", "build.gradle.kts", "gradle.properties", "gradlew", "gradlew.bat", ".gitignore",
@@ -26,9 +26,9 @@ GENERIC = [
     "app/src/main/res/resources.properties", "app/src/main/res/drawable/ic_stat_bell.xml",
     "@/AppMain.kt", "@/MainActivity.kt", "@/Brand.kt", "@/domain/Money.kt", "@/domain/CsvKit.kt",
     "@/data/prefs/AppPreferences.kt", "@/reminders/Reminders.kt", "@/ui/Common.kt",
-    "@/ui/components/Components.kt", "@/ui/theme/Theme.kt", "@/ui/screens/settings/SettingsScreen.kt",
+    "@/ui/components/Components.kt", "@/ui/components/Nudge.kt", "@/ui/components/Share.kt", "@/ui/theme/Theme.kt", "@/ui/screens/settings/SettingsScreen.kt",
     "@/ui/screens/welcome/WelcomeScreen.kt", "@/util/Dates.kt", "@/util/Language.kt",
-    "app/src/test/java/com/mayank/" + SRC_PKG + "/domain/MoneyTest.kt",
+    "app/src/test/java/com/mayank/@PKG@/domain/MoneyTest.kt",
 ]
 
 COMMON_EN = {
@@ -111,7 +111,11 @@ def common_strings(app: str, lang: str) -> str:
 
 
 def main():
+    global SRC_NAME, SRC_PKG
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    for a in sys.argv[1:]:
+        if a.startswith("--from="):
+            SRC_NAME = a.split("=", 1)[1]; SRC_PKG = SRC_NAME.lower()
     name, pkg = args[0], args[1]
     reminders = "--no-reminders" not in sys.argv
     src, dst = APPS / SRC_NAME, APPS / name
@@ -119,9 +123,11 @@ def main():
         sys.exit(f"{dst} exists")
     jsrc = f"app/src/main/java/com/mayank/{SRC_PKG}"
     for rel in GENERIC:
-        s = rel.replace("@", jsrc)
+        s = rel.replace("@PKG@", SRC_PKG).replace("@", jsrc)
         d = s.replace(f"/{SRC_PKG}/", f"/{pkg}/")
         (dst / d).parent.mkdir(parents=True, exist_ok=True)
+        if not (src / s).exists():
+            print("skip (not in source):", s); continue
         shutil.copy2(src / s, dst / d)
         if d.endswith((".jar",)):
             continue

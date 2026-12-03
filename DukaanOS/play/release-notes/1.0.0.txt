@@ -1,0 +1,7 @@
+First release of DukaanOS:
+• Quick bills with best sellers on top, any unit incl. 0.5 kg
+• Cash, UPI, card or credit; discount; share on WhatsApp
+• Stock updates with every sale; purchases and count corrections
+• Low-stock alerts and daily reorder reminder
+• Monthly profit after cost and expenses, CSV backup
+• English and Hindi, fully offline, no sign-up

@@ -1,0 +1,27 @@
+Run your shop from your phone. DukaanOS makes quick bills, keeps your stock up to date with every sale and shows how much you really earned this month after costs and expenses. For kirana and general stores, medical, hardware, stationery, mobile and electronics shops, sweet shops, boutiques and every small business. In English and Hindi.
+
+QUICK BILLING
+• Tap products to add them; your best sellers are always at the top
+• Sell by piece, kg, gram, litre, pack, box, dozen, metre or pair, including 0.5 kg or 250 g
+• Change quantity or price on the bill, add items that are not in your list
+• Discount, and payment by cash, UPI, card or credit (udhaar)
+• Send the bill on WhatsApp or any app with your shop name, address and a thank-you line
+
+STOCK THAT KEEPS ITSELF UP TO DATE
+• Stock goes down with every bill and back up if a bill is deleted
+• Record stock you buy with its buying price
+• Correct the count after checking the shelf
+• Low-stock alert level for each product and a daily reminder of what to reorder
+• Value of the stock in your shop at buying price
+
+REAL PROFIT
+• Monthly sales, cost of goods sold, gross profit, expenses and net profit
+• Add rent, salaries, electricity, transport and other expenses
+• Sales by payment mode and your top products
+• List of credit (udhaar) bills and all bills of the month
+
+PRIVATE AND OFFLINE
+• No sign-up, no ads, no internet permission
+• Your shop data stays on your phone. Save a backup file (CSV, opens in Excel or Google Sheets) and restore it on a new phone
+
+DukaanOS bills are simple sale receipts, not GST tax invoices.

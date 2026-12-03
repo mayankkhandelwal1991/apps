@@ -1,0 +1,18 @@
+<en-US>
+First release of DukaanOS:
+• Quick bills with best sellers on top, any unit incl. 0.5 kg
+• Cash, UPI, card or credit; discount; share on WhatsApp
+• Stock updates with every sale; purchases and count corrections
+• Low-stock alerts and daily reorder reminder
+• Monthly profit after cost and expenses, CSV backup
+• English and Hindi, fully offline, no sign-up
+</en-US>
+<hi-IN>
+DukaanOS का पहला संस्करण:
+• सबसे ज़्यादा बिकने वाले ऊपर, 0.5 किलो जैसी हर इकाई में जल्दी बिल
+• नकद, UPI, कार्ड या उधार; छूट; WhatsApp पर भेजें
+• हर बिक्री पर स्टॉक अपडेट; ख़रीद और गिनती सुधार
+• कम स्टॉक अलर्ट और रोज़ का मँगाने का रिमाइंडर
+• लागत और ख़र्च के बाद महीने का मुनाफ़ा, CSV बैकअप
+• हिंदी और अंग्रेज़ी, बिना इंटरनेट, बिना साइन-अप
+</hi-IN>

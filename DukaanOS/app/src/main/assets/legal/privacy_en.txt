@@ -1,0 +1,42 @@
+DukaanOS Privacy Policy
+
+DukaanOS is a billing, stock and profit app for small shops published on Google Play by an independent developer ("we"). This policy explains what happens to your information when you use DukaanOS.
+
+1. Summary
+• DukaanOS works fully offline. It has no internet permission and no account or sign-up.
+• Everything you enter stays on your phone. We never receive, see, sell or share your data.
+• DukaanOS does not use your location, camera, contacts or microphone, does not take or process payments, and has no in-app purchases. Bills are shared only when you choose to send them through WhatsApp or another app.
+• There are no ads, no analytics and no tracking.
+
+2. What DukaanOS stores on your phone
+• Your products: name, unit, selling and buying price, stock quantity, low-stock level and whether they are shown.
+• Your bills: number, date and time, items with quantity and price, discount, payment mode, and an optional customer name and mobile number.
+• Stock purchases and corrections, and the expenses you record (type, date, amount, note).
+• Your shop name, phone, address and bill footer, used only on the bills you share.
+• Your settings: app language, whether daily reminders are on and the time they are shown.
+This data is stored in the app's private storage on your phone. Other apps cannot read it.
+
+3. Notifications
+• DukaanOS asks for permission to show notifications so it can remind you about products at or below their low-stock level. The reminder is created on your phone from your own data; nothing is sent anywhere.
+• You can turn reminders off in DukaanOS's Settings or block notifications in your phone's settings at any time.
+
+4. Backups you choose to make
+• "Save backup" in Settings writes a CSV file to a place you pick (for example Google Drive or your phone's files). That file is under your control; anyone you share it with can read it.
+• Android's own device backup (your Google account backup or phone-to-phone transfer) may include DukaanOS's data if you have turned it on. This backup is managed by Google and your phone, is encrypted, and is not accessible to us. You can turn it off in your phone's settings.
+
+5. Data we collect
+We collect no personal or financial data. DukaanOS does not connect to the internet, so it cannot send anything to us or to third parties.
+
+6. Children
+DukaanOS is meant for adults: adults (18 and over) who run a shop or small business. It is not directed at children under 13.
+
+7. Deleting your data
+• Delete a product, a bill, a stock entry or an expense in the app.
+• Delete everything by clearing the app's storage (Android Settings → Apps → DukaanOS → Storage → Clear storage) or by uninstalling the app.
+• Delete backup files you saved yourself from the place you saved them.
+
+8. Changes
+If this policy changes, the new version will be shown in the app and on this page with a new date.
+
+9. Contact
+Questions about privacy: write to the developer email shown on the DukaanOS Google Play listing.

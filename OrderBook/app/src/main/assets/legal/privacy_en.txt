@@ -1,0 +1,40 @@
+OrderBook Privacy Policy
+
+OrderBook is an order and delivery tracker for small businesses published on Google Play by an independent developer ("we"). This policy explains what happens to your information when you use OrderBook.
+
+1. Summary
+• OrderBook works fully offline. It has no internet permission and no account or sign-up.
+• Everything you enter stays on your phone. We never receive, see, sell or share your data.
+• OrderBook does not read your contacts, does not use your location, camera or microphone, does not take payments and never sends messages by itself: WhatsApp, SMS and calls open in their own apps and you press send or call.
+• There are no ads, no analytics and no tracking.
+
+2. What OrderBook stores on your phone
+• The orders you add: customer name, optional mobile number, what was ordered, details, price, date and time needed, status and booking date.
+• The payments you record against each order: date, amount, mode and an optional note.
+• Your settings: app language, whether daily reminders are on and the time they are shown.
+This data is stored in the app's private storage on your phone. Other apps cannot read it.
+
+3. Notifications
+• OrderBook asks for permission to show notifications so it can remind you about late orders, orders due today and tomorrow, and money still to collect for delivered orders. The reminder is created on your phone from your own data; nothing is sent anywhere.
+• You can turn reminders off in OrderBook's Settings or block notifications in your phone's settings at any time.
+
+4. Backups you choose to make
+• "Save backup" in Settings writes a CSV file to a place you pick (for example Google Drive or your phone's files). That file is under your control; anyone you share it with can read it.
+• Android's own device backup (your Google account backup or phone-to-phone transfer) may include OrderBook's data if you have turned it on. This backup is managed by Google and your phone, is encrypted, and is not accessible to us. You can turn it off in your phone's settings.
+
+5. Data we collect
+We collect no personal or financial data. OrderBook does not connect to the internet, so it cannot send anything to us or to third parties.
+
+6. Children
+OrderBook is meant for adults: adults (18 and over) running a home or small business. It is not directed at children under 13.
+
+7. Deleting your data
+• Delete an order or a payment in the app.
+• Delete everything by clearing the app's storage (Android Settings → Apps → OrderBook → Storage → Clear storage) or by uninstalling the app.
+• Delete backup files you saved yourself from the place you saved them.
+
+8. Changes
+If this policy changes, the new version will be shown in the app and on this page with a new date.
+
+9. Contact
+Questions about privacy: write to the developer email shown on the OrderBook Google Play listing.

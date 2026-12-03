@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# Generates EN/HI store screenshots with fictional demo data into play/screenshots/.
+# Needs a booted Android *emulator* (Android 13+). Not your phone: the test run replaces the installed debug app.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+. scripts/env.sh
+adb shell settings put global sysui_demo_allowed 1
+adb shell am broadcast -a com.android.systemui.demo -e command enter >/dev/null
+adb shell am broadcast -a com.android.systemui.demo -e command clock -e hhmm 1000 >/dev/null
+adb shell am broadcast -a com.android.systemui.demo -e command battery -e level 100 -e plugged false >/dev/null
+adb shell am broadcast -a com.android.systemui.demo -e command notifications -e visible false >/dev/null
+adb shell rm -rf /sdcard/orderbook_screens
+./gradlew connectedDebugAndroidTest \
+  -Pandroid.testInstrumentationRunnerArguments.class=com.mayank.orderbook.ScreenshotTest \
+  -Pandroid.testInstrumentationRunnerArguments.screenshots=true
+mkdir -p play/screenshots
+adb pull /sdcard/orderbook_screens/. play/screenshots/
+adb shell am broadcast -a com.android.systemui.demo -e command exit >/dev/null

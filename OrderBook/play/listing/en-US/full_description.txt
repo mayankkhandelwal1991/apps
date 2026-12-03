@@ -1,0 +1,26 @@
+Stop keeping orders in WhatsApp chats and notebooks. OrderBook keeps every order with its date, time, price and advance, shows what to make and deliver today and tomorrow, and tells you how much money is still to collect. For home bakers and cake makers, tailors and boutiques, caterers and tiffin services, mehendi artists, florists, gift, craft and print shops. In English and Hindi.
+
+ORDERS BY DAY
+• Late, today, tomorrow and later, with the delivery time
+• Status in one tap: new, making, ready, delivered or cancelled
+• Details for each order: design, size, message, address, measurements
+• Repeat an order for a regular customer in one tap; earlier customers fill in by name
+
+ADVANCE AND BALANCE
+• Price, advance and every later payment by cash, UPI or bank
+• Balance worked out for each order
+• Money tab: total still to collect, who owes it, money received this month
+
+WHATSAPP MESSAGES READY TO SEND
+• Order confirmation with date, time, price, advance and balance
+• "Your order is ready" and payment reminder messages
+• Opens WhatsApp or WhatsApp Business with the message typed; you press send. Or SMS or any app
+
+DAILY REMINDER
+• One notification at the time you choose: late orders, today's and tomorrow's orders, and money to collect
+
+PRIVATE AND OFFLINE
+• No sign-up, no ads, no internet permission
+• Your orders stay on your phone. Save a backup file (CSV, opens in Excel or Google Sheets) and restore it on a new phone
+
+OrderBook is not affiliated with WhatsApp or Meta.

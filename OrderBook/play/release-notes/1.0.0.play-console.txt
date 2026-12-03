@@ -1,0 +1,18 @@
+<en-US>
+First release of OrderBook:
+• Orders by day: late, today, tomorrow, later, with time
+• Status: new, making, ready, delivered, cancelled
+• Advance, payments and balance; money still to collect
+• WhatsApp confirmation, ready and payment messages
+• Repeat orders, daily reminder, CSV backup
+• English and Hindi, fully offline, no sign-up
+</en-US>
+<hi-IN>
+OrderBook का पहला संस्करण:
+• दिन के हिसाब से ऑर्डर: देर वाले, आज, कल, बाद के, समय के साथ
+• स्थिति: नया, बन रहा, तैयार, पहुँचाया, रद्द
+• एडवांस, भुगतान और बाकी; वसूलने वाला पैसा
+• WhatsApp पर कन्फ़र्मेशन, तैयार और भुगतान मैसेज
+• ऑर्डर दोहराएँ, रोज़ का रिमाइंडर, CSV बैकअप
+• हिंदी और अंग्रेज़ी, बिना इंटरनेट, बिना साइन-अप
+</hi-IN>

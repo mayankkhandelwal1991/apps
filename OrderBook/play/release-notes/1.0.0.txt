@@ -1,0 +1,7 @@
+First release of OrderBook:
+• Orders by day: late, today, tomorrow, later, with time
+• Status: new, making, ready, delivered, cancelled
+• Advance, payments and balance; money still to collect
+• WhatsApp confirmation, ready and payment messages
+• Repeat orders, daily reminder, CSV backup
+• English and Hindi, fully offline, no sign-up

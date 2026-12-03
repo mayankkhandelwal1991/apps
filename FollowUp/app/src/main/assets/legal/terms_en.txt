@@ -1,0 +1,30 @@
+FollowUp Terms of Use
+
+By using FollowUp you agree to these terms.
+
+1. What FollowUp is
+• FollowUp is a personal list of people to follow up with, plus a shortcut to message or call them from your own apps.
+• It is not affiliated with WhatsApp or Meta. Use it only to contact people who expect to hear from you, and follow WhatsApp's terms and the laws on unsolicited messages that apply to you.
+
+2. Reminders
+• Reminders depend on your phone: battery saving, "do not disturb", blocked notifications, a wrong date or time, or the app being force-stopped can delay or stop them.
+• Follow-up dates and amounts come from what you enter. The developer is not responsible for missed follow-ups, lost business or messages you send.
+
+3. Your data and backups
+• Your leads, their history and your saved messages are stored only on your phone. If the phone is lost, reset, or the app is uninstalled without a backup, the data cannot be recovered by us.
+• Keep regular backups with Settings → Save backup, and keep the backup files safe.
+
+4. No warranty
+FollowUp is provided "as is", without warranties. To the extent the law allows, the developer is not liable for losses arising from use of the app or from lost data.
+
+5. Fair use
+Do not copy, modify or redistribute the app, or use it for anything unlawful.
+
+6. Changes
+These terms may be updated; the current version is always in the app and on the FollowUp website.
+
+7. Law
+These terms are governed by the laws of India.
+
+8. Contact
+Write to the developer email shown on the FollowUp Google Play listing.

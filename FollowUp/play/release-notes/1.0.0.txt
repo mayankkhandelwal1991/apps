@@ -1,0 +1,7 @@
+First release of FollowUp:
+• Today's follow-ups with overdue first
+• Quick next date: tomorrow, 3 days, 1 week, 2 weeks, 1 month
+• WhatsApp, SMS or call with saved message templates
+• Lead stages, tags, expected amount, search and history
+• Daily reminder and CSV backup
+• English and Hindi, fully offline, no sign-up

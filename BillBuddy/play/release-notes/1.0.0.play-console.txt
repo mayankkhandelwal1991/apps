@@ -1,0 +1,18 @@
+<en-US>
+First release of BillBuddy:
+• Bills, EMIs and subscriptions in one list
+• Daily reminder before due dates (choose days and time)
+• Mark paid or skip; EMIs count down
+• Month calendar and paid history
+• CSV backup and restore
+• English and Hindi, fully offline, no sign-up
+</en-US>
+<hi-IN>
+BillBuddy का पहला संस्करण:
+• बिल, EMI और सब्सक्रिप्शन एक लिस्ट में
+• ड्यू डेट से पहले रोज़ का रिमाइंडर (दिन और समय चुनें)
+• चुकाया मार्क करें या छोड़ें; EMI गिनती
+• महीने का कैलेंडर और भुगतान का इतिहास
+• CSV बैकअप और रीस्टोर
+• हिंदी और अंग्रेज़ी, बिना इंटरनेट, बिना साइन-अप
+</hi-IN>

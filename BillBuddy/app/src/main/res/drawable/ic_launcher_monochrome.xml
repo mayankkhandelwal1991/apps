@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Themed-icon version (Android 13+): single colour silhouette. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#000000" android:fillType="evenOdd"
+        android:pathData="M38,29 H62 A4,4 0 0 1 66,33 V77 L62,73 L58,77 L54,73 L50,77 L46,73 L42,77 L38,73 L34,77 V33 A4,4 0 0 1 38,29 Z M40,38 H58 V42 H40 Z M40,47 H55 V51 H40 Z M40,56 H52 V60 H40 Z" />
+    <path android:fillColor="#000000" android:fillType="evenOdd"
+        android:pathData="M70,44 m-12,0 a12,12 0 1,0 24,0 a12,12 0 1,0 -24,0 Z M70,36.5 C66.9,36.5 65.2,38.9 65.2,41.8 V45.4 L63.5,47.6 H76.5 L74.8,45.4 V41.8 C74.8,38.9 73.1,36.5 70,36.5 Z M68.2,49 A1.8,1.8 0 0 0 71.8,49 Z" />
+</vector>

@@ -1,0 +1,7 @@
+First release of BillBuddy:
+• Bills, EMIs and subscriptions in one list
+• Daily reminder before due dates (choose days and time)
+• Mark paid or skip; EMIs count down
+• Month calendar and paid history
+• CSV backup and restore
+• English and Hindi, fully offline, no sign-up

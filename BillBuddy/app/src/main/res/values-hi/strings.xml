@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="legal_last_updated">अंतिम अपडेट: 3 दिसंबर 2026</string>
+
+    <string name="welcome_tagline">कोई भी ड्यू डेट न छूटे</string>
+    <string name="welcome_title">आपके सारे बिल और EMI, हर एक से पहले रिमाइंडर के साथ</string>
+    <string name="welcome_point_1">बिजली, मोबाइल, क्रेडिट कार्ड, किराया, EMI और सब्सक्रिप्शन एक बार जोड़ें</string>
+    <string name="welcome_point_2">हर ड्यू डेट से कुछ दिन पहले रिमाइंडर पाएँ</string>
+    <string name="welcome_point_3">पूरा महीना कैलेंडर पर देखें और कितना चुकाना है</string>
+    <string name="welcome_point_4">कोई साइन-अप नहीं, बैंक का कोई एक्सेस नहीं। सब कुछ आपके फ़ोन पर रहता है।</string>
+    <string name="welcome_privacy">BillBuddy बिल नहीं भरता और आपके SMS नहीं पढ़ता। यह सिर्फ़ याद दिलाता है। आपका डेटा फ़ोन से बाहर नहीं जाता; फ़ोन बदलते समय सेटिंग्स से बैकअप फ़ाइल ले लें।</string>
+    <string name="welcome_start">शुरू करें</string>
+    <string name="language_label">भाषा / Language</string>
+
+    <string name="tab_bills">बिल</string>
+    <string name="tab_calendar">कैलेंडर</string>
+    <string name="tab_history">चुकाए</string>
+    <string name="tab_settings">सेटिंग्स</string>
+
+    <string name="action_add_bill">बिल जोड़ें</string>
+    <string name="action_allow">अनुमति दें</string>
+    <string name="action_allow_notifications">सूचनाओं की अनुमति दें</string>
+    <string name="action_back">वापस</string>
+    <string name="action_cancel">रद्द करें</string>
+    <string name="action_delete">हटाएँ</string>
+    <string name="action_edit">बदलें</string>
+    <string name="action_mark_paid">चुकाया हुआ मार्क करें</string>
+    <string name="action_ok">ठीक है</string>
+    <string name="action_paid">चुकाया</string>
+    <string name="action_save_bill">बिल सेव करें</string>
+    <string name="action_skip">इस बार छोड़ें</string>
+    <string name="month_previous">पिछला महीना</string>
+    <string name="month_next">अगला महीना</string>
+    <string name="date_today">आज</string>
+
+    <string name="due_today">आज देय</string>
+    <string name="due_tomorrow">कल देय</string>
+    <plurals name="due_in_days">
+        <item quantity="one">%1$d दिन में देय</item>
+        <item quantity="other">%1$d दिन में देय</item>
+    </plurals>
+    <plurals name="overdue_days">
+        <item quantity="one">%1$d दिन से बकाया</item>
+        <item quantity="other">%1$d दिन से बकाया</item>
+    </plurals>
+    <plurals name="remind_days_before">
+        <item quantity="one">%1$d दिन पहले</item>
+        <item quantity="other">%1$d दिन पहले</item>
+    </plurals>
+    <string name="remind_on_day">ड्यू डेट वाले दिन</string>
+    <string name="status_done">पूरा चुकाया · आगे कोई ड्यू डेट नहीं</string>
+    <string name="bill_amount_varies">बदलती रहती है</string>
+    <string name="bill_autopay_short">ऑटोपे</string>
+
+    <string name="home_to_pay">इस महीने चुकाना है</string>
+    <string name="home_paid_month">इस महीने चुकाया: %1$s</string>
+    <string name="home_overdue_count">बकाया: %1$d</string>
+    <string name="home_allow_notifications">सूचनाओं की अनुमति दें ताकि BillBuddy ड्यू डेट से पहले याद दिला सके।</string>
+    <string name="home_overdue">बकाया</string>
+    <string name="home_this_week">अगले 7 दिनों में देय</string>
+    <string name="home_later">आने वाले</string>
+    <string name="home_finished">पूरे हुए</string>
+    <string name="home_all_clear">इस हफ़्ते कुछ देय नहीं। 🎉</string>
+    <string name="home_empty_title">अपना पहला बिल जोड़ें</string>
+    <string name="home_empty_body">शुरू करने के लिए एक चुनें। ड्यू डेट से पहले आपको रिमाइंडर मिलेगा।</string>
+    <string name="home_other_bill">अन्य</string>
+
+    <string name="calendar_month_total">इस महीने के बिल</string>
+    <string name="calendar_on_day">%1$s को देय</string>
+    <string name="calendar_empty_title">कुछ देय नहीं</string>
+    <string name="calendar_empty_body">आपके जोड़े गए बिल उनकी ड्यू डेट पर दिखेंगे।</string>
+
+    <string name="history_paid_in">%1$s में चुकाया</string>
+    <string name="history_count">भुगतान: %1$d</string>
+    <string name="history_by_kind">प्रकार के अनुसार</string>
+    <string name="history_payments">भुगतान</string>
+    <string name="history_paid_on">%1$s को चुकाया</string>
+    <string name="history_empty_title">इस महीने कोई भुगतान नहीं</string>
+    <string name="history_empty_body">बिल चुकाने पर उस पर \"चुकाया\" दबाएँ, वह यहाँ दिखेगा।</string>
+
+    <string name="detail_repeat">दोहराव</string>
+    <string name="detail_reminder">रिमाइंडर</string>
+    <string name="detail_yes">हाँ</string>
+    <string name="detail_installments_left">बाकी EMI</string>
+    <string name="detail_after_that">उसके बाद देय</string>
+    <string name="detail_payments">भुगतान का इतिहास</string>
+    <string name="detail_no_payments">अभी कोई भुगतान नहीं</string>
+    <string name="detail_no_payments_body">इस बिल को चुकाया मार्क करने पर भुगतान यहाँ रखा जाता है।</string>
+
+    <string name="pay_title">%1$s चुकाएँ</string>
+    <string name="pay_due_on">ड्यू डेट: %1$s</string>
+    <string name="pay_next_hint">इसके बाद बिल अपनी अगली ड्यू डेट पर चला जाएगा।</string>
+    <string name="pay_amount">चुकाई गई रकम</string>
+    <string name="pay_paid_on">चुकाने की तारीख</string>
+    <string name="pay_note">नोट (वैकल्पिक)</string>
+    <string name="skip_title">यह ड्यू डेट छोड़ें?</string>
+    <string name="skip_body">भुगतान दर्ज किए बिना बिल अगली ड्यू डेट पर चला जाएगा।</string>
+    <string name="delete_payment_title">यह भुगतान हटाएँ?</string>
+    <string name="delete_payment_body">सिर्फ़ रिकॉर्ड हटेगा। बिल की ड्यू डेट नहीं बदलेगी।</string>
+
+    <string name="add_title">नया बिल</string>
+    <string name="edit_title">बिल बदलें</string>
+    <string name="edit_kind">प्रकार</string>
+    <string name="edit_name">नाम</string>
+    <string name="edit_name_hint">जैसे: घर की बिजली, मेरा मोबाइल, ऑफ़िस कार्ड</string>
+    <string name="edit_amount">रकम</string>
+    <string name="edit_amount_hint">अगर हर बार बदलती है तो खाली छोड़ें</string>
+    <string name="edit_due_date">ड्यू डेट</string>
+    <string name="edit_repeat">दोहराव</string>
+    <string name="edit_installments">बाकी EMI (वैकल्पिक)</string>
+    <string name="edit_installments_hint">आखिरी EMI के बाद बिल पूरा हो जाएगा</string>
+    <string name="edit_remind">याद दिलाएँ</string>
+    <string name="edit_autopay">ऑटोपे चालू है</string>
+    <string name="edit_autopay_hint">बैंक से अपने-आप कटता है। आपको सिर्फ़ ड्यू डेट वाले दिन याद दिलाया जाएगा।</string>
+    <string name="edit_note">नोट</string>
+    <string name="edit_note_hint">कंज़्यूमर नंबर, अकाउंट, UPI ID…</string>
+    <string name="delete_bill_title">यह बिल हटाएँ?</string>
+    <string name="delete_bill_body">इसके रिमाइंडर बंद हो जाएँगे। पुराने भुगतान इतिहास में रहेंगे।</string>
+    <string name="error_amount">₹0.01 से ₹1,00,00,000 के बीच रकम डालें</string>
+    <string name="error_installments">1 से 600 के बीच संख्या डालें</string>
+
+    <string name="repeat_once">सिर्फ़ एक बार</string>
+    <string name="repeat_monthly">हर महीने</string>
+    <string name="repeat_bimonthly">हर 2 महीने</string>
+    <string name="repeat_quarterly">हर 3 महीने</string>
+    <string name="repeat_half_yearly">हर 6 महीने</string>
+    <string name="repeat_yearly">हर साल</string>
+
+    <string name="settings_reminders">रिमाइंडर</string>
+    <string name="settings_daily_reminder">रोज़ का रिमाइंडर</string>
+    <string name="settings_reminders_hint">दिन में एक सूचना, जिसमें जल्द देय या बकाया बिल हों।</string>
+    <string name="settings_reminder_time">याद दिलाने का समय</string>
+    <string name="settings_notifications_off">BillBuddy के लिए सूचनाएँ बंद हैं, इसलिए रिमाइंडर नहीं दिख सकते।</string>
+    <string name="settings_remind_now">आज का रिमाइंडर अभी दिखाएँ</string>
+    <string name="settings_reminded">रिमाइंडर दिखाया गया। बिल: %1$d</string>
+    <string name="settings_nothing_due">जल्द कुछ देय नहीं है। आज रिमाइंडर की ज़रूरत नहीं।</string>
+    <string name="settings_notifications_blocked">पहले सूचनाओं की अनुमति दें</string>
+    <string name="settings_backup">बैकअप</string>
+    <string name="settings_backup_hint">आपका डेटा सिर्फ़ इसी फ़ोन पर है। बैकअप फ़ाइल (CSV, Excel या Google Sheets में खुलती है) Google Drive या अपनी फ़ाइलों में सेव करें और नए फ़ोन पर रीस्टोर करें।</string>
+    <string name="settings_export">बैकअप सेव करें</string>
+    <string name="settings_import">रीस्टोर करें</string>
+    <string name="settings_exported">बैकअप सेव हुआ। बिल: %1$d</string>
+    <string name="settings_imported">रीस्टोर हुआ। बिल: %1$d, भुगतान: %2$d, छोड़ी गई लाइनें: %3$d</string>
+    <string name="settings_import_failed">यह BillBuddy की बैकअप फ़ाइल नहीं है</string>
+    <string name="settings_file_error">फ़ाइल पढ़ी या लिखी नहीं जा सकी</string>
+    <string name="settings_restore_title">यह बैकअप रीस्टोर करें?</string>
+    <string name="settings_restore_body">इस फ़ोन के सभी बिल और भुगतान फ़ाइल वाले डेटा से बदल दिए जाएँगे।</string>
+    <string name="settings_restore_confirm">बदलें और रीस्टोर करें</string>
+    <string name="settings_about">ऐप के बारे में</string>
+    <string name="settings_privacy">गोपनीयता नीति</string>
+    <string name="settings_terms">उपयोग की शर्तें</string>
+    <string name="settings_version">वर्शन %1$s</string>
+
+    <string name="notif_channel">बिल रिमाइंडर</string>
+    <string name="notif_channel_desc">जल्द देय या बकाया बिलों का रोज़ का रिमाइंडर</string>
+    <string name="notif_title_many">जल्द चुकाने वाले बिल: %1$d</string>
+    <string name="notif_tap">BillBuddy खोलकर चुकाया मार्क करें</string>
+
+    <string name="kind_electricity">बिजली</string>
+    <string name="kind_mobile">मोबाइल रिचार्ज</string>
+    <string name="kind_broadband">ब्रॉडबैंड / वाई-फ़ाई</string>
+    <string name="kind_dth">DTH / केबल TV</string>
+    <string name="kind_gas">गैस सिलेंडर / PNG</string>
+    <string name="kind_water">पानी</string>
+    <string name="kind_credit_card">क्रेडिट कार्ड</string>
+    <string name="kind_loan_emi">लोन EMI</string>
+    <string name="kind_insurance">बीमा</string>
+    <string name="kind_rent">किराया</string>
+    <string name="kind_subscription">सब्सक्रिप्शन</string>
+    <string name="kind_fees">स्कूल / कॉलेज फ़ीस</string>
+    <string name="kind_maintenance">सोसाइटी मेंटेनेंस</string>
+    <string name="kind_investment">SIP / RD</string>
+    <string name="kind_other">अन्य</string>
+</resources>

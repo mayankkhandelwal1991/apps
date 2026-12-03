@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">BillBuddy</string>
+    <string name="legal_last_updated">Last updated: 3 December 2026</string>
+
+    <string name="welcome_tagline">Never miss a due date</string>
+    <string name="welcome_title">All your bills and EMIs, with a reminder before each one</string>
+    <string name="welcome_point_1">Add electricity, mobile, credit card, rent, EMIs and subscriptions once</string>
+    <string name="welcome_point_2">Get a reminder a few days before each due date</string>
+    <string name="welcome_point_3">See the whole month on a calendar and what you have to pay</string>
+    <string name="welcome_point_4">No sign-up, no bank access. Everything stays on your phone.</string>
+    <string name="welcome_privacy">BillBuddy does not pay bills or read your SMS. It only reminds you. Your data never leaves your phone; take a backup file from Settings when you change phones.</string>
+    <string name="welcome_start">Get started</string>
+    <string name="language_label">भाषा / Language</string>
+
+    <string name="tab_bills">Bills</string>
+    <string name="tab_calendar">Calendar</string>
+    <string name="tab_history">Paid</string>
+    <string name="tab_settings">Settings</string>
+
+    <string name="action_add_bill">Add bill</string>
+    <string name="action_allow">Allow</string>
+    <string name="action_allow_notifications">Allow notifications</string>
+    <string name="action_back">Back</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_edit">Edit</string>
+    <string name="action_mark_paid">Mark as paid</string>
+    <string name="action_ok">OK</string>
+    <string name="action_paid">Paid</string>
+    <string name="action_save_bill">Save bill</string>
+    <string name="action_skip">Skip this time</string>
+    <string name="month_previous">Previous month</string>
+    <string name="month_next">Next month</string>
+    <string name="date_today">Today</string>
+
+    <string name="due_today">Due today</string>
+    <string name="due_tomorrow">Due tomorrow</string>
+    <plurals name="due_in_days">
+        <item quantity="one">Due in %1$d day</item>
+        <item quantity="other">Due in %1$d days</item>
+    </plurals>
+    <plurals name="overdue_days">
+        <item quantity="one">Overdue by %1$d day</item>
+        <item quantity="other">Overdue by %1$d days</item>
+    </plurals>
+    <plurals name="remind_days_before">
+        <item quantity="one">%1$d day before</item>
+        <item quantity="other">%1$d days before</item>
+    </plurals>
+    <string name="remind_on_day">On the due date</string>
+    <string name="status_done">Paid off · no more due dates</string>
+    <string name="bill_amount_varies">Varies</string>
+    <string name="bill_autopay_short">Autopay</string>
+
+    <string name="home_to_pay">To pay this month</string>
+    <string name="home_paid_month">Paid this month: %1$s</string>
+    <string name="home_overdue_count">Overdue: %1$d</string>
+    <string name="home_allow_notifications">Allow notifications so BillBuddy can remind you before due dates.</string>
+    <string name="home_overdue">Overdue</string>
+    <string name="home_this_week">Due in the next 7 days</string>
+    <string name="home_later">Coming up</string>
+    <string name="home_finished">Finished</string>
+    <string name="home_all_clear">Nothing due this week. 🎉</string>
+    <string name="home_empty_title">Add your first bill</string>
+    <string name="home_empty_body">Pick one to start. You will get a reminder before it is due.</string>
+    <string name="home_other_bill">Other</string>
+
+    <string name="calendar_month_total">Bills this month</string>
+    <string name="calendar_on_day">Due on %1$s</string>
+    <string name="calendar_empty_title">Nothing due</string>
+    <string name="calendar_empty_body">Bills you add appear on their due dates.</string>
+
+    <string name="history_paid_in">Paid in %1$s</string>
+    <string name="history_count">Payments: %1$d</string>
+    <string name="history_by_kind">By type</string>
+    <string name="history_payments">Payments</string>
+    <string name="history_paid_on">Paid %1$s</string>
+    <string name="history_empty_title">No payments this month</string>
+    <string name="history_empty_body">Tap \"Paid\" on a bill when you pay it and it shows up here.</string>
+
+    <string name="detail_repeat">Repeats</string>
+    <string name="detail_reminder">Reminder</string>
+    <string name="detail_yes">Yes</string>
+    <string name="detail_installments_left">EMIs left</string>
+    <string name="detail_after_that">Due after that</string>
+    <string name="detail_payments">Payment history</string>
+    <string name="detail_no_payments">No payments yet</string>
+    <string name="detail_no_payments_body">When you mark this bill as paid, the payment is kept here.</string>
+
+    <string name="pay_title">Pay %1$s</string>
+    <string name="pay_due_on">Due on %1$s</string>
+    <string name="pay_next_hint">The bill then moves to its next due date.</string>
+    <string name="pay_amount">Amount paid</string>
+    <string name="pay_paid_on">Paid on</string>
+    <string name="pay_note">Note (optional)</string>
+    <string name="skip_title">Skip this due date?</string>
+    <string name="skip_body">The bill moves to its next due date without recording a payment.</string>
+    <string name="delete_payment_title">Delete this payment?</string>
+    <string name="delete_payment_body">Only the record is removed. The bill\'s due date does not change.</string>
+
+    <string name="add_title">New bill</string>
+    <string name="edit_title">Edit bill</string>
+    <string name="edit_kind">Type</string>
+    <string name="edit_name">Name</string>
+    <string name="edit_name_hint">For example: Home electricity, My mobile, Office card</string>
+    <string name="edit_amount">Amount</string>
+    <string name="edit_amount_hint">Leave empty if it changes every time</string>
+    <string name="edit_due_date">Due date</string>
+    <string name="edit_repeat">Repeats</string>
+    <string name="edit_installments">EMIs left (optional)</string>
+    <string name="edit_installments_hint">The bill finishes after the last EMI</string>
+    <string name="edit_remind">Remind me</string>
+    <string name="edit_autopay">Autopay is on</string>
+    <string name="edit_autopay_hint">Paid automatically from your bank. You are only reminded on the due date.</string>
+    <string name="edit_note">Note</string>
+    <string name="edit_note_hint">Consumer number, account, UPI ID…</string>
+    <string name="delete_bill_title">Delete this bill?</string>
+    <string name="delete_bill_body">Its reminders stop. Past payments stay in your history.</string>
+    <string name="error_amount">Enter an amount between ₹0.01 and ₹1,00,00,000</string>
+    <string name="error_installments">Enter a number from 1 to 600</string>
+
+    <string name="repeat_once">Only once</string>
+    <string name="repeat_monthly">Every month</string>
+    <string name="repeat_bimonthly">Every 2 months</string>
+    <string name="repeat_quarterly">Every 3 months</string>
+    <string name="repeat_half_yearly">Every 6 months</string>
+    <string name="repeat_yearly">Every year</string>
+
+    <string name="settings_reminders">Reminders</string>
+    <string name="settings_daily_reminder">Daily reminder</string>
+    <string name="settings_reminders_hint">One notification a day listing bills that are due soon or overdue.</string>
+    <string name="settings_reminder_time">Remind me at</string>
+    <string name="settings_notifications_off">Notifications are turned off for BillBuddy, so reminders cannot be shown.</string>
+    <string name="settings_remind_now">Show today\'s reminder now</string>
+    <string name="settings_reminded">Reminder shown. Bills listed: %1$d</string>
+    <string name="settings_nothing_due">Nothing is due soon. No reminder needed today.</string>
+    <string name="settings_notifications_blocked">Allow notifications first</string>
+    <string name="settings_backup">Backup</string>
+    <string name="settings_backup_hint">Your data is only on this phone. Save a backup file (CSV, opens in Excel or Google Sheets) to Google Drive or your files, and restore it on a new phone.</string>
+    <string name="settings_export">Save backup</string>
+    <string name="settings_import">Restore</string>
+    <string name="settings_exported">Backup saved. Bills: %1$d</string>
+    <string name="settings_imported">Restored. Bills: %1$d, payments: %2$d, lines skipped: %3$d</string>
+    <string name="settings_import_failed">This file is not a BillBuddy backup</string>
+    <string name="settings_file_error">Could not read or write the file</string>
+    <string name="settings_restore_title">Restore this backup?</string>
+    <string name="settings_restore_body">All bills and payments on this phone will be replaced by the ones in the file.</string>
+    <string name="settings_restore_confirm">Replace and restore</string>
+    <string name="settings_about">About</string>
+    <string name="settings_privacy">Privacy policy</string>
+    <string name="settings_terms">Terms of use</string>
+    <string name="settings_version">Version %1$s</string>
+
+    <string name="notif_channel">Bill reminders</string>
+    <string name="notif_channel_desc">Daily reminder for bills that are due soon or overdue</string>
+    <string name="notif_title_many">Bills to pay soon: %1$d</string>
+    <string name="notif_tap">Tap to open BillBuddy and mark it paid</string>
+
+    <string name="kind_electricity">Electricity</string>
+    <string name="kind_mobile">Mobile recharge</string>
+    <string name="kind_broadband">Broadband / Wi-Fi</string>
+    <string name="kind_dth">DTH / Cable TV</string>
+    <string name="kind_gas">Gas cylinder / PNG</string>
+    <string name="kind_water">Water</string>
+    <string name="kind_credit_card">Credit card</string>
+    <string name="kind_loan_emi">Loan EMI</string>
+    <string name="kind_insurance">Insurance</string>
+    <string name="kind_rent">Rent</string>
+    <string name="kind_subscription">Subscription</string>
+    <string name="kind_fees">School / college fees</string>
+    <string name="kind_maintenance">Society maintenance</string>
+    <string name="kind_investment">SIP / RD</string>
+    <string name="kind_other">Other</string>
+</resources>

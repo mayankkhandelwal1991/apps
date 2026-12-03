@@ -1,0 +1,33 @@
+Never pay a late fee again. BillBuddy keeps all your bills, EMIs and subscriptions in one simple list and reminds you before each due date. In English and Hindi.
+
+ADD A BILL IN SECONDS
+• Electricity, mobile recharge, broadband / Wi-Fi, DTH, gas, water
+• Credit card, loan EMI, insurance premium, rent, school fees
+• Society maintenance, SIP / RD, OTT subscriptions and anything else
+• Fixed amount or "varies" (for bills like electricity and credit cards)
+• Repeats every month, 2 months, 3 months, 6 months, every year, or only once
+• Bills on the 31st come back correctly in shorter months
+
+REMINDERS THAT FIT YOU
+• One daily notification listing bills that are due soon or overdue
+• Choose when: on the due date, or 1, 3 or 7 days before
+• Pick the reminder time: morning, afternoon or night
+• Bills on autopay only remind you on the due date
+
+PAY, SKIP OR TRACK EMIs
+• Tap "Paid" and the bill moves to its next due date automatically
+• Record the amount actually paid, the date and a note (UPI, cheque, etc.)
+• Skip a month without a payment when you need to
+• For loans, set the EMIs left and BillBuddy counts them down
+
+SEE YOUR MONTH
+• Home: total to pay this month, what is overdue and what is due this week
+• Calendar: every due date of the month at a glance
+• Paid: what you paid each month, by type
+
+PRIVATE AND OFFLINE
+• No sign-up, no ads, no internet permission
+• Does not read your SMS and has no access to your bank
+• Your data stays on your phone. Save a backup file (CSV, opens in Excel or Google Sheets) and restore it on a new phone
+
+BillBuddy only reminds you. It does not pay bills; you pay through your own bank, biller or UPI app.

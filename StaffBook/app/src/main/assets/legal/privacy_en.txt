@@ -1,0 +1,41 @@
+StaffBook Privacy Policy
+
+StaffBook is a staff attendance and salary app published on Google Play by an independent developer ("we"). This policy explains what happens to your information when you use StaffBook.
+
+1. Summary
+• StaffBook works fully offline. It has no internet permission and no account or sign-up.
+• Everything you enter stays on your phone. We never receive, see, sell or share your data.
+• StaffBook does not use your location, camera, contacts or microphone, it does not read your staff's phones, and it has no chat, social features or in-app purchases.
+• There are no ads, no analytics and no tracking.
+
+2. What StaffBook stores on your phone
+• The staff you add: name, optional phone number, role, monthly salary or daily wage, joining and leaving dates and an optional note.
+• The attendance you mark for each day: present, half day, absent, paid leave or unpaid leave.
+• Money entries you record: salary paid, advances, bonuses, overtime and deductions, with date, amount and an optional note.
+• Your settings: app language, whether daily reminders are on and the time they are shown.
+This data is stored in the app's private storage on your phone. Other apps cannot read it.
+
+3. Notifications
+• StaffBook asks for permission to show notifications so it can remind you about attendance not yet marked today and salaries still to pay at the start of the month. The reminder is created on your phone from your own data; nothing is sent anywhere.
+• You can turn reminders off in StaffBook's Settings or block notifications in your phone's settings at any time.
+
+4. Backups you choose to make
+• "Save backup" in Settings writes a CSV file to a place you pick (for example Google Drive or your phone's files). That file is under your control; anyone you share it with can read it.
+• Android's own device backup (your Google account backup or phone-to-phone transfer) may include StaffBook's data if you have turned it on. This backup is managed by Google and your phone, is encrypted, and is not accessible to us. You can turn it off in your phone's settings.
+
+5. Data we collect
+We collect no personal or financial data. StaffBook does not connect to the internet, so it cannot send anything to us or to third parties.
+
+6. Children
+StaffBook is meant for adults: adults (18 and over) who employ staff, such as shop owners, small businesses and households. It is not directed at children under 13.
+
+7. Deleting your data
+• Delete a staff member, a day's attendance or a money entry in the app.
+• Delete everything by clearing the app's storage (Android Settings → Apps → StaffBook → Storage → Clear storage) or by uninstalling the app.
+• Delete backup files you saved yourself from the place you saved them.
+
+8. Changes
+If this policy changes, the new version will be shown in the app and on this page with a new date.
+
+9. Contact
+Questions about privacy: write to the developer email shown on the StaffBook Google Play listing.

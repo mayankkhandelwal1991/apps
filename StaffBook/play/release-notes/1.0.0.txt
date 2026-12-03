@@ -1,0 +1,7 @@
+First release of StaffBook:
+• Daily attendance for all staff in a few taps
+• Salary from attendance, monthly or daily wage
+• Advances, bonuses, overtime, deductions and payments
+• Shareable salary slips and a daily reminder
+• CSV backup
+• English and Hindi, fully offline, no sign-up

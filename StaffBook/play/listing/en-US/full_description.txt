@@ -1,0 +1,28 @@
+Throw away the attendance register. StaffBook keeps attendance for your staff, works out their salary from it and tracks every advance and payment, so month-end settlement takes a minute. For shops, offices, workshops, restaurants, factories and homes with a maid, cook or driver. In English and Hindi.
+
+ATTENDANCE IN A FEW TAPS
+• See everyone on one screen and mark present, half day, absent, paid leave or unpaid leave
+• "Mark everyone else present" in one tap
+• Go back to any day to correct a mark
+• Monthly staff: only mark absences, unmarked days count as present
+
+SALARY WORKED OUT FOR YOU
+• Monthly salary or daily wage for each person
+• Pay is calculated from attendance, including half days and unpaid leave
+• Joining and leaving dates are handled for part months
+• See what each person has earned this month and what you still owe
+
+ADVANCES, BONUSES AND PAYMENTS
+• Record salary paid, advances, bonuses, overtime and deductions
+• Advances are recovered automatically from the balance
+• Full history for every staff member
+
+SALARY SLIPS AND REMINDERS
+• Share a clear monthly salary slip on WhatsApp or SMS
+• A daily reminder at the time you choose: attendance not marked, or salaries still to pay at the start of the month
+
+PRIVATE AND OFFLINE
+• No sign-up, no ads, no internet permission
+• Your data stays on your phone. Save a backup file (CSV, opens in Excel or Google Sheets) and restore it on a new phone
+
+StaffBook is a personal record. It does not calculate tax, PF or ESI and does not make payments.

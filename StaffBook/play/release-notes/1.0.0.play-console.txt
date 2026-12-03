@@ -1,0 +1,18 @@
+<en-US>
+First release of StaffBook:
+• Daily attendance for all staff in a few taps
+• Salary from attendance, monthly or daily wage
+• Advances, bonuses, overtime, deductions and payments
+• Shareable salary slips and a daily reminder
+• CSV backup
+• English and Hindi, fully offline, no sign-up
+</en-US>
+<hi-IN>
+StaffBook का पहला संस्करण:
+• कुछ टैप में सब स्टाफ़ की रोज़ की हाज़िरी
+• हाज़िरी से तनख़्वाह, महीने या रोज़ की मज़दूरी
+• एडवांस, बोनस, ओवरटाइम, कटौती और भुगतान
+• सैलरी स्लिप भेजें और रोज़ का रिमाइंडर
+• CSV बैकअप
+• हिंदी और अंग्रेज़ी, बिना इंटरनेट, बिना साइन-अप
+</hi-IN>

@@ -65,6 +65,13 @@ android {
     }
     androidResources {
         generateLocaleConfig = true
+        // Only the app's own languages (drops unused library translations).
+        localeFilters += listOf("en", "hi")
+    }
+    bundle {
+        // The language is picked inside the app, so every install needs both English and Hindi,
+        // not only the phone's system language that Play would otherwise deliver.
+        language { enableSplit = false }
     }
     lint {
         abortOnError = true

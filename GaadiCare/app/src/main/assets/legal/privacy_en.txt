@@ -1,0 +1,41 @@
+GaadiCare Privacy Policy
+
+GaadiCare is a vehicle reminder and expense app published on Google Play by an independent developer ("we"). This policy explains what happens to your information when you use GaadiCare.
+
+1. Summary
+• GaadiCare works fully offline. It has no internet permission and no account or sign-up.
+• Everything you enter stays on your phone. We never receive, see, sell or share your data.
+• GaadiCare does not connect to your vehicle, the RTO / Parivahan, your insurer or your bank. It does not use your location and it cannot make payments.
+• There are no ads, no analytics and no tracking.
+
+2. What GaadiCare stores on your phone
+• The vehicles you add: name, type (for example car or scooter), registration number, odometer reading and an optional note.
+• The reminders you add: what it is for (for example insurance, PUC or service), due date, service kilometres, how many days before to remind you and an optional note.
+• The expenses you add: type (for example fuel or repair), date, amount, odometer reading, litres of fuel and an optional note.
+• Your settings: app language, whether daily reminders are on and the time they are shown.
+This data is stored in the app's private storage on your phone. Other apps cannot read it.
+
+3. Notifications
+• GaadiCare asks for permission to show notifications so it can remind you about insurance, PUC, service and other dates that are due soon or have passed. The reminder is created on your phone from your own data; nothing is sent anywhere.
+• You can turn reminders off in GaadiCare's Settings or block notifications in your phone's settings at any time.
+
+4. Backups you choose to make
+• "Save backup" in Settings writes a CSV file to a place you pick (for example Google Drive or your phone's files). That file is under your control; anyone you share it with can read it.
+• Android's own device backup (your Google account backup or phone-to-phone transfer) may include GaadiCare's data if you have turned it on. This backup is managed by Google and your phone, is encrypted, and is not accessible to us. You can turn it off in your phone's settings.
+
+5. Data we collect
+We collect no personal or financial data. GaadiCare does not connect to the internet, so it cannot send anything to us or to third parties.
+
+6. Children
+GaadiCare is meant for adults: people looking after their own or their family's vehicles. It is not directed at children under 13.
+
+7. Deleting your data
+• Delete a vehicle, a reminder or an expense in the app.
+• Delete everything by clearing the app's storage (Android Settings → Apps → GaadiCare → Storage → Clear storage) or by uninstalling the app.
+• Delete backup files you saved yourself from the place you saved them.
+
+8. Changes
+If this policy changes, the new version will be shown in the app and on this page with a new date.
+
+9. Contact
+Questions about privacy: write to the developer email shown on the GaadiCare Google Play listing.

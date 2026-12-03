@@ -1,0 +1,18 @@
+<en-US>
+First release of GaadiCare:
+• Cars, bikes, scooters and more in one garage
+• Reminders for insurance, PUC, service, road tax and more
+• Service by date or kilometres
+• Fuel log with mileage, expenses by month and vehicle
+• CSV backup and restore
+• English and Hindi, fully offline, no sign-up
+</en-US>
+<hi-IN>
+GaadiCare का पहला संस्करण:
+• कार, बाइक, स्कूटर और बाकी गाड़ियाँ एक गैराज में
+• बीमा, PUC, सर्विस, रोड टैक्स और बाकी के रिमाइंडर
+• तारीख़ या किलोमीटर से सर्विस
+• पेट्रोल लॉग और माइलेज, महीने और गाड़ी के हिसाब से खर्च
+• CSV बैकअप और रीस्टोर
+• हिंदी और अंग्रेज़ी, बिना इंटरनेट, बिना साइन-अप
+</hi-IN>

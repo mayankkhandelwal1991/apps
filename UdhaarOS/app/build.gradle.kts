@@ -55,12 +55,22 @@ android {
         applicationId = "com.mayank.udhaaros"
         minSdk = 24
         targetSdk = 36
-        versionCode = 1
-        versionName = "1.0.0"
+        versionCode = 2
+        versionName = "1.0.1"
         buildConfigField("String", "GOOGLE_WEB_CLIENT_ID", "\"$googleWebClientId\"")
         buildConfigField("boolean", "PHONE_LOGIN_ENABLED", phoneLoginEnabled.toString())
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables { useSupportLibrary = true }
+    }
+
+    androidResources {
+        // Only the app's own languages (drops unused library translations).
+        localeFilters += listOf("en", "hi")
+    }
+    bundle {
+        // The language is picked inside the app, so every install needs both English and Hindi,
+        // not only the phone's system language that Play would otherwise deliver.
+        language { enableSplit = false }
     }
 
     signingConfigs {

@@ -4,7 +4,7 @@
 * Upload key: `~/keystores/dukaanos/dukaanos-upload.jks` + `keystore.properties` (created by
   `scripts/create-upload-key.sh`, random passwords, never in git). **Back up `~/keystores/dukaanos/` safely**:
   without it you need Google's upload-key reset to publish updates.
-  Upload key SHA-256 `E4:77:B1:68:0F:27:7A:75:1D:0A:76:15:9B:9E:62:FF:47:EB:53:38:E9:C8:76:3E:EB:E3:2F:20:0E:72:95:FB`
+  Upload key SHA-256 `FD:C3:EA:0F:EB:8E:C6:D6:C1:6F:5A:BB:A1:99:13:18:37:AE:19:A5:A9:88:97:F9:C4:D8:4F:B6:E1:62:0B:E0`
 
 ## Build a release
 ```bash

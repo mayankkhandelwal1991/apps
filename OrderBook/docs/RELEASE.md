@@ -4,7 +4,7 @@
 * Upload key: `~/keystores/orderbook/orderbook-upload.jks` + `keystore.properties` (created by
   `scripts/create-upload-key.sh`, random passwords, never in git). **Back up `~/keystores/orderbook/` safely**:
   without it you need Google's upload-key reset to publish updates.
-  Upload key SHA-256 `E4:77:B1:68:0F:27:7A:75:1D:0A:76:15:9B:9E:62:FF:47:EB:53:38:E9:C8:76:3E:EB:E3:2F:20:0E:72:95:FB`
+  Upload key SHA-256 `2D:D5:D8:31:A9:34:EC:85:07:05:28:E4:78:08:89:85:A0:12:14:E1:CB:1F:D3:A8:53:E8:48:39:B0:FD:D2:81`
 
 ## Build a release
 ```bash

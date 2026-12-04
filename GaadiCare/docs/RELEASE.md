@@ -4,7 +4,7 @@
 * Upload key: `~/keystores/gaadicare/gaadicare-upload.jks` + `keystore.properties` (created by
   `scripts/create-upload-key.sh`, random passwords, never in git). **Back up `~/keystores/gaadicare/` safely**:
   without it you need Google's upload-key reset to publish updates.
-  Upload key SHA-256 `E4:77:B1:68:0F:27:7A:75:1D:0A:76:15:9B:9E:62:FF:47:EB:53:38:E9:C8:76:3E:EB:E3:2F:20:0E:72:95:FB`
+  Upload key SHA-256 `C0:52:09:57:2F:21:EC:12:1D:A9:CD:3E:C2:18:DA:12:09:D2:75:A6:B5:E3:EA:39:EC:29:02:95:C5:03:58:A5`
 
 ## Build a release
 ```bash

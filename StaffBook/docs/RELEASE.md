@@ -4,7 +4,7 @@
 * Upload key: `~/keystores/staffbook/staffbook-upload.jks` + `keystore.properties` (created by
   `scripts/create-upload-key.sh`, random passwords, never in git). **Back up `~/keystores/staffbook/` safely**:
   without it you need Google's upload-key reset to publish updates.
-  Upload key SHA-256 `E4:77:B1:68:0F:27:7A:75:1D:0A:76:15:9B:9E:62:FF:47:EB:53:38:E9:C8:76:3E:EB:E3:2F:20:0E:72:95:FB`
+  Upload key SHA-256 `E0:69:C2:89:79:18:DB:07:88:21:23:63:12:D5:F9:49:2C:22:B1:EC:AE:3F:E0:2D:2D:AE:AD:A9:3A:FF:AC:CF`
 
 ## Build a release
 ```bash

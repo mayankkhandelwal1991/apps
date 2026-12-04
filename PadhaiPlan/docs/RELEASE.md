@@ -4,7 +4,7 @@
 * Upload key: `~/keystores/padhaiplan/padhaiplan-upload.jks` + `keystore.properties` (created by
   `scripts/create-upload-key.sh`, random passwords, never in git). **Back up `~/keystores/padhaiplan/` safely**:
   without it you need Google's upload-key reset to publish updates.
-  Upload key SHA-256 `E4:77:B1:68:0F:27:7A:75:1D:0A:76:15:9B:9E:62:FF:47:EB:53:38:E9:C8:76:3E:EB:E3:2F:20:0E:72:95:FB`
+  Upload key SHA-256 `B7:2F:FE:B8:9E:2D:CD:E0:F0:0B:65:E9:0F:EF:69:0A:1D:C5:81:3C:D8:F1:66:40:4E:B6:4D:65:42:1A:C5:60`
 
 ## Build a release
 ```bash

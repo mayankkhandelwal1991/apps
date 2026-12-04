@@ -4,7 +4,7 @@
 * Upload key: `~/keystores/followup/followup-upload.jks` + `keystore.properties` (created by
   `scripts/create-upload-key.sh`, random passwords, never in git). **Back up `~/keystores/followup/` safely**:
   without it you need Google's upload-key reset to publish updates.
-  Upload key SHA-256 `E4:77:B1:68:0F:27:7A:75:1D:0A:76:15:9B:9E:62:FF:47:EB:53:38:E9:C8:76:3E:EB:E3:2F:20:0E:72:95:FB`
+  Upload key SHA-256 `6C:C6:DB:F7:DC:36:F0:77:C2:CF:97:E2:06:A2:FF:D9:B3:BD:92:B0:58:15:AF:68:A9:61:5D:91:AA:C7:07:DA`
 
 ## Build a release
 ```bash

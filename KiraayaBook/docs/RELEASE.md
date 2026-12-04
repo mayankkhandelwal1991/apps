@@ -4,7 +4,7 @@
 * Upload key: `~/keystores/kiraayabook/kiraayabook-upload.jks` + `keystore.properties` (created by
   `scripts/create-upload-key.sh`, random passwords, never in git). **Back up `~/keystores/kiraayabook/` safely**:
   without it you need Google's upload-key reset to publish updates.
-  Upload key SHA-256 `E4:77:B1:68:0F:27:7A:75:1D:0A:76:15:9B:9E:62:FF:47:EB:53:38:E9:C8:76:3E:EB:E3:2F:20:0E:72:95:FB`
+  Upload key SHA-256 `71:00:07:A4:94:26:CA:2C:B0:03:D2:49:6F:5E:19:3F:6C:46:B2:93:CB:4D:F9:02:C3:F3:24:9C:97:51:DE:45`
 
 ## Build a release
 ```bash

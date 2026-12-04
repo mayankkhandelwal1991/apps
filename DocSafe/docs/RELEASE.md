@@ -4,7 +4,7 @@
 * Upload key: `~/keystores/docsafe/docsafe-upload.jks` + `keystore.properties` (created by
   `scripts/create-upload-key.sh`, random passwords, never in git). **Back up `~/keystores/docsafe/` safely**:
   without it you need Google's upload-key reset to publish updates.
-  Upload key SHA-256 `E4:77:B1:68:0F:27:7A:75:1D:0A:76:15:9B:9E:62:FF:47:EB:53:38:E9:C8:76:3E:EB:E3:2F:20:0E:72:95:FB`
+  Upload key SHA-256 `58:B4:DD:E9:D8:F5:AD:9F:C4:21:6A:96:78:1F:CD:F2:85:8C:F7:D3:17:AE:D8:7E:CD:81:57:0C:61:4B:A7:6E`
 
 ## Build a release
 ```bash

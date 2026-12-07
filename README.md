@@ -18,6 +18,11 @@
 | **GymDesk** — gym & studio members, renewals and fees | Android | [`GymDesk/`](GymDesk/) | [Privacy](https://mayankkhandelwal1991.github.io/apps/GymDesk/web/privacy.html) · [Terms](https://mayankkhandelwal1991.github.io/apps/GymDesk/web/terms.html) |
 | **TuitionFees** — tuition fees, batches & attendance for tutors | Android | [`TuitionFees/`](TuitionFees/) | [Privacy](https://mayankkhandelwal1991.github.io/apps/TuitionFees/web/privacy.html) · [Terms](https://mayankkhandelwal1991.github.io/apps/TuitionFees/web/terms.html) |
 | **MedRemind** — family medicine & refill reminders | Android | [`MedRemind/`](MedRemind/) | [Privacy](https://mayankkhandelwal1991.github.io/apps/MedRemind/web/privacy.html) · [Terms](https://mayankkhandelwal1991.github.io/apps/MedRemind/web/terms.html) |
+| **SalonBook** — salon & parlour appointments, customers and earnings | Android | [`SalonBook/`](SalonBook/) | [Privacy](https://mayankkhandelwal1991.github.io/apps/SalonBook/web/privacy.html) · [Terms](https://mayankkhandelwal1991.github.io/apps/SalonBook/web/terms.html) |
+| **KittyBook** — kitty party, BC & committee record keeper | Android | [`KittyBook/`](KittyBook/) | [Privacy](https://mayankkhandelwal1991.github.io/apps/KittyBook/web/privacy.html) · [Terms](https://mayankkhandelwal1991.github.io/apps/KittyBook/web/terms.html) |
+| **SocietyBook** — housing society maintenance & expenses | Android | [`SocietyBook/`](SocietyBook/) | [Privacy](https://mayankkhandelwal1991.github.io/apps/SocietyBook/web/privacy.html) · [Terms](https://mayankkhandelwal1991.github.io/apps/SocietyBook/web/terms.html) |
+| **ShaadiPlanner** — wedding guests, budget, vendors & checklist | Android | [`ShaadiPlanner/`](ShaadiPlanner/) | [Privacy](https://mayankkhandelwal1991.github.io/apps/ShaadiPlanner/web/privacy.html) · [Terms](https://mayankkhandelwal1991.github.io/apps/ShaadiPlanner/web/terms.html) |
+| **PetCare** — pet vaccines, vet visits & care reminders | Android | [`PetCare/`](PetCare/) | [Privacy](https://mayankkhandelwal1991.github.io/apps/PetCare/web/privacy.html) · [Terms](https://mayankkhandelwal1991.github.io/apps/PetCare/web/terms.html) |
 
 GitHub Pages serves this repository as-is (`.nojekyll`); each app keeps its public pages in `<App>/web/`.
 

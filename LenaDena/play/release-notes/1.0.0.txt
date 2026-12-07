@@ -1,7 +1,0 @@
-First release of LenaDena:
-• You'll get / you'll give totals
-• "I gave" and "I got" entries with running balance
-• Return and repay dates with reminders
-• Polite WhatsApp / SMS reminders; share the hisaab
-• Mark settled; CSV backup
-• English and Hindi, fully offline, no sign-up

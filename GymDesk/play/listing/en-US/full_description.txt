@@ -1,0 +1,30 @@
+Stop losing members to forgotten renewals. GymDesk keeps every member with their plan, start and end date and fee, shows whose membership ends this week, who has expired and who still has to pay, and sends polite reminders on WhatsApp. For gyms, yoga and dance studios, martial arts and sports academies, and personal trainers. In English and Hindi.
+
+MEMBERS AT A GLANCE
+• Active, ending this week and expired, with days left
+• Search by name, batch or phone; filters for ending, expired and fees due
+• Batches like Morning 6 am or Zumba
+• Daily check-in in one tap; visits this month
+
+PLANS AND RENEWALS
+• Your plans: monthly, quarterly, half-yearly, yearly or any number of days
+• Renew in two taps: the new period starts right after the old one
+• Change a plan's fee any time; memberships already sold stay as they were
+
+FEES AND DUES
+• Record fees by cash, UPI or bank; part payments and advance
+• Fees due for every member and in total
+• Fees tab: money received this month, new joins and renewals
+
+WHATSAPP MESSAGES READY TO SEND
+• Renewal reminder, fee reminder and welcome message
+• Opens WhatsApp or WhatsApp Business with the message typed; you press send. Or SMS or any app
+
+DAILY REMINDER
+• One notification at the time you choose: memberships ending soon or just ended, and fees due
+
+PRIVATE AND OFFLINE
+• No sign-up, no ads, no internet permission
+• Your members stay on your phone. Save a backup file (CSV, opens in Excel or Google Sheets) and restore it on a new phone
+
+GymDesk is not affiliated with WhatsApp or Meta.

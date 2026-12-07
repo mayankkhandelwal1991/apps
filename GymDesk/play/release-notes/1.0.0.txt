@@ -1,0 +1,7 @@
+First release of GymDesk:
+• Members with plan, batch, start and end date
+• Ending this week, expired and fees-due lists
+• Plans: months or days, renew in two taps
+• Fees by cash / UPI / bank, dues, monthly totals
+• WhatsApp renewal and fee reminders, daily check-in, CSV backup
+• English and Hindi, fully offline, no sign-up

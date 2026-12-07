@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Title suggestions shown as chips in the record dialog. -->
+    <string-array name="vaccines_dog">
+        <item>Rabies</item>
+        <item>DHPPi + L (9-in-1)</item>
+        <item>Leptospirosis</item>
+        <item>Corona</item>
+        <item>Kennel cough</item>
+    </string-array>
+    <string-array name="vaccines_cat">
+        <item>Rabies</item>
+        <item>Tricat (FVRCP)</item>
+        <item>FeLV</item>
+    </string-array>
+    <string-array name="titles_deworm">
+        <item>Deworming tablet</item>
+        <item>Deworming syrup</item>
+    </string-array>
+    <string-array name="titles_tick">
+        <item>Tick &amp; flea spot-on</item>
+        <item>Tick collar</item>
+        <item>Tick tablet</item>
+    </string-array>
+    <string-array name="titles_vet">
+        <item>Check-up</item>
+        <item>Sick visit</item>
+        <item>Dental</item>
+        <item>Surgery</item>
+    </string-array>
+    <string-array name="titles_grooming">
+        <item>Bath</item>
+        <item>Haircut</item>
+        <item>Nail trim</item>
+    </string-array>
+    <string-array name="titles_food">
+        <item>Dry food</item>
+        <item>Wet food</item>
+        <item>Treats</item>
+    </string-array>
+</resources>

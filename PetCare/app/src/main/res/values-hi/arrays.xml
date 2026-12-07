@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Title suggestions shown as chips in the record dialog. -->
+    <string-array name="vaccines_dog">
+        <item>रेबीज़</item>
+        <item>DHPPi + L (9-इन-1)</item>
+        <item>लेप्टोस्पायरोसिस</item>
+        <item>कोरोना</item>
+        <item>केनल कफ़</item>
+    </string-array>
+    <string-array name="vaccines_cat">
+        <item>रेबीज़</item>
+        <item>ट्राइकैट (FVRCP)</item>
+        <item>FeLV</item>
+    </string-array>
+    <string-array name="titles_deworm">
+        <item>कीड़े की गोली</item>
+        <item>कीड़े का सिरप</item>
+    </string-array>
+    <string-array name="titles_tick">
+        <item>टिक-पिस्सू स्पॉट-ऑन</item>
+        <item>टिक पट्टा</item>
+        <item>टिक की गोली</item>
+    </string-array>
+    <string-array name="titles_vet">
+        <item>जाँच</item>
+        <item>बीमारी में दिखाया</item>
+        <item>दाँत</item>
+        <item>ऑपरेशन</item>
+    </string-array>
+    <string-array name="titles_grooming">
+        <item>नहलाना</item>
+        <item>बाल कटवाना</item>
+        <item>नाख़ून काटना</item>
+    </string-array>
+    <string-array name="titles_food">
+        <item>सूखा खाना</item>
+        <item>गीला खाना</item>
+        <item>ट्रीट्स</item>
+    </string-array>
+</resources>

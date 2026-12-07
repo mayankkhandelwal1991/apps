@@ -1,0 +1,18 @@
+<en-US>
+First release of PetCare:
+• Pets with breed, age, vet and weight log
+• Vaccines, deworming, tick, vet visits, medicines, grooming, food
+• Next due dates suggested; upcoming list with Done
+• Spending this month and year
+• Share a health summary; CSV backup
+• English and Hindi, fully offline, no sign-up
+</en-US>
+<hi-IN>
+PetCare का पहला संस्करण:
+• नस्ल, उम्र, डॉक्टर और वज़न के साथ पालतू
+• टीके, कीड़े की दवा, टिक, डॉक्टर विज़िट, दवाएँ, ग्रूमिंग, खाना
+• अगली तारीख़ का सुझाव; 'हो गया' के साथ आने वाली सूची
+• इस महीने और साल का ख़र्च
+• स्वास्थ्य सारांश शेयर करें; CSV बैकअप
+• हिंदी और अंग्रेज़ी, बिना इंटरनेट, बिना साइन-अप
+</hi-IN>

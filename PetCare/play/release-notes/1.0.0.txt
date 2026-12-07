@@ -1,0 +1,7 @@
+First release of PetCare:
+• Pets with breed, age, vet and weight log
+• Vaccines, deworming, tick, vet visits, medicines, grooming, food
+• Next due dates suggested; upcoming list with Done
+• Spending this month and year
+• Share a health summary; CSV backup
+• English and Hindi, fully offline, no sign-up

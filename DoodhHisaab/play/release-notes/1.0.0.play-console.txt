@@ -1,0 +1,18 @@
+<en-US>
+First release of DoodhHisaab:
+• Milk, curd, newspaper, water, bread and help with usual quantity and price
+• Mark extra, less, not delivered or absent days
+• Monthly bill with price changes, calendar view
+• Payments and balance across months
+• Share the bill on WhatsApp, month-start reminder, CSV backup
+• English and Hindi, fully offline, no sign-up
+</en-US>
+<hi-IN>
+DoodhHisaab का पहला संस्करण:
+• दूध, दही, अख़बार, पानी, ब्रेड और काम वाले, रोज़ की मात्रा और दाम के साथ
+• ज़्यादा, कम, नहीं आया या छुट्टी के दिन मार्क करें
+• दाम बदलने के साथ महीने का बिल, कैलेंडर
+• भुगतान और महीनों का बाकी
+• बिल WhatsApp पर भेजें, महीने की शुरुआत में रिमाइंडर, CSV बैकअप
+• हिंदी और अंग्रेज़ी, बिना इंटरनेट, बिना साइन-अप
+</hi-IN>

@@ -1,0 +1,24 @@
+No more calendar ticks and month-end arguments. DoodhHisaab keeps the hisaab of everything that comes to your home every day: milk, curd, newspaper, water cans, bread and eggs, and the maid or cook. Add each one once with its usual quantity and price. After that, only mark the days that were different, and the month's bill is ready. In English and Hindi.
+
+MARK ONLY WHAT CHANGED
+• Every day counts as usual on its own
+• Extra milk, half a litre less, or not delivered: one tap with + and −
+• Maid or cook: mark absent days
+• Weekly off days, like no newspaper on Sunday
+
+THE MONTH'S BILL, CORRECT
+• Quantity × price for each day, even when the price changes mid-month
+• Fixed monthly pay for help, with optional cut for absent days
+• Calendar of the month showing every day at a glance
+• Balance across months: billed minus paid
+
+SHARE AND PAY
+• Send the bill on WhatsApp with days, quantity, price and the dates it did not come
+• Record payments by date; see what is still to pay
+• Reminder in the first days of the month for unpaid bills
+
+PRIVATE AND OFFLINE
+• No sign-up, no ads, no internet permission
+• Your data stays on your phone. Save a backup file (CSV, opens in Excel or Google Sheets) and restore it on a new phone
+
+DoodhHisaab is not linked to any dairy, newspaper or agency, and is not affiliated with WhatsApp or Meta.

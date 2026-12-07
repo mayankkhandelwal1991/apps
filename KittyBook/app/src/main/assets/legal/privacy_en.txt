@@ -1,0 +1,40 @@
+KittyBook Privacy Policy
+
+KittyBook is a record-keeping app for kitty parties, BC / committees and savings groups published on Google Play by an independent developer ("we"). This policy explains what happens to your information when you use KittyBook.
+
+1. Summary
+• KittyBook works fully offline. It has no internet permission and no account or sign-up.
+• Everything you enter stays on your phone. We never receive, see, sell or share your data.
+• KittyBook does not read your contacts, does not use your location, camera or microphone, does not collect, hold or transfer any money, and never sends messages by itself: WhatsApp and SMS open in their own apps and you press send.
+• There are no ads, no analytics and no tracking.
+
+2. What KittyBook stores on your phone
+• The groups you add (name, monthly share, first month, due day and note) and their members (name and optional mobile number).
+• Who paid each month (amount, date and mode) and who took the pot in each round (amount and date).
+• Your settings: app language, whether daily reminders are on and the time they are shown.
+This data is stored in the app's private storage on your phone. Other apps cannot read it.
+
+3. Notifications
+• KittyBook asks for permission to show notifications so it can remind you about shares not yet paid near the due date and pots still to be given. The reminder is created on your phone from your own data; nothing is sent anywhere.
+• You can turn reminders off in KittyBook's Settings or block notifications in your phone's settings at any time.
+
+4. Backups you choose to make
+• "Save backup" in Settings writes a CSV file to a place you pick (for example Google Drive or your phone's files). That file is under your control; anyone you share it with can read it.
+• Android's own device backup (your Google account backup or phone-to-phone transfer) may include KittyBook's data if you have turned it on. This backup is managed by Google and your phone, is encrypted, and is not accessible to us. You can turn it off in your phone's settings.
+
+5. Data we collect
+We collect no personal or financial data. KittyBook does not connect to the internet, so it cannot send anything to us or to third parties.
+
+6. Children
+KittyBook is meant for adults: adults (18 and over) who organise or take part in such groups. It is not directed at children under 13.
+
+7. Deleting your data
+• Delete a group or a member in the app.
+• Delete everything by clearing the app's storage (Android Settings → Apps → KittyBook → Storage → Clear storage) or by uninstalling the app.
+• Delete backup files you saved yourself from the place you saved them.
+
+8. Changes
+If this policy changes, the new version will be shown in the app and on this page with a new date.
+
+9. Contact
+Questions about privacy: write to the developer email shown on the KittyBook Google Play listing.

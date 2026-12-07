@@ -1,0 +1,7 @@
+First release of KittyBook:
+• Groups with members, monthly share and due day
+• Tick who paid each round; part payments
+• Who takes the pot, with lucky draw and custom amount
+• Dues across all groups and pots to give
+• WhatsApp reminders and round status sharing; CSV backup
+• English and Hindi, fully offline, no sign-up

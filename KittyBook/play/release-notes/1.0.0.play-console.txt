@@ -1,0 +1,18 @@
+<en-US>
+First release of KittyBook:
+• Groups with members, monthly share and due day
+• Tick who paid each round; part payments
+• Who takes the pot, with lucky draw and custom amount
+• Dues across all groups and pots to give
+• WhatsApp reminders and round status sharing; CSV backup
+• English and Hindi, fully offline, no sign-up
+</en-US>
+<hi-IN>
+KittyBook का पहला संस्करण:
+• सदस्य, हर महीने का हिस्सा और तारीख़ के साथ समूह
+• हर राउंड में किसने दिया टिक करें; आंशिक भुगतान
+• पैसे कौन उठाएगा, लकी ड्रॉ और अपनी रकम के साथ
+• सभी समूहों का बकाया और देने वाले पैसे
+• WhatsApp रिमाइंडर और राउंड की स्थिति शेयर; CSV बैकअप
+• हिंदी और अंग्रेज़ी, बिना इंटरनेट, बिना साइन-अप
+</hi-IN>

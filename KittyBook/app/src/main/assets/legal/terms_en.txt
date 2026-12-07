@@ -1,0 +1,31 @@
+KittyBook Terms of Use
+
+By using KittyBook you agree to these terms.
+
+1. What KittyBook is
+• KittyBook only keeps a record of money that members pay each other in person or by their own means. It does not collect, hold, invest or pay out money, and it is not a chit fund, bank or financial service.
+• Running a chit fund as a business may need registration under the laws that apply to you (in India, the Chit Funds Act, 1982 and state rules). You are responsible for following them.
+• KittyBook is not affiliated with WhatsApp or Meta.
+
+2. Reminders
+• Reminders depend on your phone: battery saving, "do not disturb", blocked notifications, a wrong date or time, or the app being force-stopped can delay or stop them.
+• Amounts and dates come from what you enter. The developer is not responsible for disputes between members.
+
+3. Your data and backups
+• Your groups, members, payments and pots are stored only on your phone. If the phone is lost, reset, or the app is uninstalled without a backup, the data cannot be recovered by us.
+• Keep regular backups with Settings → Save backup, and keep the backup files safe.
+
+4. No warranty
+KittyBook is provided "as is", without warranties. To the extent the law allows, the developer is not liable for losses arising from use of the app or from lost data.
+
+5. Fair use
+Do not copy, modify or redistribute the app, or use it for anything unlawful.
+
+6. Changes
+These terms may be updated; the current version is always in the app and on the KittyBook website.
+
+7. Law
+These terms are governed by the laws of India.
+
+8. Contact
+Write to the developer email shown on the KittyBook Google Play listing.

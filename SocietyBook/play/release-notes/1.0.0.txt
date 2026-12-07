@@ -1,0 +1,7 @@
+First release of SocietyBook:
+• Flats with monthly maintenance; add many at once
+• Who paid this month; part and advance payments
+• Special charges on every flat
+• Expenses by category and fund balance
+• WhatsApp reminders, receipts and monthly statement; CSV backup
+• English and Hindi, fully offline, no sign-up

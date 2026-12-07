@@ -1,0 +1,31 @@
+SocietyBook Terms of Use
+
+By using SocietyBook you agree to these terms.
+
+1. What SocietyBook is
+• SocietyBook is a record-keeping aid. It does not replace audited accounts, statutory registers or the bye-laws of your society.
+• Before saving residents' names and mobile numbers, make sure your society is allowed to use them for this purpose.
+• SocietyBook is not affiliated with WhatsApp or Meta.
+
+2. Reminders
+• Reminders depend on your phone: battery saving, "do not disturb", blocked notifications, a wrong date or time, or the app being force-stopped can delay or stop them.
+• Balances and dues come from what you enter. Check them against your bank statement and receipts.
+
+3. Your data and backups
+• Your society's flats, payments, charges and expenses are stored only on your phone. If the phone is lost, reset, or the app is uninstalled without a backup, the data cannot be recovered by us.
+• Keep regular backups with Settings → Save backup, and keep the backup files safe.
+
+4. No warranty
+SocietyBook is provided "as is", without warranties. To the extent the law allows, the developer is not liable for losses arising from use of the app or from lost data.
+
+5. Fair use
+Do not copy, modify or redistribute the app, or use it for anything unlawful.
+
+6. Changes
+These terms may be updated; the current version is always in the app and on the SocietyBook website.
+
+7. Law
+These terms are governed by the laws of India.
+
+8. Contact
+Write to the developer email shown on the SocietyBook Google Play listing.

@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Generates EN/HI store screenshots with fictional demo data into play/screenshots/.
-# Needs a booted Android *emulator* (Android 13+). Not your phone: the test run replaces the installed debug app.
+# Runs on the USB-connected phone or an emulator (Android 13+). Uses the separate debug app (.debug) and an
+# in-memory database, so the Play-installed app and its data are not touched.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 . scripts/env.sh

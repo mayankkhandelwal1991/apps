@@ -1,0 +1,30 @@
+Stop chasing fees in a notebook. TuitionFees keeps your students in batches with their monthly fee, lets you mark attendance in a few taps, shows who has paid this month and who hasn't, and sends polite fee reminders, attendance and receipts to parents on WhatsApp. For home tutors, coaching classes, and music, dance, art and sports teachers. In English and Hindi.
+
+ATTENDANCE IN A FEW TAPS
+• Today's batches with their students: P for present, A for absent
+• "Rest present" marks everyone left in one tap
+• Go back to any earlier day; month-wise attendance and absent dates for each student
+
+MONTHLY FEES
+• Each student's fee from the month they joined, with earlier dues carried
+• Fees tab: pending and collected for the month, who paid, who didn't
+• Part payments, any month (including advance), cash, UPI or bank
+• Fee changes from a chosen month; old months stay as they were
+• Mark a student as left: no fee after that month
+
+BATCHES
+• Class 10 Maths at 5 pm, Mon to Sat; Guitar beginners on weekends
+• A usual fee per batch is filled in for new students
+
+WHATSAPP MESSAGES READY TO SEND
+• Fee reminder, monthly attendance and payment receipt for parents
+• Opens WhatsApp or WhatsApp Business with the message typed; you press send. Or SMS or any app
+
+DAILY REMINDER
+• One notification at the time you choose: today's classes and, early in the month, fees still due
+
+PRIVATE AND OFFLINE
+• No sign-up, no ads, no internet permission
+• Your students stay on your phone. Save a backup file (CSV, opens in Excel or Google Sheets) and restore it on a new phone
+
+TuitionFees is not affiliated with WhatsApp or Meta.

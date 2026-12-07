@@ -1,0 +1,18 @@
+<en-US>
+First release of TuitionFees:
+• Batches with days, time and usual fee
+• Attendance: P / A per student, rest present in one tap
+• Monthly fees with dues carried, part payments, fee changes from a month
+• Fees tab: pending, collected, paid and unpaid lists
+• WhatsApp fee reminders, attendance and receipts for parents; CSV backup
+• English and Hindi, fully offline, no sign-up
+</en-US>
+<hi-IN>
+TuitionFees का पहला संस्करण:
+• दिन, समय और सामान्य फ़ीस के साथ बैच
+• हाज़िरी: हर छात्र के लिए P / A, बाकी सब हाज़िर एक टैप में
+• बकाया के साथ मासिक फ़ीस, आंशिक भुगतान, किसी महीने से फ़ीस बदलें
+• फ़ीस टैब: बाकी, मिली, दी और नहीं दी की सूची
+• माता-पिता को WhatsApp पर फ़ीस रिमाइंडर, हाज़िरी और रसीद; CSV बैकअप
+• हिंदी और अंग्रेज़ी, बिना इंटरनेट, बिना साइन-अप
+</hi-IN>

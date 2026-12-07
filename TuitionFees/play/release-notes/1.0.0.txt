@@ -1,0 +1,7 @@
+First release of TuitionFees:
+• Batches with days, time and usual fee
+• Attendance: P / A per student, rest present in one tap
+• Monthly fees with dues carried, part payments, fee changes from a month
+• Fees tab: pending, collected, paid and unpaid lists
+• WhatsApp fee reminders, attendance and receipts for parents; CSV backup
+• English and Hindi, fully offline, no sign-up

@@ -35,9 +35,10 @@ By hand: copy `play/listing/en-US/`, add the Hindi translation (hi-IN) from `pla
 feature graphic and screenshots. Or with the script once the PetCare Play service account exists (`docs/RELEASE.md`):
 `python3 tools/play/listing.py`.
 
-## 6. Closed test → production (personal developer account)
-Closed testing with **at least 12 testers for 14 days in a row** (the same Google Group as your other apps works),
-then Dashboard → Apply for production → Production → create release from the tested bundle → Send for review.
+## 6. Production
+Your account can publish straight to production (UdhaarOS went live this way): Test and release → Production →
+Create new release → **Add from library** (the internal-testing bundle) → same release notes → Countries: India
+(add more if you like) → Save → Review release → Start rollout / Send for review.
 
 ### Checklist
 - [ ] Upload key created, signed bundle built and checked (`scripts/verify-release.sh`)
@@ -47,5 +48,4 @@ then Dashboard → Apply for production → Production → create release from t
 - [ ] App content complete (Data safety: no data collected)
 - [ ] Internal release uploaded, Play App Signing accepted
 - [ ] Store listing EN + HI with graphics
-- [ ] Closed test: 12+ testers × 14 days
 - [ ] Production release sent for review

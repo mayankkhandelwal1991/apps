@@ -1,0 +1,33 @@
+Run your salon from your phone. SalonBook keeps your appointments and walk-ins for the day, bills each visit with its services, shows what you earned today and this month, remembers every customer's history, and sends booking confirmations and reminders on WhatsApp. For salons, beauty parlours, barber shops, spas, mehendi and makeup artists. In English and Hindi.
+
+APPOINTMENTS AND WALK-INS
+• Day schedule with time, services, staff and status
+• Book in seconds: search a customer or add a new one, tick the services
+• Walk-in now: one tap for customers at the counter
+• Done, didn't come or cancelled
+
+BILLING
+• Services with prices and time, like Haircut ₹150 · 30 min
+• Discount, amount received and cash / UPI / card
+• Part payments: what's still to collect, per customer and in total
+
+CUSTOMERS
+• Every customer's visits, total spent and dues
+• Book again from their page; call or WhatsApp them
+
+EARNINGS
+• Received today and this month, by payment mode
+• Top services, earnings by staff and by day, average bill
+
+WHATSAPP MESSAGES READY TO SEND
+• Booking confirmation, appointment reminder and thank-you with the bill
+• Opens WhatsApp or WhatsApp Business with the message typed; you press send. Or SMS or any app
+
+DAILY REMINDER
+• One notification at the time you choose: today's bookings and tomorrow's to confirm
+
+PRIVATE AND OFFLINE
+• No sign-up, no ads, no internet permission
+• Your customers stay on your phone. Save a backup file (CSV, opens in Excel or Google Sheets) and restore it on a new phone
+
+SalonBook is not affiliated with WhatsApp or Meta.

@@ -1,0 +1,7 @@
+First release of SalonBook:
+• Day schedule with bookings and walk-ins
+• Services with price and time; billing with discount and payment mode
+• Customers with visit history, spend and dues
+• Earnings by day, service, staff and payment mode
+• WhatsApp booking confirmation, reminder and thank-you; CSV backup
+• English and Hindi, fully offline, no sign-up

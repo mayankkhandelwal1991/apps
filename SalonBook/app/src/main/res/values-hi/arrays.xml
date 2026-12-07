@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="starter_services">
+        <item>हेयरकट|150|30</item>
+        <item>शेव|80|15</item>
+        <item>दाढ़ी ट्रिम|60|15</item>
+        <item>हेयर कलर|500|60</item>
+        <item>फ़ेशियल|600|45</item>
+        <item>थ्रेडिंग|40|15</item>
+        <item>वैक्सिंग (हाथ)|300|30</item>
+        <item>सिर की मालिश|200|30</item>
+    </string-array>
+</resources>

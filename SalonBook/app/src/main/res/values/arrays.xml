@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- name|price in rupees|minutes: added when the user taps "Add common services". -->
+    <string-array name="starter_services">
+        <item>Haircut|150|30</item>
+        <item>Shave|80|15</item>
+        <item>Beard trim|60|15</item>
+        <item>Hair colour|500|60</item>
+        <item>Facial|600|45</item>
+        <item>Threading|40|15</item>
+        <item>Waxing (arms)|300|30</item>
+        <item>Head massage|200|30</item>
+    </string-array>
+</resources>

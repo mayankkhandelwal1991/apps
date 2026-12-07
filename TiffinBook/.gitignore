@@ -1,0 +1,37 @@
+# Build outputs / caches
+.gradle/
+.kotlin/
+build/
+/app/build/
+/app/release/
+captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+*.ap_
+*.dex
+
+# Machine-specific / IDE
+local.properties
+.idea/
+*.iml
+.DS_Store
+
+# Secrets: NEVER commit (kept in ~/keystores/tiffinbook/)
+*.jks
+*.keystore
+keystore.properties
+*service-account*.json
+*firebase-adminsdk*.json
+play-publisher*.json
+client_secret_*.json
+.env
+
+# Firebase local tooling
+firebase-debug.log
+firestore-debug.log
+ui-debug.log
+.firebase/
+__pycache__/
+*.log

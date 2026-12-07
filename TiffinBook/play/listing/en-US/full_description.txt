@@ -1,0 +1,25 @@
+Run your tiffin service without the register. TiffinBook knows every customer's meals and plan, tells you how many tiffins to make today for breakfast, lunch and dinner, and works out each customer's monthly bill with skipped and extra tiffins. For tiffin services, mess, PG kitchens and home cooks. In English and Hindi.
+
+TODAY'S KITCHEN COUNT
+• Tiffins to make for each meal, worked out from every customer's plan
+• Tap a meal to mark it skipped; ± for extra tiffins
+• Mark days ahead when a customer says "no lunch tomorrow"
+• Weekly offs, like no tiffin on Sunday
+
+MONTHLY BILLS, DONE
+• Per-tiffin price or a fixed monthly plan
+• Skipped tiffins cut from the plan if you want; extra tiffins added
+• Price change from a date, without touching old months
+• Calendar of each customer's month at a glance
+
+DUES AND PAYMENTS
+• Total to collect and who owes it
+• Payments by cash, UPI or bank, with date
+• Send the bill on WhatsApp with tiffins, skips, amount and balance
+• Daily reminder with today's count; dues reminder at the start of the month
+
+PRIVATE AND OFFLINE
+• No sign-up, no ads, no internet permission
+• Your customers stay on your phone. Save a backup file (CSV, opens in Excel or Google Sheets) and restore it on a new phone
+
+TiffinBook is not affiliated with WhatsApp or Meta.

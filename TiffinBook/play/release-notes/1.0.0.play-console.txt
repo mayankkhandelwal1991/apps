@@ -1,0 +1,18 @@
+<en-US>
+First release of TiffinBook:
+• Customers with breakfast, lunch, dinner and tiffins per meal
+• Today's tiffin count; mark skipped or extra tiffins, days ahead too
+• Per-tiffin price or monthly plan, price change from a date
+• Dues, payments by cash / UPI / bank
+• Send the bill on WhatsApp, daily count reminder, CSV backup
+• English and Hindi, fully offline, no sign-up
+</en-US>
+<hi-IN>
+TiffinBook का पहला संस्करण:
+• ग्राहक: नाश्ता, लंच, डिनर और हर खाने के टिफ़िन
+• आज की गिनती; छोड़े या ज़्यादा टिफ़िन, आगे के दिन भी
+• प्रति टिफ़िन दाम या महीने का प्लान, तारीख़ से नया दाम
+• बकाया, नकद / UPI / बैंक से भुगतान
+• बिल WhatsApp पर भेजें, रोज़ की गिनती का रिमाइंडर, CSV बैकअप
+• हिंदी और अंग्रेज़ी, बिना इंटरनेट, बिना साइन-अप
+</hi-IN>

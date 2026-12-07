@@ -1,0 +1,40 @@
+TiffinBook Privacy Policy
+
+TiffinBook is a customer, meal count and dues tracker for tiffin services and mess kitchens published on Google Play by an independent developer ("we"). This policy explains what happens to your information when you use TiffinBook.
+
+1. Summary
+• TiffinBook works fully offline. It has no internet permission and no account or sign-up.
+• Everything you enter stays on your phone. We never receive, see, sell or share your data.
+• TiffinBook does not read your contacts, does not use your location, camera or microphone, does not take payments and never sends messages by itself: WhatsApp, SMS and calls open in their own apps and you press send or call.
+• There are no ads, no analytics and no tracking.
+
+2. What TiffinBook stores on your phone
+• The customers you add: name, optional mobile number, an optional address or note, meals, tiffins per meal, plan, prices and the dates they apply from, days, and start and stop dates.
+• The meals you mark as different (skipped or extra) and the payments you record: date, amount, mode and an optional note.
+• Your settings: app language, whether daily reminders are on and the time they are shown.
+This data is stored in the app's private storage on your phone. Other apps cannot read it.
+
+3. Notifications
+• TiffinBook asks for permission to show notifications so it can remind you about today's tiffin count for each meal and, in the first days of each month, the money still to collect. The reminder is created on your phone from your own data; nothing is sent anywhere.
+• You can turn reminders off in TiffinBook's Settings or block notifications in your phone's settings at any time.
+
+4. Backups you choose to make
+• "Save backup" in Settings writes a CSV file to a place you pick (for example Google Drive or your phone's files). That file is under your control; anyone you share it with can read it.
+• Android's own device backup (your Google account backup or phone-to-phone transfer) may include TiffinBook's data if you have turned it on. This backup is managed by Google and your phone, is encrypted, and is not accessible to us. You can turn it off in your phone's settings.
+
+5. Data we collect
+We collect no personal or financial data. TiffinBook does not connect to the internet, so it cannot send anything to us or to third parties.
+
+6. Children
+TiffinBook is meant for adults: adults (18 and over) running a tiffin service, mess or home kitchen. It is not directed at children under 13.
+
+7. Deleting your data
+• Delete a customer, a changed meal or a payment in the app.
+• Delete everything by clearing the app's storage (Android Settings → Apps → TiffinBook → Storage → Clear storage) or by uninstalling the app.
+• Delete backup files you saved yourself from the place you saved them.
+
+8. Changes
+If this policy changes, the new version will be shown in the app and on this page with a new date.
+
+9. Contact
+Questions about privacy: write to the developer email shown on the TiffinBook Google Play listing.

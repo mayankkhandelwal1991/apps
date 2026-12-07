@@ -31,7 +31,15 @@ object TestSupport {
 
     /** Per-app language through the system (Android 13+), like Settings → App languages. */
     fun setLocale(lang: String) {
-        shell("cmd locale set-app-locales ${inst.targetContext.packageName} --locales $lang")
+        if (android.os.Build.VERSION.SDK_INT >= 33) {
+            inst.uiAutomation.executeShellCommand("cmd locale set-app-locales ${inst.targetContext.packageName} --locales $lang")
+                .use { java.io.FileInputStream(it.fileDescriptor).readBytes() }
+        } else {
+            // Android 9-12 (e.g. the USB phone): the same AppCompat per-app locale the in-app switch uses.
+            inst.runOnMainSync {
+                androidx.appcompat.app.AppCompatDelegate.setApplicationLocales(androidx.core.os.LocaleListCompat.forLanguageTags(lang))
+            }
+        }
         Thread.sleep(1200)
     }
 

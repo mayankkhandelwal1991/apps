@@ -43,9 +43,10 @@ class ScreenshotTest {
                 r.saveLog(LogEntry(0, car, LogKind.FUEL, t.minusDays(80L - i * 10), (2400 + i * 60) * 100L, km, 23.5 + i % 3))
             }
             r.saveLog(LogEntry(0, car, LogKind.SERVICE, t.minusDays(62), 5850_00, 46100, null, "Oil + filter"))
-            r.saveLog(LogEntry(0, car, LogKind.WASH, t.minusDays(12), 350_00))
-            r.saveLog(LogEntry(0, car, LogKind.PARKING, t.minusDays(5), 60_00))
-            r.saveLog(LogEntry(0, bike, LogKind.FUEL, t.minusDays(7), 500_00, 21540, 4.6))
+            r.saveLog(LogEntry(0, car, LogKind.WASH, t.minusDays(1), 350_00))
+            r.saveLog(LogEntry(0, car, LogKind.PARKING, t, 60_00))
+            r.saveLog(LogEntry(0, car, LogKind.FUEL, t.minusDays(2), 2800_00, 48620, 26.0))
+            r.saveLog(LogEntry(0, bike, LogKind.FUEL, t.minusDays(2), 500_00, 21540, 4.6))
             r.saveLog(LogEntry(0, bike, LogKind.REPAIR, t.minusDays(30), 1250_00, null, null, "Brake shoe"))
         }
         val s = Shooter(rule, "gaadicare_screens")

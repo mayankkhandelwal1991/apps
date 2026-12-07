@@ -1,0 +1,7 @@
+First release of MedRemind:
+• An alert at every dose time with Taken and Snooze
+• Today's doses by time: taken, skipped, missed
+• Medicines for each family member, share the list
+• Stock count with running-low and course-end reminders
+• Last 14 days per medicine; CSV backup
+• English and Hindi, fully offline, no sign-up

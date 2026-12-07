@@ -109,7 +109,7 @@ website `{PAGES}/`.
 ## 3. App content (Policy → App content)
 Answer every section from `play/data-safety.md` (privacy policy URL, App access: no restrictions, no ads,
 content rating questionnaire, target audience, Data safety: **no data collected or shared**, financial features).
-No sensitive-permission declaration is needed.
+{s.get("policy_notes", "No sensitive-permission declaration is needed.")}
 
 ## 4. First upload: Internal testing
 1. Test and release → Testing → Internal testing → Testers: reuse your testers email list.

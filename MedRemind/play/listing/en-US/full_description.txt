@@ -1,0 +1,31 @@
+Never miss a dose again, yours or your parents'. MedRemind alerts you at every medicine time, lets you mark each dose taken or skipped, keeps one list for the whole family, and reminds you to buy more before a medicine runs out. In English and Hindi.
+
+AN ALERT AT EVERY DOSE TIME
+• Once, twice, three times a day or any times you set
+• Every day or chosen weekdays; ongoing or a course of N days
+• Before food, after food, with food or empty stomach
+• Notification buttons: Taken, or remind me in 10 minutes
+
+TODAY AT A GLANCE
+• All doses of the day by time, for everyone or one person
+• ✓ taken, ✕ skipped, missed ones highlighted
+• "All taken" for a time in one tap; look back at any day
+
+THE WHOLE FAMILY
+• Add yourself, Papa, Maa, kids… each with their own medicines
+• Share a person's medicine list with a doctor or caretaker
+
+REFILLS AND COURSES
+• Count tablets, capsules, ml, drops or puffs; each dose taken counts off the stock
+• "Running low" before it runs out, with the days it will last
+• Reminder when a course ends; pause or stop a medicine and keep its history
+• Last 14 days of each medicine: taken, skipped, missed
+
+DAILY SUMMARY
+• One notification at the time you choose: medicines running low, courses ending and doses not marked yesterday
+
+PRIVATE AND OFFLINE
+• No sign-up, no ads, no internet permission. Your health data never leaves your phone
+• Save a backup file (CSV) and restore it on a new phone
+
+MedRemind is a reminder tool, not medical advice. Always follow your doctor's instructions.

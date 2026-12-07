@@ -1,0 +1,7 @@
+First release of ShaadiPlanner:
+• Countdown with guests, budget and next to-dos
+• Guest list with people count, sides, groups and replies
+• Vendors with agreed amount, payments and balance due
+• Ready 22-task checklist with due dates
+• WhatsApp invitations; share guest list; CSV backup
+• English and Hindi, fully offline, no sign-up

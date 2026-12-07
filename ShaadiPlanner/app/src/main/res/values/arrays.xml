@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- days before the event|task: added when the user taps "Add ready checklist". -->
+    <string-array name="starter_tasks">
+        <item>270|Fix the budget</item>
+        <item>240|Book the venue</item>
+        <item>210|Book the caterer</item>
+        <item>200|Book photographer and videographer</item>
+        <item>180|Book the decorator</item>
+        <item>150|Shop for wedding outfits</item>
+        <item>150|Buy jewellery</item>
+        <item>120|Book makeup and mehndi artists</item>
+        <item>120|Book music / DJ and band</item>
+        <item>100|Confirm pandit and muhurat</item>
+        <item>90|Finalise the guest list</item>
+        <item>75|Order invitation cards</item>
+        <item>60|Book rooms for outstation guests</item>
+        <item>45|Send invitations</item>
+        <item>40|Book cars and transport</item>
+        <item>30|Buy gifts and shagun envelopes</item>
+        <item>21|Call guests who haven\'t replied</item>
+        <item>14|Final fitting of outfits</item>
+        <item>10|Confirm the menu and plate count</item>
+        <item>7|Pay vendor balances due before the day</item>
+        <item>3|Pack for the ceremonies</item>
+        <item>1|Keep cash ready for tips and shagun</item>
+    </string-array>
+</resources>

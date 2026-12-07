@@ -1,0 +1,41 @@
+ShaadiPlanner Privacy Policy
+
+ShaadiPlanner is a planner for weddings and family events: guests, budget, vendors and to-dos published on Google Play by an independent developer ("we"). This policy explains what happens to your information when you use ShaadiPlanner.
+
+1. Summary
+• ShaadiPlanner works fully offline. It has no internet permission and no account or sign-up.
+• Everything you enter stays on your phone. We never receive, see, sell or share your data.
+• ShaadiPlanner does not read your contacts, does not use your location, camera or microphone, and never sends messages by itself: WhatsApp and SMS open in their own apps and you press send.
+• There are no ads, no analytics and no tracking.
+
+2. What ShaadiPlanner stores on your phone
+• The event you plan (name, date, venue and budget).
+• Your guests (name, side, group, optional mobile number, number of people, reply, whether invited, note).
+• Vendors (name, category, optional mobile number, agreed amount, balance due date, note) and the payments you record for them, and your to-dos.
+• Your settings: app language, whether daily reminders are on and the time they are shown.
+This data is stored in the app's private storage on your phone. Other apps cannot read it.
+
+3. Notifications
+• ShaadiPlanner asks for permission to show notifications so it can remind you about to-dos that are due and vendor balances due within three days. The reminder is created on your phone from your own data; nothing is sent anywhere.
+• You can turn reminders off in ShaadiPlanner's Settings or block notifications in your phone's settings at any time.
+
+4. Backups you choose to make
+• "Save backup" in Settings writes a CSV file to a place you pick (for example Google Drive or your phone's files). That file is under your control; anyone you share it with can read it.
+• Android's own device backup (your Google account backup or phone-to-phone transfer) may include ShaadiPlanner's data if you have turned it on. This backup is managed by Google and your phone, is encrypted, and is not accessible to us. You can turn it off in your phone's settings.
+
+5. Data we collect
+We collect no personal or financial data. ShaadiPlanner does not connect to the internet, so it cannot send anything to us or to third parties.
+
+6. Children
+ShaadiPlanner is meant for adults: adults (18 and over) planning a wedding or family event. It is not directed at children under 13.
+
+7. Deleting your data
+• Delete a guest, vendor, payment or to-do in the app.
+• Delete everything by clearing the app's storage (Android Settings → Apps → ShaadiPlanner → Storage → Clear storage) or by uninstalling the app.
+• Delete backup files you saved yourself from the place you saved them.
+
+8. Changes
+If this policy changes, the new version will be shown in the app and on this page with a new date.
+
+9. Contact
+Questions about privacy: write to the developer email shown on the ShaadiPlanner Google Play listing.

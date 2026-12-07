@@ -1,0 +1,31 @@
+ShaadiPlanner Terms of Use
+
+By using ShaadiPlanner you agree to these terms.
+
+1. What ShaadiPlanner is
+• ShaadiPlanner is a planning aid. It does not book, pay or contact vendors for you.
+• Save only the guests' details you are allowed to use for inviting them.
+• ShaadiPlanner is not affiliated with WhatsApp or Meta.
+
+2. Reminders
+• Reminders depend on your phone: battery saving, "do not disturb", blocked notifications, a wrong date or time, or the app being force-stopped can delay or stop them.
+• Amounts, dates and counts come from what you enter. Confirm bookings and payments with your vendors.
+
+3. Your data and backups
+• Your event, guests, vendors, payments and to-dos are stored only on your phone. If the phone is lost, reset, or the app is uninstalled without a backup, the data cannot be recovered by us.
+• Keep regular backups with Settings → Save backup, and keep the backup files safe.
+
+4. No warranty
+ShaadiPlanner is provided "as is", without warranties. To the extent the law allows, the developer is not liable for losses arising from use of the app or from lost data.
+
+5. Fair use
+Do not copy, modify or redistribute the app, or use it for anything unlawful.
+
+6. Changes
+These terms may be updated; the current version is always in the app and on the ShaadiPlanner website.
+
+7. Law
+These terms are governed by the laws of India.
+
+8. Contact
+Write to the developer email shown on the ShaadiPlanner Google Play listing.

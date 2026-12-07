@@ -1,0 +1,31 @@
+LenaDena Terms of Use
+
+By using LenaDena you agree to these terms.
+
+1. What LenaDena is
+• LenaDena is a personal notebook. It does not lend money, arrange loans, charge interest or collect payments, and it is not a financial service.
+• Records in LenaDena are your own notes, not proof of a debt.
+• LenaDena is not affiliated with WhatsApp or Meta.
+
+2. Reminders
+• Reminders depend on your phone: battery saving, "do not disturb", blocked notifications, a wrong date or time, or the app being force-stopped can delay or stop them.
+• Balances come from what you enter.
+
+3. Your data and backups
+• Your people and entries are stored only on your phone. If the phone is lost, reset, or the app is uninstalled without a backup, the data cannot be recovered by us.
+• Keep regular backups with Settings → Save backup, and keep the backup files safe.
+
+4. No warranty
+LenaDena is provided "as is", without warranties. To the extent the law allows, the developer is not liable for losses arising from use of the app or from lost data.
+
+5. Fair use
+Do not copy, modify or redistribute the app, or use it for anything unlawful.
+
+6. Changes
+These terms may be updated; the current version is always in the app and on the LenaDena website.
+
+7. Law
+These terms are governed by the laws of India.
+
+8. Contact
+Write to the developer email shown on the LenaDena Google Play listing.

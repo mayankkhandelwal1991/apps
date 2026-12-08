@@ -37,8 +37,11 @@ class ScreenshotTest {
             for (i in 0 until 7) d.drag(i)
             shot("4_big_puzzle")
             d.tap("puzzle_back"); d.tap("level_2"); d.wait("board")
-            for (i in 0 until 4) d.drag(i)
-            d.wait("finished"); shot("5_alive", 1200)
+            for (i in 0 until 3) d.drag(i)
+            rule.mainClock.autoAdvance = false                        // hold the clock: catch the picture coming alive before the panel
+            d.drag(3); rule.mainClock.advanceTimeBy(900); Thread.sleep(400)
+            shell("screencap -p /sdcard/jigsawpuzzlekids_screens/5_alive.png")
+            rule.mainClock.autoAdvance = true
             d.pass(2_500); d.wait("result"); shot("6_result", 1200)
         }
     }

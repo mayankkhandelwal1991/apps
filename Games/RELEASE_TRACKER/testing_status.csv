@@ -9,10 +9,10 @@ game,unit_tests,device_tests,device,release_build,report
 08,Pass (8),Pass (5 flow + screenshot run),OPPO CPH1859 Android 9,Pass (lint 0 errors; AAB 7.1 MB),GAME_08_Bubble_Pop_Friends/docs/TESTING.md
 09,Pass (7),Written; not run yet (phone USB),OPPO CPH1859 Android 9,Pass (lint 0 errors; AAB 7.1 MB),GAME_09_Sweet_Candy_Sort/docs/TESTING.md
 10,Pass (6),Written; not run yet (phone USB),OPPO CPH1859 Android 9,Pass (lint 0 errors; AAB 7.1 MB),GAME_10_Tiny_Chef_World/docs/TESTING.md
-11,Pass (5),Written; not run yet (phone USB),OPPO CPH1859 Android 9,Pass (lint 0 errors; AAB 7.2 MB),GAME_11_Jigsaw_Puzzle_Kids/docs/TESTING.md
-12,Pass (4),Written; not run yet (phone USB),OPPO CPH1859 Android 9,Pass (lint 0 errors; AAB 8.0 MB),GAME_12_Baby_Piano_Music/docs/TESTING.md
+11,Pass (5),Pass (4 flow + screenshot run),Emulator Pixel 4 Android 10,Pass (lint 0 errors; AAB 6.8 MB),GAME_11_Jigsaw_Puzzle_Kids/docs/TESTING.md
+12,Pass (4),Pass (4 flow + screenshot run),Emulator Pixel 4 Android 10,Pass (lint 0 errors; AAB 7.5 MB),GAME_12_Baby_Piano_Music/docs/TESTING.md
 13,Pass (6),Pass (4 flow + screenshot run),Emulator Pixel 4 Android 10,Pass (lint 0 errors; AAB 6.8 MB),GAME_13_ABC_Tracing/docs/TESTING.md
-14,Not started,Not started,OPPO CPH1859 Android 9,Not started,GAME_14_Dot_to_Dot_Pictures/docs/TESTING.md
+14,Pass (5),Pass (4 flow + screenshot run),Emulator Pixel 4 Android 10,Pass (lint 0 errors; AAB 6.9 MB),GAME_14_Dot_to_Dot_Pictures/docs/TESTING.md
 15,Not started,Not started,OPPO CPH1859 Android 9,Not started,GAME_15_Hidden_Objects_Fun/docs/TESTING.md
 16,Not started,Not started,OPPO CPH1859 Android 9,Not started,GAME_16_Spot_the_Difference/docs/TESTING.md
 17,Not started,Not started,OPPO CPH1859 Android 9,Not started,GAME_17_Maze_Explorer/docs/TESTING.md

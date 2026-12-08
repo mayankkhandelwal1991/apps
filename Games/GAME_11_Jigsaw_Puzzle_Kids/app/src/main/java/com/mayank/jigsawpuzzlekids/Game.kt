@@ -47,6 +47,7 @@ import androidx.compose.ui.graphics.drawscope.CanvasDrawScope
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.clipPath
+import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
@@ -161,19 +162,18 @@ private fun Puzzle(levelNo: Int, onLevels: () -> Unit, onNext: (Int) -> Unit) {
                 // invisible slots for tests
                 for (i in 0 until cut.count) Box(Modifier.offset { IntOffset((ox + cut.col(i) * unit).roundToInt(), (oy + cut.row(i) * unit).roundToInt()) }
                     .size(with(density) { unit.toDp() }).testTag("slot_$i"))
-                // pieces: placed ones first, then the rest in drawing order
-                val sorted = order.sortedBy { if (board.placed[it]) -1 else order.indexOf(it) }
-                for (i in sorted) key(i) {
+                // pieces: composed in a fixed order (moving a node mid-drag would cancel the drag); z-index stacks them
+                for (i in 0 until cut.count) key(i) {
                     val pad = unit * PAD
-                    val sizeDp = with(density) { (unit + 2 * pad).toDp() }
                     val inTray = !board.placed[i] && dragging != i && board.y[i] > cut.rows - .1f
                     val snap = remember { Animatable(1f) }
-                    Canvas(Modifier.offset { IntOffset((ox + board.x[i] * unit - pad).roundToInt(), (oy + board.y[i] * unit - pad).roundToInt()) }
-                        .size(sizeDp).zIndex(if (dragging == i) 10f else if (board.placed[i]) 0f else 1f)
+                    // the piece is drawn smaller in the tray by resizing its layout (not a layer scale), so finger and piece move 1:1
+                    val sc = (if (inTray) trayScale else if (dragging == i) 1.06f else 1f) * snap.value
+                    val full = unit + 2 * pad; val px = full * sc
+                    Canvas(Modifier.offset { IntOffset((ox + (board.x[i] + .5f) * unit - px / 2).roundToInt(), (oy + (board.y[i] + .5f) * unit - px / 2).roundToInt()) }
+                        .size(with(density) { px.toDp() }).zIndex(if (dragging == i) 10f else if (board.placed[i]) 0f else 1f + order.indexOf(i) / 100f)
                         .graphicsLayer {
-                            val s = (if (inTray) trayScale else if (dragging == i) 1.06f else 1f) * snap.value
-                            scaleX = s; scaleY = s; rotationZ = if (hintPiece == i && !board.placed[i]) wiggle * 6f else 0f
-                            shadowElevation = if (board.placed[i]) 0f else if (dragging == i) 18f else 6f
+                            rotationZ = if (hintPiece == i && !board.placed[i] && dragging != i) wiggle * 6f else 0f
                         }
                         .pointerInput(i) {
                             if (board.placed[i]) return@pointerInput
@@ -194,9 +194,12 @@ private fun Puzzle(levelNo: Int, onLevels: () -> Unit, onNext: (Int) -> Unit) {
                                 board.x[i] = board.x[i].coerceIn(-PAD, cut.cols - 1 + PAD); board.y[i] = board.y[i].coerceIn(-PAD, Board.height(cut) - 1f); tick++ }
                         }.testTag("piece_$i")) {
                         tick
-                        val path = piecePath(cut.edges(i), unit, pad)
-                        clipPath(path) { drawImage(img, topLeft = Offset(pad - cut.col(i) * unit, pad - cut.row(i) * unit)) }
-                        drawPath(path, Color.White.copy(alpha = if (board.placed[i]) .35f else .95f), style = Stroke(if (board.placed[i]) 1.5f else 3.5f))
+                        scale(sc, Offset.Zero) {
+                            val path = piecePath(cut.edges(i), unit, pad)
+                            if (!board.placed[i]) translate(if (dragging == i) 10f else 4f, if (dragging == i) 14f else 6f) { drawPath(path, Color.Black.copy(alpha = if (dragging == i) .22f else .16f)) }
+                            clipPath(path) { drawImage(img, topLeft = Offset(pad - cut.col(i) * unit, pad - cut.row(i) * unit)) }
+                            drawPath(path, Color.White.copy(alpha = if (board.placed[i]) .35f else .95f), style = Stroke((if (board.placed[i]) 1.5f else 3.5f) / sc))
+                        }
                     }
                 }
                 for (b in bursts) key(b.id) {

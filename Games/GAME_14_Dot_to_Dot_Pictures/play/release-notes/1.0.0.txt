@@ -1,0 +1,5 @@
+First release of Dot to Dot Pictures:
+• 30 dot-to-dot pictures
+• Numbers, then letters
+• Counts aloud, pictures come alive
+• Works offline, no sign-up

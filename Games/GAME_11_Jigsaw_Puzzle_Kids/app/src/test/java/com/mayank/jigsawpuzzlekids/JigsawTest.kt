@@ -32,6 +32,9 @@ class JigsawTest {
                 assertTrue(b.y[i] >= c.rows); assertTrue(b.y[i] + 1 <= Board.height(c) + .01f)
                 assertTrue(b.x[i] > -1f && b.x[i] < c.cols)
             }
+            val size = 1.4f * Board.trayScale(c)          // a waiting piece with its knobs
+            for (i in 0 until c.count) for (j in i + 1 until c.count)
+                assertTrue("level $n pieces $i and $j overlap in the tray", Math.abs(b.x[i] - b.x[j]) >= size - .001f || Math.abs(b.y[i] - b.y[j]) >= size - .001f)
         }
     }
 

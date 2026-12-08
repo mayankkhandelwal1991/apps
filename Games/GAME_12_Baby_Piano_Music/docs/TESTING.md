@@ -9,8 +9,11 @@ Version 1.0.0 (versionCode 1) · 2026-12-08. Only tests that were actually run a
 | Twinkle melody is right | `SongTest` | **Pass** |
 | Following: wrong keys counted, song finishes, star rules | `SongTest` | **Pass** |
 | All 24 note sounds exist | `SongTest` | **Pass** |
-| On-phone flows: free play all keys / instruments, perfect song, wrong keys, listen + song of the day + gate | `GameFlowTest` (4 tests, compiled) | **Not run yet** (phone not reachable over USB) |
-| Store screenshots | `ScreenshotTest` | **Not run yet** |
+| Free play: every key of all three instruments | `GameFlowTest` on emulator (Pixel 4, Android 10) | **Pass** |
+| Play a song perfectly → 3 stars, next song | `GameFlowTest` (emulator) | **Pass** |
+| Wrong keys cost stars but the song goes on | `GameFlowTest` (emulator) | **Pass** |
+| Listen demo, song of the day, parental gate, exit dialog | `GameFlowTest` (emulator) | **Pass** |
+| Store screenshots (7) | `ScreenshotTest` (emulator) | **Pass** → `play/screenshots/phone/` |
 
 ## Not tested yet
-Everything on a phone, listening to every note on a speaker, latency on low-end phones, tablets, TalkBack, live ads.
+A real phone (the OPPO was not reachable over USB), listening to every note on a speaker, latency on low-end phones, tablets, TalkBack, live ads.

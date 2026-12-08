@@ -38,9 +38,9 @@ class ScreenshotTest {
         launchGame().use {
             d.wait("menu_play"); shot("1_menu", 1500)
             d.tap("menu_play"); d.wait("home_songs"); shot("2_home")
-            d.tap("home_instr_0"); d.wait("key_0"); holdAndShoot(listOf(2, 5), "3_piano")
+            d.tap("home_instr_0"); d.wait("key_0"); holdAndShoot(listOf(4), "3_piano")
             d.tap("instr_1"); holdAndShoot(listOf(3), "4_xylophone")
-            d.tap("instr_2"); holdAndShoot(listOf(1, 6), "5_bells")
+            d.tap("instr_2"); holdAndShoot(listOf(6), "5_bells")
             d.tap("free_back"); d.tap("home_songs"); d.wait("songbook"); shot("6_songbook")
             d.tap("song_3"); d.wait("key_0"); for (n in Songs.all[3].notes.take(9)) d.key(n); shot("7_song", 500)
         }

@@ -50,12 +50,15 @@ object Levels {
 /** Where pieces are and which are placed. Positions are in board units: one piece = 1 × 1, the board is cols × rows. */
 class Board(val cut: Cut, seed: Long) {
     companion object {
-        const val TRAY_STEP = .85f
-        fun trayRows(count: Int) = if (count > 12) 3 else 2
+        /** Tray rows under the board: 2 for small puzzles, 3 from 7 pieces. */
+        fun trayRows(count: Int) = if (count > 6) 3 else 2
+        private fun perRow(count: Int) = (count + trayRows(count) - 1) / trayRows(count)
+        /** Size of a piece while it waits in the tray, so that pieces (knobs included, 1.4 wide) never overlap. */
+        fun trayScale(cut: Cut) = minOf(.72f, cut.cols.toFloat() / perRow(cut.count) / 1.4f)
+        /** Distance between tray rows. */
+        fun trayStep(cut: Cut) = 1.4f * trayScale(cut) + .05f
         /** Board + tray height in piece units. */
-        fun height(cut: Cut) = cut.rows + .3f + trayRows(cut.count) * TRAY_STEP + .2f
-        /** Size of a piece while it waits in the tray (pieces shrink so the tray never overlaps). */
-        fun trayScale(cut: Cut): Float { val perRow = (cut.count + trayRows(cut.count) - 1) / trayRows(cut.count); return minOf(.8f, cut.cols.toFloat() / perRow * .92f) }
+        fun height(cut: Cut) = cut.rows + .3f + trayRows(cut.count) * trayStep(cut) + .2f
     }
 
     val x = FloatArray(cut.count); val y = FloatArray(cut.count)
@@ -64,14 +67,13 @@ class Board(val cut: Cut, seed: Long) {
     val done get() = placed.all { it }
 
     init {
-        // pieces start in the tray below the board, in a shuffled order, two rows
+        // pieces start in the tray below the board, shuffled, each centred in its own cell
         val order = (0 until cut.count).shuffled(Random(seed))
-        val trayRows = trayRows(cut.count)
-        val perRow = (cut.count + trayRows - 1) / trayRows
-        val gap = cut.cols.toFloat() / perRow
+        val perRow = perRow(cut.count)
+        val gap = cut.cols.toFloat() / perRow; val step = trayStep(cut)
         for ((k, i) in order.withIndex()) {
-            x[i] = (k % perRow) * gap + (gap - 1f) / 2f
-            y[i] = cut.rows + .3f + (k / perRow) * TRAY_STEP
+            x[i] = (k % perRow) * gap + gap / 2f - .5f
+            y[i] = cut.rows + .3f + (k / perRow) * step + step / 2f - .5f
         }
     }
 

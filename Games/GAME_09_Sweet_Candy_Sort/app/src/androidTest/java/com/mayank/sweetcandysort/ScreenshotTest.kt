@@ -32,9 +32,9 @@ class ScreenshotTest {
         launchGame().use {
             d.wait("menu_play"); shot("1_menu", 1500)
             d.tap("menu_play"); d.wait("level_1"); shot("2_levels")
-            d.tap("level_1"); d.wait("factory"); d.pass(4_500); shot("3_tutorial", 300)
+            d.enter("level_1"); d.wait("factory"); d.pass(4_500); shot("3_tutorial", 300)
             d.tap("factory_back"); d.wait("level_20")
-            d.tap("level_20"); d.wait("factory")
+            d.enter("level_20"); d.wait("factory")
             val jars = Levels.level(20).jars
             // fill a few jars, then catch one candy lifted while the belt is busy
             repeat(9) {

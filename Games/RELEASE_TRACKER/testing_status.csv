@@ -7,7 +7,7 @@ game,unit_tests,device_tests,device,release_build,report
 06,Pass (6),Pass (5 flow + screenshot run),OPPO CPH1859 Android 9,Pass (lint 0 errors; AAB 7.1 MB),GAME_06_Magic_Drawing_Kids/docs/TESTING.md
 07,Pass (6),Pass (5 flow + screenshot run),OPPO CPH1859 Android 9,Pass (lint 0 errors; AAB 7.0 MB),GAME_07_Animal_Rescue_Puzzle/docs/TESTING.md
 08,Pass (8),Pass (5 flow + screenshot run),OPPO CPH1859 Android 9,Pass (lint 0 errors; AAB 7.1 MB),GAME_08_Bubble_Pop_Friends/docs/TESTING.md
-09,Pass (7),Written; not run yet (phone USB),OPPO CPH1859 Android 9,Pass (lint 0 errors; AAB 7.1 MB),GAME_09_Sweet_Candy_Sort/docs/TESTING.md
+09,Pass (7),Pass (4 flow + screenshot run),Emulator Pixel 4 Android 10,Pass (lint 0 errors; AAB 7.1 MB),GAME_09_Sweet_Candy_Sort/docs/TESTING.md
 10,Pass (6),Pass (4 flow + screenshot run),Emulator Pixel 4 Android 10,Pass (lint 0 errors; AAB 7.1 MB),GAME_10_Tiny_Chef_World/docs/TESTING.md
 11,Pass (5),Pass (4 flow + screenshot run),Emulator Pixel 4 Android 10,Pass (lint 0 errors; AAB 6.8 MB),GAME_11_Jigsaw_Puzzle_Kids/docs/TESTING.md
 12,Pass (4),Pass (4 flow + screenshot run),Emulator Pixel 4 Android 10,Pass (lint 0 errors; AAB 7.5 MB),GAME_12_Baby_Piano_Music/docs/TESTING.md

@@ -18,11 +18,20 @@ private val isCandy = SemanticsMatcher("candy") { it.config.getOrNull(SemanticsP
 
 @OptIn(ExperimentalTestApi::class)
 class Driver(private val rule: ComposeTestRule) {
-    fun wait(tag: String, ms: Long = 20_000) = rule.waitUntilAtLeastOneExists(hasTestTag(tag), ms)
+    /** With the clock held (see [enter]) nothing moves by itself, so step it until [tag] shows. */
+    fun wait(tag: String, ms: Long = 20_000) {
+        if (rule.mainClock.autoAdvance) { rule.waitUntilAtLeastOneExists(hasTestTag(tag), ms); return }
+        var k = 0L; while (!has(tag) && k < ms / 100) { pass(100); k++ }
+        check(has(tag)) { "'$tag' did not appear within ${ms}ms of game time" }
+    }
     fun has(tag: String) = rule.onAllNodesWithTag(tag).fetchSemanticsNodes().isNotEmpty()
-    fun gone(tag: String) = rule.waitUntil(10_000) { !has(tag) }
+    fun gone(tag: String) { if (rule.mainClock.autoAdvance) rule.waitUntil(10_000) { !has(tag) } else { var k = 0; while (has(tag) && k < 100) { pass(100); k++ } } }
     fun tap(tag: String) { wait(tag); rule.onAllNodesWithTag(tag)[0].performClick(); rule.waitForIdle() }
     fun pass(ms: Long) { rule.mainClock.advanceTimeBy(ms); rule.waitForIdle(); Thread.sleep(minOf(ms, 200)) }
+
+    /** Opens a level with the test clock held: the belt asks for a frame every frame, so Compose is never idle and
+     *  waitForIdle would never return. Time then moves only through [pass]. */
+    fun enter(tag: String) { rule.mainClock.autoAdvance = false; tap(tag) }
 
     /** Tags of the candies on the belt right now, front (oldest) first. */
     fun candies(): List<String> = rule.onAllNodes(isCandy).fetchSemanticsNodes()
@@ -44,6 +53,8 @@ class Driver(private val rule: ComposeTestRule) {
             rule.onAllNodesWithTag(tag)[0].performClick(); rule.waitForIdle()
             tap("jar_$jar"); pass(600)
         }
+        repeat(20) { if (!has("result")) pass(500) }
+        rule.mainClock.autoAdvance = true
         wait("result")
     }
 

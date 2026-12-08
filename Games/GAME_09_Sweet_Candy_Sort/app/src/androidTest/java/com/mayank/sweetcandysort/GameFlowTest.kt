@@ -25,16 +25,16 @@ class GameFlowTest {
 
     @Test fun perfectSortingGivesThreeStarsAndUnlocksLevel2() {
         launchGame().use {
-            d.tap("menu_play"); d.tap("level_1"); d.wait("factory")
+            d.tap("menu_play"); d.enter("level_1"); d.wait("factory")
             d.sortAll(Levels.level(1).jars)
             assertEquals(3, sp.getInt("stars_1", 0))
-            d.tap("result_next"); d.wait("factory")
+            d.enter("result_next"); d.wait("factory")
         }
     }
 
     @Test fun wrongJarBouncesBackAndCostsAStar() {
         launchGame().use {
-            d.tap("menu_play"); d.tap("level_1"); d.wait("factory")
+            d.tap("menu_play"); d.enter("level_1"); d.wait("factory")
             d.sortAll(Levels.level(1).jars, wrongFirst = true)
             assertEquals(2, sp.getInt("stars_1", 0))
         }
@@ -42,7 +42,7 @@ class GameFlowTest {
 
     @Test fun missedCandiesComeBack() {
         launchGame().use {
-            d.tap("menu_play"); d.tap("level_1"); d.wait("factory")
+            d.tap("menu_play"); d.enter("level_1"); d.wait("factory")
             d.pass(16_000)                                    // let the first candies roll off the belt
             assertTrue("candies still coming", d.candies().isNotEmpty() || run { d.pass(3_000); d.candies().isNotEmpty() })
             d.sortAll(Levels.level(1).jars)
@@ -53,7 +53,7 @@ class GameFlowTest {
     @Test fun dailyTreatBackAndParentalGate() {
         val today = System.currentTimeMillis() / 86_400_000L
         launchGame().use {
-            d.tap("menu_daily"); d.wait("factory")
+            d.enter("menu_daily"); d.wait("factory")
             d.sortAll(Levels.level(Levels.DAILY, today).jars)
             assertTrue(sp.getInt("daily_$today", 0) >= 1)
             d.tap("result_levels"); d.wait("menu_play")

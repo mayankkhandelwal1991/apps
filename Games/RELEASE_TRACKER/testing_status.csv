@@ -3,7 +3,7 @@ game,unit_tests,device_tests,device,release_build,report
 02,Pass (8),Pass (0 flow + screenshot run),OPPO CPH1859 Android 9,Pass (lint 0 errors; AAB 7.1 MB),GAME_02_Happy_Pet_World/docs/TESTING.md
 03,Pass (8),Pass (5 flow + screenshot run),OPPO CPH1859 Android 9,Pass (lint 0 errors; AAB 7.1 MB),GAME_03_Fruit_Match_Mania/docs/TESTING.md
 04,Pass (6),Pass (6 flow + screenshot run),OPPO CPH1859 Android 9,Pass (lint 0 errors; AAB 7.2 MB),GAME_04_Brainy_Kids_Academy/docs/TESTING.md
-05,,,,,
+05,Pass (7),Pass (0 flow + screenshot run),OPPO CPH1859 Android 9,Pass (lint 0 errors; AAB 7.1 MB),GAME_05_Little_Car_Racing/docs/TESTING.md
 06,Pass (6),Pass (5 flow + screenshot run),OPPO CPH1859 Android 9,Pass (lint 0 errors; AAB 7.1 MB),GAME_06_Magic_Drawing_Kids/docs/TESTING.md
 07,Pass (6),Pass (5 flow + screenshot run),OPPO CPH1859 Android 9,Pass (lint 0 errors; AAB 7.0 MB),GAME_07_Animal_Rescue_Puzzle/docs/TESTING.md
 08,Pass (8),Pass (5 flow + screenshot run),OPPO CPH1859 Android 9,Pass (lint 0 errors; AAB 7.1 MB),GAME_08_Bubble_Pop_Friends/docs/TESTING.md

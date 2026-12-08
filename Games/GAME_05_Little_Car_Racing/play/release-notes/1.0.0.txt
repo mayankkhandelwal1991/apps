@@ -1,0 +1,5 @@
+First release of Little Car Racing:
+• 30 races and a daily race
+• Tap or swipe to change lanes
+• Five cars to unlock
+• Works offline, no sign-up

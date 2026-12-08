@@ -3,7 +3,7 @@ game,folder,package,status,updated,notes
 02,GAME_02_Happy_Pet_World,com.mayank.happypetworld,Build Ready,2026-12-08,Pet care (puppy/kitten/bunny), shop, daily gift; on-phone tests written but not run yet (phone USB)
 03,GAME_03_Fruit_Match_Mania,com.mayank.fruitmatchmania,Build Ready,2026-12-08,60 match-3 levels (bot-calibrated) + daily; striped and rainbow fruits
 04,GAME_04_Brainy_Kids_Academy,com.mayank.brainykidsacademy,Build Ready,2026-12-08,5 lessons x 3 levels + memory + daily quiz; owl mascot
-05,GAME_05_Little_Car_Racing,com.mayank.littlecarracing,Not Started,,
+05,GAME_05_Little_Car_Racing,com.mayank.littlecarracing,Build Ready,2026-12-08,3-lane racer, 30 races + daily, garage of 5 cars; on-phone tests written but not run yet (phone USB)
 06,GAME_06_Magic_Drawing_Kids,com.mayank.magicdrawingkids,Build Ready,2026-12-08,Colouring book (16 pages, magic fills) + magic doodle (5 brushes); release launch on phone still to check
 07,GAME_07_Animal_Rescue_Puzzle,com.mayank.animalrescuepuzzle,Build Ready,2026-12-08,60 rotate-the-path puzzles + daily rescue; six baby animals
 08,GAME_08_Bubble_Pop_Friends,com.mayank.bubblepopfriends,Build Ready,2026-12-08,60 bubble-shooter levels (bot-calibrated) + daily; chicks to free; aim guide

@@ -10,7 +10,7 @@ the same Play tooling as the other apps in this repository.
 | 02 | Happy Pet World | `com.mayank.happypetworld` | Build ready, store kit done |
 | 03 | Fruit Match Mania | `com.mayank.fruitmatchmania` | Build ready, store kit done |
 | 04 | Brainy Kids Academy | `com.mayank.brainykidsacademy` | Build ready, store kit done |
-| 05 | Little Car Racing | `com.mayank.littlecarracing` | Not started |
+| 05 | Little Car Racing | `com.mayank.littlecarracing` | Build ready, store kit done |
 | 06 | Magic Drawing Kids | `com.mayank.magicdrawingkids` | Build ready, store kit done |
 | 07 | Animal Rescue Puzzle | `com.mayank.animalrescuepuzzle` | Build ready, store kit done |
 | 08 | Bubble Pop Friends | `com.mayank.bubblepopfriends` | Build ready, store kit done |

@@ -16,6 +16,26 @@ the same Play tooling as the other apps in this repository.
 | 08 | Bubble Pop Friends | `com.mayank.bubblepopfriends` | Build ready, store kit done |
 | 09 | Sweet Candy Sort | `com.mayank.sweetcandysort` | Build ready, store kit done |
 | 10 | Tiny Chef World | `com.mayank.tinychefworld` | Build ready, store kit done |
+| 11 | Jigsaw Puzzle Kids | `com.mayank.jigsawpuzzlekids` | Build ready, store kit done |
+| 12 | Baby Piano Music | `com.mayank.babypianomusic` | Planned |
+| 13 | ABC Tracing | `com.mayank.abctracing` | Planned |
+| 14 | Dot to Dot Pictures | `com.mayank.dottodotpictures` | Planned |
+| 15 | Hidden Objects Fun | `com.mayank.hiddenobjectsfun` | Planned |
+| 16 | Spot the Difference | `com.mayank.spotthedifference` | Planned |
+| 17 | Maze Explorer | `com.mayank.mazeexplorer` | Planned |
+| 18 | Dress Up Friends | `com.mayank.dressupfriends` | Planned |
+| 19 | Little Garden | `com.mayank.littlegarden` | Planned |
+| 20 | Fishing Fun | `com.mayank.fishingfun` | Planned |
+| 21 | Mole Pop | `com.mayank.molepop` | Planned |
+| 22 | Tower Stack | `com.mayank.towerstack` | Planned |
+| 23 | Sky Hop | `com.mayank.skyhop` | Planned |
+| 24 | Slide Puzzle | `com.mayank.slidepuzzle` | Planned |
+| 25 | Simon Colors | `com.mayank.simoncolors` | Planned |
+| 26 | Animal Doctor | `com.mayank.animaldoctor` | Planned |
+| 27 | Shape Builder | `com.mayank.shapebuilder` | Planned |
+| 28 | Mini Golf Kids | `com.mayank.minigolfkids` | Planned |
+| 29 | Rocket Lander | `com.mayank.rocketlander` | Planned |
+| 30 | Word Builder | `com.mayank.wordbuilder` | Planned |
 
 Live status: `RELEASE_TRACKER/*.csv`. Plan and rules: `MASTER_PROJECT_PLAN.md`.
 

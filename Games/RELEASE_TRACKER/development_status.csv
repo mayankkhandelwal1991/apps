@@ -9,3 +9,23 @@ game,folder,package,status,updated,notes
 08,GAME_08_Bubble_Pop_Friends,com.mayank.bubblepopfriends,Build Ready,2026-12-08,60 bubble-shooter levels (bot-calibrated) + daily; chicks to free; aim guide
 09,GAME_09_Sweet_Candy_Sort,com.mayank.sweetcandysort,Build Ready,2026-12-08,Conveyor-belt candy factory (drag/tap into matching jars), 30 levels + daily; on-phone tests written but not run yet (phone USB)
 10,GAME_10_Tiny_Chef_World,com.mayank.tinychefworld,Build Ready,2026-12-08,Cooking orders (burger/pizza/ice cream), 30 days + daily special; on-phone tests written but not run yet (phone USB)
+11,GAME_11_Jigsaw_Puzzle_Kids,com.mayank.jigsawpuzzlekids,Build Ready,2026-12-08,Real jigsaw (knobs/holes), 12 animated pictures, 4-20 pieces, 30 levels + daily
+12,GAME_12_Baby_Piano_Music,com.mayank.babypianomusic,Planned,2026-12-08,Batch 2
+13,GAME_13_ABC_Tracing,com.mayank.abctracing,Planned,2026-12-08,Batch 2
+14,GAME_14_Dot_to_Dot_Pictures,com.mayank.dottodotpictures,Planned,2026-12-08,Batch 2
+15,GAME_15_Hidden_Objects_Fun,com.mayank.hiddenobjectsfun,Planned,2026-12-08,Batch 2
+16,GAME_16_Spot_the_Difference,com.mayank.spotthedifference,Planned,2026-12-08,Batch 2
+17,GAME_17_Maze_Explorer,com.mayank.mazeexplorer,Planned,2026-12-08,Batch 2
+18,GAME_18_Dress_Up_Friends,com.mayank.dressupfriends,Planned,2026-12-08,Batch 2
+19,GAME_19_Little_Garden,com.mayank.littlegarden,Planned,2026-12-08,Batch 2
+20,GAME_20_Fishing_Fun,com.mayank.fishingfun,Planned,2026-12-08,Batch 2
+21,GAME_21_Mole_Pop,com.mayank.molepop,Planned,2026-12-08,Batch 2
+22,GAME_22_Tower_Stack,com.mayank.towerstack,Planned,2026-12-08,Batch 2
+23,GAME_23_Sky_Hop,com.mayank.skyhop,Planned,2026-12-08,Batch 2
+24,GAME_24_Slide_Puzzle,com.mayank.slidepuzzle,Planned,2026-12-08,Batch 2
+25,GAME_25_Simon_Colors,com.mayank.simoncolors,Planned,2026-12-08,Batch 2
+26,GAME_26_Animal_Doctor,com.mayank.animaldoctor,Planned,2026-12-08,Batch 2
+27,GAME_27_Shape_Builder,com.mayank.shapebuilder,Planned,2026-12-08,Batch 2
+28,GAME_28_Mini_Golf_Kids,com.mayank.minigolfkids,Planned,2026-12-08,Batch 2
+29,GAME_29_Rocket_Lander,com.mayank.rocketlander,Planned,2026-12-08,Batch 2
+30,GAME_30_Word_Builder,com.mayank.wordbuilder,Planned,2026-12-08,Batch 2

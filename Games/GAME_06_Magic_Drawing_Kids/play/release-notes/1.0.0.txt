@@ -1,0 +1,5 @@
+First release of Magic Drawing Kids:
+• 16 colouring pictures
+• Rainbow, dots and star fills
+• Magic doodle with 5 brushes
+• Works offline, no sign-up

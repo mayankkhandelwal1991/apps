@@ -34,7 +34,7 @@ whole developer account (which already holds 20 apps).
 3. 03 Fruit Match Mania — **done: build ready, store kit, tests**
 4. 08 Bubble Pop Friends — **done: build ready, store kit, tests**
 5. 07 Animal Rescue Puzzle — **done: build ready, store kit, tests**
-6. 06 Magic Drawing Kids (colouring)
+6. 06 Magic Drawing Kids — **done: build ready, store kit, tests** (release launch check pending)
 7. 02 Happy Pet World (care simulation)
 8. 10 Tiny Chef World (cooking mini-games)
 9. 05 Little Car Racing (lane racer)

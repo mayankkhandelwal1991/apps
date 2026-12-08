@@ -18,7 +18,9 @@ val signingProps = Properties().apply { if (signingPropsFile.exists()) signingPr
 // Without that file every build uses Google's official test IDs, which never earn and are safe to click.
 val admobProps = Properties().apply {
     val f = File("$home/keystores/$appKey/admob.properties")
-    if (f.exists()) f.inputStream().use { load(it) }
+    // One AdMob app shared by all the games; a per-game file, if present, wins.
+    val shared = File("$home/keystores/games/admob.properties")
+    (if (f.exists()) f else shared).takeIf { it.exists() }?.inputStream()?.use { load(it) }
 }
 fun ad(key: String, test: String) = admobProps.getProperty(key) ?: test
 

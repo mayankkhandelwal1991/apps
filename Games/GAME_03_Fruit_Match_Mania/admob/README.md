@@ -17,7 +17,9 @@ real IDs file exists. Debug builds always use test ads.
   when updating the SDK.
 
 ## Real IDs (never in git)
-Create `~/keystores/fruitmatchmania/admob.properties`:
+All the games share **one AdMob app**: put its IDs in `~/keystores/games/admob.properties` and every game uses them.
+(A per-game file `~/keystores/fruitmatchmania/admob.properties`, if created later, overrides the shared one for this game.)
+Format:
 ```
 appId=ca-app-pub-XXXXXXXXXXXXXXXX~YYYYYYYYYY
 banner=ca-app-pub-XXXXXXXXXXXXXXXX/1111111111

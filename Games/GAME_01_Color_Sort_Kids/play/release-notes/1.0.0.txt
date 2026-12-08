@@ -1,0 +1,5 @@
+First release of Color Sort Kids:
+• 150 colour sorting levels
+• Daily puzzle
+• Undo, restart and hints
+• Works offline, no sign-up

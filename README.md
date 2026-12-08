@@ -34,3 +34,7 @@ GitHub Pages serves this repository as-is (`.nojekyll`); each app keeps its publ
 | `brand_art.py` | `scripts/art.py` in each app → launcher icon vectors, Play icon, feature graphic |
 | `legal.py` | `scripts/legal.py` in each app → privacy policy + terms (EN + HI) |
 | `play_kit.py` | `scripts/store.py` in each app → Play listing, release notes, data-safety, first-release doc, README |
+
+## Games
+
+Ten original kids' games (AdMob, child-safe, offline play) live in [`Games/`](Games/README.md), one independent project per game.

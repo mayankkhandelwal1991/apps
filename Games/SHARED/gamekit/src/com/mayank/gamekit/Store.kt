@@ -1,0 +1,133 @@
+package com.mayank.gamekit
+
+import android.content.ActivityNotFoundException
+import android.content.Context
+import android.content.Intent
+import android.net.Uri
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import kotlin.random.Random
+
+/** One of our games, for the "More games" screen. Only [released] games are shown (others are not on Play yet). */
+data class CatalogGame(val pkg: String, val title: String, val emoji: String, val tagline: String, val color: Color, val released: Boolean)
+
+/** All games of the series. Set released = true once a game is live on Google Play. */
+object Catalog {
+    val games = listOf(
+        CatalogGame("com.mayank.colorsortkids", "Color Sort Kids", "🎨", "Sort the colourful balls", Color(0xFF7C4DFF), false),
+        CatalogGame("com.mayank.happypetworld", "Happy Pet World", "🐶", "Feed, wash and play", Color(0xFFFF8A65), false),
+        CatalogGame("com.mayank.fruitmatchmania", "Fruit Match Mania", "🍓", "Match three fruits", Color(0xFFEF5350), false),
+        CatalogGame("com.mayank.brainykidsacademy", "Brainy Kids Academy", "🧠", "Maths and memory games", Color(0xFF26A69A), false),
+        CatalogGame("com.mayank.littlecarracing", "Little Car Racing", "🏎️", "One-finger racing", Color(0xFF42A5F5), false),
+        CatalogGame("com.mayank.magicdrawingkids", "Magic Drawing Kids", "🎨", "Colour and draw", Color(0xFFEC407A), false),
+        CatalogGame("com.mayank.animalrescuepuzzle", "Animal Rescue Puzzle", "🐰", "Lead animals to safety", Color(0xFF66BB6A), false),
+        CatalogGame("com.mayank.bubblepopfriends", "Bubble Pop Friends", "🔵", "Aim and pop bubbles", Color(0xFF29B6F6), false),
+        CatalogGame("com.mayank.sweetcandysort", "Sweet Candy Sort", "🍬", "Candy jar puzzles", Color(0xFFFF7043), false),
+        CatalogGame("com.mayank.tinychefworld", "Tiny Chef World", "🍕", "Cook pizzas and cakes", Color(0xFFFFA726), false),
+    )
+}
+
+object Store {
+    fun web(pkg: String) = "https://play.google.com/store/apps/details?id=$pkg"
+
+    fun open(context: Context, pkg: String) {
+        val market = Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=$pkg")).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        try { context.startActivity(market) } catch (_: ActivityNotFoundException) {
+            runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(web(pkg))).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
+        }
+    }
+
+    fun share(context: Context, title: String, text: String) {
+        val i = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, "$text\n${web(context.packageName.removeSuffix(".debug"))}")
+        runCatching { context.startActivity(Intent.createChooser(i, title).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
+    }
+}
+
+/**
+ * Parental gate: anything that leaves the game (store, share) first asks a sum a young child cannot do
+ * (two-digit multiplication picked on a keypad). Required by the Google Play Families policy.
+ */
+@Composable
+fun ParentalGate(p: Palette, onPass: () -> Unit, onCancel: () -> Unit) {
+    val q = remember { Pair(Random.nextInt(3, 10), Random.nextInt(12, 20)) }
+    var typed by remember { mutableStateOf("") }
+    var wrong by remember { mutableStateOf(false) }
+    PopupPanel(onCancel) {
+        Title("Ask a grown-up", size = 24)
+        Text("For parents: what is ${q.first} × ${q.second}?", style = Kid.copy(fontSize = 18.sp, textAlign = TextAlign.Center))
+        Box(
+            Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(if (wrong) Color(0xFFFFE3E8) else Color(0xFFF4F1FA)).padding(12.dp).testTag("gate_answer"),
+            contentAlignment = Alignment.Center,
+        ) { Text(typed.ifEmpty { " " }, style = Kid.copy(fontSize = 28.sp)) }
+        val rows = listOf(listOf("1", "2", "3"), listOf("4", "5", "6"), listOf("7", "8", "9"), listOf("⌫", "0", "✔"))
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            rows.forEach { r ->
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    r.forEach { k ->
+                        Box(
+                            Modifier.size(64.dp, 52.dp).clip(RoundedCornerShape(14.dp))
+                                .background(if (k == "✔") p.primary else Color(0xFFEDE8F6)).testTag("gate_$k")
+                                .clickable {
+                                    wrong = false
+                                    when (k) {
+                                        "⌫" -> typed = typed.dropLast(1)
+                                        "✔" -> if (typed == (q.first * q.second).toString()) onPass() else { wrong = true; typed = "" }
+                                        else -> if (typed.length < 3) typed += k
+                                    }
+                                },
+                            contentAlignment = Alignment.Center,
+                        ) { Text(k, style = Kid.copy(fontSize = 22.sp, color = if (k == "✔") Color.White else Color(0xFF2B2140))) }
+                    }
+                }
+            }
+        }
+        Text("Cancel", style = Kid.copy(fontSize = 16.sp, color = Color(0xFF8A82A0)), modifier = Modifier.clickable(onClick = onCancel).padding(8.dp))
+    }
+}
+
+/** List of our other released games; each opens its Play page (after the parental gate, handled by the caller). */
+@Composable
+fun MoreGamesList(selfPkg: String, onOpen: (CatalogGame) -> Unit) {
+    val others = Catalog.games.filter { it.released && it.pkg != selfPkg.removeSuffix(".debug") }
+    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        if (others.isEmpty()) {
+            Text("🚀", fontSize = 48.sp, modifier = Modifier.align(Alignment.CenterHorizontally))
+            Text("More fun games are coming soon!", style = Kid.copy(fontSize = 19.sp, textAlign = TextAlign.Center), modifier = Modifier.fillMaxWidth())
+        }
+        others.forEach { g ->
+            Row(
+                Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(g.color.lighter(0.8f)).clickable { onOpen(g) }.padding(12.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Box(Modifier.size(52.dp).clip(RoundedCornerShape(14.dp)).background(g.color), contentAlignment = Alignment.Center) { Text(g.emoji, fontSize = 28.sp) }
+                Column(Modifier.weight(1f).padding(start = 12.dp)) {
+                    Text(g.title, style = Kid.copy(fontSize = 18.sp))
+                    Text(g.tagline, style = Kid.copy(fontSize = 14.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Medium, color = Color(0xFF6B6380)))
+                }
+                Text("▶", style = Kid.copy(fontSize = 20.sp, color = g.color))
+            }
+        }
+    }
+}

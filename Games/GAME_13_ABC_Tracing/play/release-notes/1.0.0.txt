@@ -1,0 +1,5 @@
+First release of ABC Tracing:
+• Trace A-Z, a-z and 0-9
+• Green dot + arrow show stroke order
+• A picture and spoken word for each letter
+• Works offline, no sign-up

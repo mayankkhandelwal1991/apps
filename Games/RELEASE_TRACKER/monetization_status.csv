@@ -11,7 +11,7 @@ game,admob_sdk,child_directed,admob_app_created,real_ids_file,banner,interstitia
 10,play-services-ads 25.5.0,Yes (TFCD + max G; AD_ID removed),Yes (shared app),Yes (shared ~/keystores/games),Menu + day list,After level (every 3rd; 2 min gap),Not used
 11,play-services-ads 25.5.0,Yes (TFCD + max G; AD_ID removed),Yes (shared app),Yes (shared ~/keystores/games),Menu + level list,After level (every 3rd; 2 min gap),Not used
 12,play-services-ads 25.5.0,Yes (TFCD + max G; AD_ID removed),Yes (shared app),Yes (shared ~/keystores/games),Home + song book,After level (every 3rd; 2 min gap),Not used
-13,play-services-ads 25.5.0,Yes (TFCD + max G; AD_ID removed),Yes (shared app),Yes (shared ~/keystores/games),Planned,After level (every 3rd; 2 min gap),Planned
+13,play-services-ads 25.5.0,Yes (TFCD + max G; AD_ID removed),Yes (shared app),Yes (shared ~/keystores/games),Picker,After level (every 3rd; 2 min gap),Not used
 14,play-services-ads 25.5.0,Yes (TFCD + max G; AD_ID removed),Yes (shared app),Yes (shared ~/keystores/games),Planned,After level (every 3rd; 2 min gap),Planned
 15,play-services-ads 25.5.0,Yes (TFCD + max G; AD_ID removed),Yes (shared app),Yes (shared ~/keystores/games),Planned,After level (every 3rd; 2 min gap),Planned
 16,play-services-ads 25.5.0,Yes (TFCD + max G; AD_ID removed),Yes (shared app),Yes (shared ~/keystores/games),Planned,After level (every 3rd; 2 min gap),Planned

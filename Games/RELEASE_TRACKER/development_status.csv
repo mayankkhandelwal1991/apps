@@ -11,7 +11,7 @@ game,folder,package,status,updated,notes
 10,GAME_10_Tiny_Chef_World,com.mayank.tinychefworld,Build Ready,2026-12-08,Cooking orders (burger/pizza/ice cream), 30 days + daily special; on-phone tests written but not run yet (phone USB)
 11,GAME_11_Jigsaw_Puzzle_Kids,com.mayank.jigsawpuzzlekids,Build Ready,2026-12-08,Real jigsaw (knobs/holes), 12 animated pictures, 4-20 pieces, 30 levels + daily
 12,GAME_12_Baby_Piano_Music,com.mayank.babypianomusic,Build Ready,2026-12-08,Piano/xylophone/bells with singing animals, 10 follow-the-lights songs + song of the day
-13,GAME_13_ABC_Tracing,com.mayank.abctracing,Planned,2026-12-08,Batch 2
+13,GAME_13_ABC_Tracing,com.mayank.abctracing,Build Ready,2026-12-08,Trace A-Z, a-z, 0-9 in stroke order; pictures + spoken words; letter of the day
 14,GAME_14_Dot_to_Dot_Pictures,com.mayank.dottodotpictures,Planned,2026-12-08,Batch 2
 15,GAME_15_Hidden_Objects_Fun,com.mayank.hiddenobjectsfun,Planned,2026-12-08,Batch 2
 16,GAME_16_Spot_the_Difference,com.mayank.spotthedifference,Planned,2026-12-08,Batch 2

@@ -18,7 +18,7 @@ the same Play tooling as the other apps in this repository.
 | 10 | Tiny Chef World | `com.mayank.tinychefworld` | Build ready, store kit done |
 | 11 | Jigsaw Puzzle Kids | `com.mayank.jigsawpuzzlekids` | Build ready, store kit done |
 | 12 | Baby Piano Music | `com.mayank.babypianomusic` | Build ready, store kit done |
-| 13 | ABC Tracing | `com.mayank.abctracing` | Planned |
+| 13 | ABC Tracing | `com.mayank.abctracing` | Build ready, store kit done |
 | 14 | Dot to Dot Pictures | `com.mayank.dottodotpictures` | Planned |
 | 15 | Hidden Objects Fun | `com.mayank.hiddenobjectsfun` | Planned |
 | 16 | Spot the Difference | `com.mayank.spotthedifference` | Planned |

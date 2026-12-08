@@ -38,7 +38,7 @@ whole developer account (which already holds 20 apps).
 7. 02 Happy Pet World — **done: build ready, store kit, unit tests** (device tests + screenshots pending: phone USB)
 8. 10 Tiny Chef World — **done: build ready, store kit, unit tests** (device tests + screenshots pending: phone USB)
 9. 05 Little Car Racing — **done: build ready, store kit, unit tests** (device tests + screenshots pending: phone USB)
-10. 09 Sweet Candy Sort (after its mechanic is changed)
+10. 09 Sweet Candy Sort — **done (conveyor belt): build ready, store kit, unit tests** (device tests + screenshots pending: phone USB)
 
 ## Per-game checklist
 code + levels → unit tests → art (`scripts/art.py`) → sounds (`make_sounds.py`) → store kit (`scripts/store.py`)

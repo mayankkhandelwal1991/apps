@@ -1,0 +1,5 @@
+First release of Sweet Candy Sort:
+• Candy factory conveyor belt
+• Drag or tap candies into jars
+• 30 levels and a daily treat
+• Works offline, no sign-up

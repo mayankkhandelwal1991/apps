@@ -14,7 +14,7 @@ the same Play tooling as the other apps in this repository.
 | 06 | Magic Drawing Kids | `com.mayank.magicdrawingkids` | Build ready, store kit done |
 | 07 | Animal Rescue Puzzle | `com.mayank.animalrescuepuzzle` | Build ready, store kit done |
 | 08 | Bubble Pop Friends | `com.mayank.bubblepopfriends` | Build ready, store kit done |
-| 09 | Sweet Candy Sort | `com.mayank.sweetcandysort` | Not started (see plan: needs its own mechanic) |
+| 09 | Sweet Candy Sort | `com.mayank.sweetcandysort` | Build ready, store kit done |
 | 10 | Tiny Chef World | `com.mayank.tinychefworld` | Build ready, store kit done |
 
 Live status: `RELEASE_TRACKER/*.csv`. Plan and rules: `MASTER_PROJECT_PLAN.md`.

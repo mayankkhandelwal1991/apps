@@ -8,4 +8,4 @@ game,unit_tests,device_tests,device,release_build,report
 07,Pass (6),Pass (5 flow + screenshot run),OPPO CPH1859 Android 9,Pass (lint 0 errors; AAB 7.0 MB),GAME_07_Animal_Rescue_Puzzle/docs/TESTING.md
 08,Pass (8),Pass (5 flow + screenshot run),OPPO CPH1859 Android 9,Pass (lint 0 errors; AAB 7.1 MB),GAME_08_Bubble_Pop_Friends/docs/TESTING.md
 09,,,,,
-10,,,,,
+10,Pass (6),Pass (0 flow + screenshot run),OPPO CPH1859 Android 9,Pass (lint 0 errors; AAB 7.1 MB),GAME_10_Tiny_Chef_World/docs/TESTING.md

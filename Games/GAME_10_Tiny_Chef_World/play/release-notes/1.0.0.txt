@@ -1,0 +1,5 @@
+First release of Tiny Chef World:
+• 30 days of cooking
+• Burgers, pizza and ice cream
+• Daily special
+• Works offline, no sign-up

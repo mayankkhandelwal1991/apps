@@ -33,7 +33,7 @@ whole developer account (which already holds 20 apps).
 2. 04 Brainy Kids Academy — **done: build ready, store kit, tests**
 3. 03 Fruit Match Mania — **done: build ready, store kit, tests**
 4. 08 Bubble Pop Friends — **done: build ready, store kit, tests**
-5. 07 Animal Rescue Puzzle (path logic)
+5. 07 Animal Rescue Puzzle — **done: build ready, store kit, tests**
 6. 06 Magic Drawing Kids (colouring)
 7. 02 Happy Pet World (care simulation)
 8. 10 Tiny Chef World (cooking mini-games)

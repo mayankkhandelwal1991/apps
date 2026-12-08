@@ -12,7 +12,7 @@ the same Play tooling as the other apps in this repository.
 | 04 | Brainy Kids Academy | `com.mayank.brainykidsacademy` | Build ready, store kit done |
 | 05 | Little Car Racing | `com.mayank.littlecarracing` | Not started |
 | 06 | Magic Drawing Kids | `com.mayank.magicdrawingkids` | Not started |
-| 07 | Animal Rescue Puzzle | `com.mayank.animalrescuepuzzle` | Not started |
+| 07 | Animal Rescue Puzzle | `com.mayank.animalrescuepuzzle` | Build ready, store kit done |
 | 08 | Bubble Pop Friends | `com.mayank.bubblepopfriends` | Build ready, store kit done |
 | 09 | Sweet Candy Sort | `com.mayank.sweetcandysort` | Not started (see plan: needs its own mechanic) |
 | 10 | Tiny Chef World | `com.mayank.tinychefworld` | Not started |

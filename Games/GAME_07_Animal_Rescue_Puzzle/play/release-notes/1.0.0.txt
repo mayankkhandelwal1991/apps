@@ -1,0 +1,5 @@
+First release of Animal Rescue Puzzle:
+• 60 path puzzles + daily rescue
+• Six baby animals
+• Gold paw-print roads and hints
+• Works offline, no sign-up

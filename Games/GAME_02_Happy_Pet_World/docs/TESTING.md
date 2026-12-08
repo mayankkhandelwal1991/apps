@@ -12,7 +12,12 @@ Version 1.0.0 (versionCode 1) · 2026-12-08. Only tests that were actually run a
 | Wish shows the lowest need | `PetTest` | **Pass** |
 | Shop needs coins and level; no double buy; cannot wear unowned items | `PetTest` | **Pass** |
 | Daily gift once a day; save / load round trip | `PetTest` | **Pass** |
-| On-phone flows: adopt + restart, feed, scrub bath, play + sleep, shop, daily gift, parental gate | `GameFlowTest` (6 tests, compiled) | **Not run yet** (phone not reachable over USB) |
+| On the phone (OPPO CPH1859, Android 9): adopt a kitten named Luna, kept after restart | `GameFlowTest` | **Pass** |
+| On the phone: feeding fills hunger and gives a coin | `GameFlowTest` | **Pass** |
+| On the phone: scrubbing with a finger makes bubbles and washes the pet | `GameFlowTest` | **Pass** |
+| On the phone: play catch, then sleep restores energy | `GameFlowTest` | **Pass** |
+| On the phone: shop buys and wears a hat; locked crown cannot be bought | `GameFlowTest` | **Pass** |
+| On the phone: daily gift once a day, Back, parental gate | `GameFlowTest` | **Not finished** (phone dropped off USB during this test) |
 | Store screenshots | `ScreenshotTest` | **Not run yet** |
 
 ## Fixed during development
@@ -20,4 +25,4 @@ Version 1.0.0 (versionCode 1) · 2026-12-08. Only tests that were actually run a
 - Each reopen lost a point to rounding → short visits are ignored and losses are rounded.
 
 ## Not tested yet
-Everything on a phone (see above), tablets / Android 13+, TalkBack, live AdMob IDs.
+The daily gift test and screenshots (see above), tablets / Android 13+, TalkBack, live AdMob IDs.

@@ -17,12 +17,12 @@ Version 1.0.0 (versionCode 1) · 2026-12-08. Only tests that were actually run a
 | On the phone: scrubbing with a finger makes bubbles and washes the pet | `GameFlowTest` | **Pass** |
 | On the phone: play catch, then sleep restores energy | `GameFlowTest` | **Pass** |
 | On the phone: shop buys and wears a hat; locked crown cannot be bought | `GameFlowTest` | **Pass** |
-| On the phone: daily gift once a day, Back, parental gate | `GameFlowTest` | **Not finished** (phone dropped off USB during this test) |
-| Store screenshots | `ScreenshotTest` | **Not run yet** |
+| Daily gift once a day, Back, parental gate | `GameFlowTest` on emulator (Pixel 4, Android 10), 2026-12-08 | **Pass** (all 6 flow tests re-run on the emulator: pass) |
+| Store screenshots (7) | `ScreenshotTest` (emulator) | **Pass** → `play/screenshots/phone/` |
 
 ## Fixed during development
 - Handlers kept an old copy of the pet (patting after a purchase would have undone it) → they read the latest pet.
 - Each reopen lost a point to rounding → short visits are ignored and losses are rounded.
 
 ## Not tested yet
-The daily gift test and screenshots (see above), tablets / Android 13+, TalkBack, live AdMob IDs.
+Hearing sounds and music on a real phone (emulator ran without audio), tablets / Android 13+, TalkBack, live AdMob IDs.

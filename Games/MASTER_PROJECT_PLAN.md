@@ -45,7 +45,7 @@ Each one uses a mechanic none of the other games use; all have AdMob (shared IDs
 | # | Game | Mechanic |
 |---|---|---|
 | 11 | Jigsaw Puzzle Kids **(built)** | drag pieces into a picture (4 → 24 pieces) |
-| 12 | Baby Piano Music | xylophone / piano, follow-the-lights songs |
+| 12 | Baby Piano Music **(built)** | xylophone / piano, follow-the-lights songs |
 | 13 | ABC Tracing | trace letters and numbers with a finger |
 | 14 | Dot to Dot Pictures | connect numbered dots, picture comes alive |
 | 15 | Hidden Objects Fun | find listed objects in a busy scene |

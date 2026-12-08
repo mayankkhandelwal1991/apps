@@ -6,6 +6,6 @@ game,unit_tests,device_tests,device,release_build,report
 05,,,,,
 06,,,,,
 07,,,,,
-08,,,,,
+08,Pass (8),Pass (5 flow + screenshot run),OPPO CPH1859 Android 9,Pass (lint 0 errors; AAB 7.1 MB),GAME_08_Bubble_Pop_Friends/docs/TESTING.md
 09,,,,,
 10,,,,,

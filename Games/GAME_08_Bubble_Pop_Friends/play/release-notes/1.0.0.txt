@@ -1,0 +1,5 @@
+First release of Bubble Pop Friends:
+• 60 bubble levels
+• Aiming guide with wall bounces
+• Swap the next bubble
+• Daily bubbles, works offline

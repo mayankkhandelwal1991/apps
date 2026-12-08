@@ -40,6 +40,33 @@ whole developer account (which already holds 20 apps).
 9. 05 Little Car Racing — **done: build ready, store kit, unit tests** (device tests + screenshots pending: phone USB)
 10. 09 Sweet Candy Sort — **done (conveyor belt): build ready, store kit, unit tests** (device tests + screenshots pending: phone USB)
 
+## Batch 2: 20 more games (requested 2026-12-08)
+Each one uses a mechanic none of the other games use; all have AdMob (shared IDs), child-directed, no login, offline.
+| # | Game | Mechanic |
+|---|---|---|
+| 11 | Jigsaw Puzzle Kids **(built)** | drag pieces into a picture (4 → 24 pieces) |
+| 12 | Baby Piano Music | xylophone / piano, follow-the-lights songs |
+| 13 | ABC Tracing | trace letters and numbers with a finger |
+| 14 | Dot to Dot Pictures | connect numbered dots, picture comes alive |
+| 15 | Hidden Objects Fun | find listed objects in a busy scene |
+| 16 | Spot the Difference | two pictures, tap the differences |
+| 17 | Maze Explorer | drag a character through mazes |
+| 18 | Dress Up Friends | dress a character, photo frame |
+| 19 | Little Garden | plant, water, grow and pick flowers / fruit |
+| 20 | Fishing Fun | timed hook drop, catch fish by type |
+| 21 | Mole Pop | tap the moles that pop up (reaction) |
+| 22 | Tower Stack | drop swinging blocks to build a tower |
+| 23 | Sky Hop | one-tap flyer through gentle gaps |
+| 24 | Slide Puzzle | sliding picture tiles (3×3 → 4×4) |
+| 25 | Simon Colors | repeat the growing colour / sound sequence |
+| 26 | Animal Doctor | treat a patient step by step (clean, bandage, medicine) |
+| 27 | Shape Builder | fit tangram shapes into silhouettes |
+| 28 | Mini Golf Kids | drag to aim and putt, bouncy walls |
+| 29 | Rocket Lander | tap thrust to land gently on pads |
+| 30 | Word Builder | spell 3-4 letter words from picture clues |
+Risk noted: many similar kids titles from one account can draw Play "repetitive content" scrutiny; each game gets its
+own look, music, listing and mechanic, and releases should be spaced out.
+
 ## Per-game checklist
 code + levels → unit tests → art (`scripts/art.py`) → sounds (`make_sounds.py`) → store kit (`scripts/store.py`)
 → on-phone tests + screenshots (`scripts/screenshots.sh`) → upload key → lint + `bundleRelease` → tracker update.

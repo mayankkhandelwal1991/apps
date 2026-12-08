@@ -7,7 +7,7 @@ the same Play tooling as the other apps in this repository.
 | # | Game | Package | Status |
 |---|---|---|---|
 | 01 | Color Sort Kids | `com.mayank.colorsortkids` | Build ready, store kit done |
-| 02 | Happy Pet World | `com.mayank.happypetworld` | Not started |
+| 02 | Happy Pet World | `com.mayank.happypetworld` | Build ready, store kit done |
 | 03 | Fruit Match Mania | `com.mayank.fruitmatchmania` | Build ready, store kit done |
 | 04 | Brainy Kids Academy | `com.mayank.brainykidsacademy` | Build ready, store kit done |
 | 05 | Little Car Racing | `com.mayank.littlecarracing` | Not started |

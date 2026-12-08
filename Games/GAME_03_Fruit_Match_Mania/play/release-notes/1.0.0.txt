@@ -1,0 +1,5 @@
+First release of Fruit Match Mania:
+• 60 match-3 levels
+• Striped and rainbow fruits
+• Daily fruit puzzle
+• Works offline, no sign-up

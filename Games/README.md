@@ -8,7 +8,7 @@ the same Play tooling as the other apps in this repository.
 |---|---|---|---|
 | 01 | Color Sort Kids | `com.mayank.colorsortkids` | Build ready, store kit done |
 | 02 | Happy Pet World | `com.mayank.happypetworld` | Not started |
-| 03 | Fruit Match Mania | `com.mayank.fruitmatchmania` | Not started |
+| 03 | Fruit Match Mania | `com.mayank.fruitmatchmania` | Build ready, store kit done |
 | 04 | Brainy Kids Academy | `com.mayank.brainykidsacademy` | Build ready, store kit done |
 | 05 | Little Car Racing | `com.mayank.littlecarracing` | Not started |
 | 06 | Magic Drawing Kids | `com.mayank.magicdrawingkids` | Not started |

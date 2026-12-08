@@ -31,7 +31,7 @@ whole developer account (which already holds 20 apps).
 ## Order
 1. 01 Color Sort Kids — **done: build ready, store kit, tests** (needs AdMob IDs + Play Console)
 2. 04 Brainy Kids Academy — **done: build ready, store kit, tests**
-3. 03 Fruit Match Mania (match-three)
+3. 03 Fruit Match Mania — **done: build ready, store kit, tests**
 4. 08 Bubble Pop Friends (aim and pop)
 5. 07 Animal Rescue Puzzle (path logic)
 6. 06 Magic Drawing Kids (colouring)

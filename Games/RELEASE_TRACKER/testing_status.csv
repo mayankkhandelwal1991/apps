@@ -1,7 +1,7 @@
 game,unit_tests,device_tests,device,release_build,report
 01,Pass (4),Pass (3 flow + screenshot run),OPPO CPH1859 Android 9,Pass (lint 0 errors; AAB 7.0 MB),GAME_01_Color_Sort_Kids/docs/TESTING.md
 02,,,,,
-03,,,,,
+03,Pass (8),Pass (5 flow + screenshot run),OPPO CPH1859 Android 9,Pass (lint 0 errors; AAB 7.1 MB),GAME_03_Fruit_Match_Mania/docs/TESTING.md
 04,Pass (6),Pass (6 flow + screenshot run),OPPO CPH1859 Android 9,Pass (lint 0 errors; AAB 7.2 MB),GAME_04_Brainy_Kids_Academy/docs/TESTING.md
 05,,,,,
 06,,,,,

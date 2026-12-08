@@ -1,7 +1,7 @@
 game,folder,package,status,updated,notes
 01,GAME_01_Color_Sort_Kids,com.mayank.colorsortkids,Build Ready,2026-12-08,150 levels + daily puzzle; shared kit
 02,GAME_02_Happy_Pet_World,com.mayank.happypetworld,Not Started,,
-03,GAME_03_Fruit_Match_Mania,com.mayank.fruitmatchmania,Not Started,,
+03,GAME_03_Fruit_Match_Mania,com.mayank.fruitmatchmania,Build Ready,2026-12-08,60 match-3 levels (bot-calibrated) + daily; striped and rainbow fruits
 04,GAME_04_Brainy_Kids_Academy,com.mayank.brainykidsacademy,Build Ready,2026-12-08,5 lessons x 3 levels + memory + daily quiz; owl mascot
 05,GAME_05_Little_Car_Racing,com.mayank.littlecarracing,Not Started,,
 06,GAME_06_Magic_Drawing_Kids,com.mayank.magicdrawingkids,Not Started,,

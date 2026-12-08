@@ -24,13 +24,13 @@
 Ten games from one account must be clearly different, or Play may treat them as spam and act on the
 whole developer account (which already holds 20 apps).
 - **09 Sweet Candy Sort duplicates 01 Color Sort Kids** (same tube-sorting mechanic with candy art).
-  Recommendation: give it a different mechanic (e.g. candy *stacking/pattern* puzzles or a candy *shop* game)
-  or replace it. Decide before building it.
+  Decision (2026-12-08): keep the name, change the game: candies ride a conveyor belt and the child taps
+  each one into the jar of the same colour before it passes (reaction + colour matching, no tubes).
 - Release the games a few weeks apart, each with its own icon style, palette, music and listing text.
 
 ## Order
 1. 01 Color Sort Kids — **done: build ready, store kit, tests** (needs AdMob IDs + Play Console)
-2. 04 Brainy Kids Academy (maths + memory; strongest learning value)
+2. 04 Brainy Kids Academy — **done: build ready, store kit, tests**
 3. 03 Fruit Match Mania (match-three)
 4. 08 Bubble Pop Friends (aim and pop)
 5. 07 Animal Rescue Puzzle (path logic)

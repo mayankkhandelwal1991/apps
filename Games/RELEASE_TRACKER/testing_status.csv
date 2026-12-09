@@ -29,23 +29,23 @@ game,unit_tests,device_tests,device,release_build,report
 28,Pass (5),Pass (4 flow + screenshot run),Emulator Pixel 4 Android 10,Pass (lint 0 errors; AAB 7.1 MB),GAME_28_Mini_Golf_Kids/docs/TESTING.md
 29,Pass (5),Pass (4 flow + screenshot run),Emulator Pixel 4 Android 10,Pass (lint 0 errors; AAB 7.1 MB),GAME_29_Rocket_Lander/docs/TESTING.md
 30,Pass (4),Pass (4 flow + screenshot run),Emulator Pixel 4 Android 10,Pass (lint 0 errors; AAB 7.1 MB),GAME_30_Word_Builder/docs/TESTING.md
-31,Pass (4),Pass (4 flow + screenshot run),Emulator Pixel 4 Android 10,Not started,GAME_31_Solar_System_Explorer/docs/TESTING.md
-32,Pass (4),Pass (4 flow + screenshot run),Emulator Pixel 4 Android 10,Not started,GAME_32_Human_Body_Lab/docs/TESTING.md
-33,Pass (3),Pass (4 flow + screenshot run),Emulator Pixel 4 Android 10,Not started,GAME_33_Animal_Homes/docs/TESTING.md
-34,Pass (4),Pass (4 flow + screenshot run),Emulator Pixel 4 Android 10,Not started,GAME_34_World_Map_Explorer/docs/TESTING.md
-35,Pass (3),Pass (4 flow + screenshot run),Emulator Pixel 4 Android 10,Not started,GAME_35_Dino_Dig/docs/TESTING.md
-36,Pass (3),Pass (4 flow + screenshot run),Emulator Pixel 4 Android 10,Not started,GAME_36_Sink_or_Float_Lab/docs/TESTING.md
-37,Pass (4),Pass (4 flow + screenshot run),Emulator Pixel 4 Android 10,Not started,GAME_37_Circuit_Builder/docs/TESTING.md
-38,Pass (3),Pass (4 flow + screenshot run),Emulator Pixel 4 Android 10,Not started,GAME_38_Food_Chain/docs/TESTING.md
-39,Pass (3),Pass (4 flow + screenshot run),Emulator Pixel 4 Android 10,Not started,GAME_39_Water_Cycle_Story/docs/TESTING.md
-40,Pass (3),Pass (4 flow + screenshot run),Emulator Pixel 4 Android 10,Not started,GAME_40_Time_Machine/docs/TESTING.md
-41,Pass (3),Pass (4 flow + screenshot run),Emulator Pixel 4 Android 10,Not started,GAME_41_Monument_Builder/docs/TESTING.md
-42,Pass (4),Pass (4 flow + screenshot run),Emulator Pixel 4 Android 10,Not started,GAME_42_Clock_Master/docs/TESTING.md
-43,Pass (3),Pass (4 flow + screenshot run),Emulator Pixel 4 Android 10,Not started,GAME_43_Coin_Shop/docs/TESTING.md
-44,Pass (3),Pass (4 flow + screenshot run),Emulator Pixel 4 Android 10,Not started,GAME_44_Number_Line_Frog/docs/TESTING.md
-45,Pass (4),Pass (4 flow + screenshot run),Emulator Pixel 4 Android 10,Not started,GAME_45_Fraction_Pizza/docs/TESTING.md
-46,Pass (3),Pass (4 flow + screenshot run),Emulator Pixel 4 Android 10,Not started,GAME_46_Balance_Scale/docs/TESTING.md
-47,Pass (3),Pass (4 flow + screenshot run),Emulator Pixel 4 Android 10,Not started,GAME_47_Recycle_Hero/docs/TESTING.md
-48,Pass (3),Pass (4 flow + screenshot run),Emulator Pixel 4 Android 10,Not started,GAME_48_Healthy_Plate/docs/TESTING.md
-49,Pass (4),Pass (4 flow + screenshot run),Emulator Pixel 4 Android 10,Not started,GAME_49_Weather_Maker/docs/TESTING.md
-50,Pass (4),Pass (4 flow + screenshot run),Emulator Pixel 4 Android 10,Not started,GAME_50_GK_Quiz_Adventure/docs/TESTING.md
+31,Pass (4),Pass (4 flow + screenshot run),Emulator Pixel 4 Android 10,Pass (lint 0 errors; AAB 7.3 MB),GAME_31_Solar_System_Explorer/docs/TESTING.md
+32,Pass (4),Pass (4 flow + screenshot run),Emulator Pixel 4 Android 10,Pass (lint 0 errors; AAB 7.2 MB),GAME_32_Human_Body_Lab/docs/TESTING.md
+33,Pass (3),Pass (4 flow + screenshot run),Emulator Pixel 4 Android 10,Pass (lint 0 errors; AAB 7.1 MB),GAME_33_Animal_Homes/docs/TESTING.md
+34,Pass (4),Pass (4 flow + screenshot run),Emulator Pixel 4 Android 10,Pass (lint 0 errors; AAB 7.2 MB),GAME_34_World_Map_Explorer/docs/TESTING.md
+35,Pass (3),Pass (4 flow + screenshot run),Emulator Pixel 4 Android 10,Pass (lint 0 errors; AAB 7.2 MB),GAME_35_Dino_Dig/docs/TESTING.md
+36,Pass (3),Pass (4 flow + screenshot run),Emulator Pixel 4 Android 10,Pass (lint 0 errors; AAB 7.1 MB),GAME_36_Sink_or_Float_Lab/docs/TESTING.md
+37,Pass (4),Pass (4 flow + screenshot run),Emulator Pixel 4 Android 10,Pass (lint 0 errors; AAB 7.2 MB),GAME_37_Circuit_Builder/docs/TESTING.md
+38,Pass (3),Pass (4 flow + screenshot run),Emulator Pixel 4 Android 10,Pass (lint 0 errors; AAB 7.1 MB),GAME_38_Food_Chain/docs/TESTING.md
+39,Pass (3),Pass (4 flow + screenshot run),Emulator Pixel 4 Android 10,Pass (lint 0 errors; AAB 7.3 MB),GAME_39_Water_Cycle_Story/docs/TESTING.md
+40,Pass (3),Pass (4 flow + screenshot run),Emulator Pixel 4 Android 10,Pass (lint 0 errors; AAB 7.3 MB),GAME_40_Time_Machine/docs/TESTING.md
+41,Pass (3),Pass (4 flow + screenshot run),Emulator Pixel 4 Android 10,Pass (lint 0 errors; AAB 7.1 MB),GAME_41_Monument_Builder/docs/TESTING.md
+42,Pass (4),Pass (4 flow + screenshot run),Emulator Pixel 4 Android 10,Pass (lint 0 errors; AAB 7.1 MB),GAME_42_Clock_Master/docs/TESTING.md
+43,Pass (3),Pass (4 flow + screenshot run),Emulator Pixel 4 Android 10,Pass (lint 0 errors; AAB 7.2 MB),GAME_43_Coin_Shop/docs/TESTING.md
+44,Pass (3),Pass (4 flow + screenshot run),Emulator Pixel 4 Android 10,Pass (lint 0 errors; AAB 7.2 MB),GAME_44_Number_Line_Frog/docs/TESTING.md
+45,Pass (4),Pass (4 flow + screenshot run),Emulator Pixel 4 Android 10,Pass (lint 0 errors; AAB 7.2 MB),GAME_45_Fraction_Pizza/docs/TESTING.md
+46,Pass (3),Pass (4 flow + screenshot run),Emulator Pixel 4 Android 10,Pass (lint 0 errors; AAB 7.2 MB),GAME_46_Balance_Scale/docs/TESTING.md
+47,Pass (3),Pass (4 flow + screenshot run),Emulator Pixel 4 Android 10,Pass (lint 0 errors; AAB 7.1 MB),GAME_47_Recycle_Hero/docs/TESTING.md
+48,Pass (3),Pass (4 flow + screenshot run),Emulator Pixel 4 Android 10,Pass (lint 0 errors; AAB 7.2 MB),GAME_48_Healthy_Plate/docs/TESTING.md
+49,Pass (4),Pass (4 flow + screenshot run),Emulator Pixel 4 Android 10,Pass (lint 0 errors; AAB 7.3 MB),GAME_49_Weather_Maker/docs/TESTING.md
+50,Pass (4),Pass (4 flow + screenshot run),Emulator Pixel 4 Android 10,Pass (lint 0 errors; AAB 7.2 MB),GAME_50_GK_Quiz_Adventure/docs/TESTING.md

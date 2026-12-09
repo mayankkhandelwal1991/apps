@@ -29,23 +29,23 @@ game,folder,package,status,updated,notes
 28,GAME_28_Mini_Golf_Kids,com.mayank.minigolf,Build Ready,2026-12-09,drag to aim and putt, bouncy walls; device tests pass on emulator
 29,GAME_29_Rocket_Lander,com.mayank.rocketlander,Build Ready,2026-12-09,tap thrust to land gently on pads; device tests pass on emulator
 30,GAME_30_Word_Builder,com.mayank.wordbuilder,Build Ready,2026-12-09,spell 3-4 letter words from picture clues; device tests pass on emulator
-31,GAME_31_Solar_System_Explorer,com.mayank.solarsystemexplorer,Emulator-tested,2026-12-09,Batch 3; 6 store screenshots; no upload key / AAB yet
-32,GAME_32_Human_Body_Lab,com.mayank.humanbodylab,Emulator-tested,2026-12-09,Batch 3; 6 store screenshots; no upload key / AAB yet
-33,GAME_33_Animal_Homes,com.mayank.animalhomes,Emulator-tested,2026-12-09,Batch 3; 6 store screenshots; no upload key / AAB yet
-34,GAME_34_World_Map_Explorer,com.mayank.worldmapexplorer,Emulator-tested,2026-12-09,Batch 3; 5 store screenshots; no upload key / AAB yet
-35,GAME_35_Dino_Dig,com.mayank.dinodig,Emulator-tested,2026-12-09,Batch 3; 6 store screenshots; no upload key / AAB yet
-36,GAME_36_Sink_or_Float_Lab,com.mayank.sinkorfloat,Emulator-tested,2026-12-09,Batch 3; 6 store screenshots; no upload key / AAB yet
-37,GAME_37_Circuit_Builder,com.mayank.circuitbuilder,Emulator-tested,2026-12-09,Batch 3; 6 store screenshots; no upload key / AAB yet
-38,GAME_38_Food_Chain,com.mayank.foodchain,Emulator-tested,2026-12-09,Batch 3; 6 store screenshots; no upload key / AAB yet
-39,GAME_39_Water_Cycle_Story,com.mayank.watercycle,Emulator-tested,2026-12-09,Batch 3; 6 store screenshots; no upload key / AAB yet
-40,GAME_40_Time_Machine,com.mayank.timemachine,Emulator-tested,2026-12-09,Batch 3; 4 store screenshots; no upload key / AAB yet
-41,GAME_41_Monument_Builder,com.mayank.monumentbuilder,Emulator-tested,2026-12-09,Batch 3; 5 store screenshots; no upload key / AAB yet
-42,GAME_42_Clock_Master,com.mayank.clockmaster,Emulator-tested,2026-12-09,Batch 3; 5 store screenshots; no upload key / AAB yet
-43,GAME_43_Coin_Shop,com.mayank.coinshop,Emulator-tested,2026-12-09,Batch 3; 6 store screenshots; no upload key / AAB yet
-44,GAME_44_Number_Line_Frog,com.mayank.numberfrog,Emulator-tested,2026-12-09,Batch 3; 6 store screenshots; no upload key / AAB yet
-45,GAME_45_Fraction_Pizza,com.mayank.fractionpizza,Emulator-tested,2026-12-09,Batch 3; 6 store screenshots; no upload key / AAB yet
-46,GAME_46_Balance_Scale,com.mayank.balancescale,Emulator-tested,2026-12-09,Batch 3; 7 store screenshots; no upload key / AAB yet
-47,GAME_47_Recycle_Hero,com.mayank.recyclehero,Emulator-tested,2026-12-09,Batch 3; 6 store screenshots; no upload key / AAB yet
-48,GAME_48_Healthy_Plate,com.mayank.healthyplate,Emulator-tested,2026-12-09,Batch 3; 7 store screenshots; no upload key / AAB yet
-49,GAME_49_Weather_Maker,com.mayank.weathermaker,Emulator-tested,2026-12-09,Batch 3; 7 store screenshots; no upload key / AAB yet
-50,GAME_50_GK_Quiz_Adventure,com.mayank.gkquiz,Emulator-tested,2026-12-09,Batch 3; 7 store screenshots; no upload key / AAB yet
+31,GAME_31_Solar_System_Explorer,com.mayank.solarsystemexplorer,Build Ready,2026-12-09,space: drag each planet onto its orbit; it starts circling and says a fact; device tests pass on emulator
+32,GAME_32_Human_Body_Lab,com.mayank.humanbodylab,Build Ready,2026-12-09,body: drop organs into a see-through body; the heart beats; lungs breathe; device tests pass on emulator
+33,GAME_33_Animal_Homes,com.mayank.animalhomes,Build Ready,2026-12-09,nature: a scrolling world (ocean; jungle; desert; ice): send each animal home; device tests pass on emulator
+34,GAME_34_World_Map_Explorer,com.mayank.worldmapexplorer,Build Ready,2026-12-09,geography: tap the right continent / ocean on a drawn world map; device tests pass on emulator
+35,GAME_35_Dino_Dig,com.mayank.dinodig,Build Ready,2026-12-09,prehistory: brush away sand to uncover bones; then build the skeleton; device tests pass on emulator
+36,GAME_36_Sink_or_Float_Lab,com.mayank.sinkorfloat,Build Ready,2026-12-09,physics: guess first; then drop the object in the tank and watch; device tests pass on emulator
+37,GAME_37_Circuit_Builder,com.mayank.circuitbuilder,Build Ready,2026-12-09,electricity: turn wire tiles to join battery and bulb; the bulb lights up; device tests pass on emulator
+38,GAME_38_Food_Chain,com.mayank.foodchain,Build Ready,2026-12-09,nature: draw a line from each animal to what it eats; device tests pass on emulator
+39,GAME_39_Water_Cycle_Story,com.mayank.watercycle,Build Ready,2026-12-09,weather: tap sun; cloud; wind in the right order to make rain fill the river; device tests pass on emulator
+40,GAME_40_Time_Machine,com.mayank.timemachine,Build Ready,2026-12-09,history: put inventions and eras in order on a time line; device tests pass on emulator
+41,GAME_41_Monument_Builder,com.mayank.monumentbuilder,Build Ready,2026-12-09,history / GK: build famous world landmarks brick by brick; then a fact card; device tests pass on emulator
+42,GAME_42_Clock_Master,com.mayank.clockmaster,Build Ready,2026-12-09,maths: turn the clock hands to the time asked; device tests pass on emulator
+43,GAME_43_Coin_Shop,com.mayank.coinshop,Build Ready,2026-12-09,maths: pay exact prices with coins at a little shop; device tests pass on emulator
+44,GAME_44_Number_Line_Frog,com.mayank.numberfrog,Build Ready,2026-12-09,maths: the frog hops along the number line to the answer; device tests pass on emulator
+45,GAME_45_Fraction_Pizza,com.mayank.fractionpizza,Build Ready,2026-12-09,maths: slice pizzas and serve the fraction each customer wants; device tests pass on emulator
+46,GAME_46_Balance_Scale,com.mayank.balancescale,Build Ready,2026-12-09,maths / science: load the scale until both sides balance; device tests pass on emulator
+47,GAME_47_Recycle_Hero,com.mayank.recyclehero,Build Ready,2026-12-09,environment: flick rubbish into the right recycling bin; device tests pass on emulator
+48,GAME_48_Healthy_Plate,com.mayank.healthyplate,Build Ready,2026-12-09,health: fill a plate from the food groups to please the eater; device tests pass on emulator
+49,GAME_49_Weather_Maker,com.mayank.weathermaker,Build Ready,2026-12-09,weather: mix sun; cloud; cold and wind to make the weather asked; device tests pass on emulator
+50,GAME_50_GK_Quiz_Adventure,com.mayank.gkquiz,Build Ready,2026-12-09,general knowledge: roll the dice on a board; answer picture questions to move; device tests pass on emulator

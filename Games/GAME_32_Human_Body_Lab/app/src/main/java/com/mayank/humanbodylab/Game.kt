@@ -14,7 +14,6 @@ import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -180,7 +179,7 @@ private fun Play(n: Int, onLevels: () -> Unit, onGo: (Int) -> Unit) {
                 }
             }
             // the body and the X-ray lens
-            BoxWithConstraints(Modifier.weight(1f).fillMaxWidth().padding(8.dp)) {
+            Box(Modifier.weight(1f).fillMaxWidth().padding(8.dp)) {
                 @Suppress("UNUSED_EXPRESSION") tick
                 Canvas(Modifier.fillMaxSize().testTag("space").pointerInput(Unit) {
                     awaitEachGesture {

@@ -36,26 +36,26 @@ the same Play tooling as the other apps in this repository.
 | 28 | Mini Golf Kids | `com.mayank.minigolfkids` | Build ready, store kit done |
 | 29 | Rocket Lander | `com.mayank.rocketlander` | Build ready, store kit done |
 | 30 | Word Builder | `com.mayank.wordbuilder` | Build ready, store kit done |
-| 31 | Solar System Explorer | `com.mayank.solarsystemexplorer` | Planned |
-| 32 | Human Body Lab | `com.mayank.humanbodylab` | Planned |
-| 33 | Animal Homes | `com.mayank.animalhomes` | Planned |
-| 34 | World Map Explorer | `com.mayank.worldmapexplorer` | Planned |
-| 35 | Dino Dig | `com.mayank.dinodig` | Planned |
-| 36 | Sink or Float Lab | `com.mayank.sinkorfloat` | Planned |
-| 37 | Circuit Builder | `com.mayank.circuitbuilder` | Planned |
-| 38 | Food Chain | `com.mayank.foodchain` | Planned |
-| 39 | Water Cycle Story | `com.mayank.watercycle` | Planned |
-| 40 | Time Machine | `com.mayank.timemachine` | Planned |
-| 41 | Monument Builder | `com.mayank.monumentbuilder` | Planned |
-| 42 | Clock Master | `com.mayank.clockmaster` | Planned |
-| 43 | Coin Shop | `com.mayank.coinshop` | Planned |
-| 44 | Number Line Frog | `com.mayank.numberfrog` | Planned |
-| 45 | Fraction Pizza | `com.mayank.fractionpizza` | Planned |
-| 46 | Balance Scale | `com.mayank.balancescale` | Planned |
-| 47 | Recycle Hero | `com.mayank.recyclehero` | Planned |
-| 48 | Healthy Plate | `com.mayank.healthyplate` | Planned |
-| 49 | Weather Maker | `com.mayank.weathermaker` | Planned |
-| 50 | GK Quiz Adventure | `com.mayank.gkquiz` | Planned |
+| 31 | Solar System Explorer | `com.mayank.solarsystemexplorer` | Build ready, store kit done |
+| 32 | Human Body Lab | `com.mayank.humanbodylab` | Build ready, store kit done |
+| 33 | Animal Homes | `com.mayank.animalhomes` | Build ready, store kit done |
+| 34 | World Map Explorer | `com.mayank.worldmapexplorer` | Build ready, store kit done |
+| 35 | Dino Dig | `com.mayank.dinodig` | Build ready, store kit done |
+| 36 | Sink or Float Lab | `com.mayank.sinkorfloat` | Build ready, store kit done |
+| 37 | Circuit Builder | `com.mayank.circuitbuilder` | Build ready, store kit done |
+| 38 | Food Chain | `com.mayank.foodchain` | Build ready, store kit done |
+| 39 | Water Cycle Story | `com.mayank.watercycle` | Build ready, store kit done |
+| 40 | Time Machine | `com.mayank.timemachine` | Build ready, store kit done |
+| 41 | Monument Builder | `com.mayank.monumentbuilder` | Build ready, store kit done |
+| 42 | Clock Master | `com.mayank.clockmaster` | Build ready, store kit done |
+| 43 | Coin Shop | `com.mayank.coinshop` | Build ready, store kit done |
+| 44 | Number Line Frog | `com.mayank.numberfrog` | Build ready, store kit done |
+| 45 | Fraction Pizza | `com.mayank.fractionpizza` | Build ready, store kit done |
+| 46 | Balance Scale | `com.mayank.balancescale` | Build ready, store kit done |
+| 47 | Recycle Hero | `com.mayank.recyclehero` | Build ready, store kit done |
+| 48 | Healthy Plate | `com.mayank.healthyplate` | Build ready, store kit done |
+| 49 | Weather Maker | `com.mayank.weathermaker` | Build ready, store kit done |
+| 50 | GK Quiz Adventure | `com.mayank.gkquiz` | Build ready, store kit done |
 
 Live status: `RELEASE_TRACKER/*.csv`. Plan and rules: `MASTER_PROJECT_PLAN.md`.
 

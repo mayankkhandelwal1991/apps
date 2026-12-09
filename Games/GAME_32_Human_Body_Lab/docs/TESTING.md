@@ -14,6 +14,7 @@ Version 1.0.0 (versionCode 1) · 2026-12-09. Only tests that were actually run a
 | Clue by use on later levels and both views | `GameFlowTest` (emulator) | **Pass** |
 | Daily check up back and parental gate | `GameFlowTest` (emulator) | **Pass** |
 | Store screenshots (6) | `ScreenshotTest` (emulator) | **Pass** → `play/screenshots/phone/` |
+| Release lint (0 errors) and signed release bundle | `lintRelease` + `bundleRelease` | **Pass** (lint first flagged an unused `BoxWithConstraints`; it is now a plain `Box` with the same layout, after the device run; unit tests rerun and pass) |
 
 ## Not tested yet
 A real phone, hearing the sounds (emulator ran without audio), frame rate on low-end phones, tablets, TalkBack, live ads.

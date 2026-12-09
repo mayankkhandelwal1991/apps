@@ -47,6 +47,8 @@ class Driver(private val rule: ComposeTestRule) {
     /** Flies like the calm pilot the game describes in its "ap_thrust_dir" tag, for up to [maxMs] of game time. */
     fun pilot(maxMs: Long = 120_000, until: () -> Boolean = { has("all_delivered") }) {
         var t = 0L; var last = ""
+        // the flight only starts on the first touch; a calm pilot that wants no thrust yet would wait forever
+        if (has("ready")) { hold(true); step(16); hold(false); step(16) }
         while (!until() && t < maxMs) {
             val tag = listOf("ap_1_-1", "ap_1_0", "ap_1_1").firstOrNull { has(it) } ?: "ap_0_0"
             if (tag != last) { if (tag == "ap_0_0") hold(false) else hold(true, tag.substringAfterLast("_").toInt()); last = tag }

@@ -23,9 +23,9 @@ class Driver(private val rule: ComposeTestRule) {
     fun tap(tag: String) { wait(tag); runCatching { rule.onAllNodesWithTag(tag)[0].performScrollTo() }; rule.onAllNodesWithTag(tag)[0].performClick(); rule.waitForIdle() }
 
     /** Places one tray piece by tapping: select, turn as needed, tap its slot. Mirrors it on [shadow]. */
-    fun placeByTaps(shadow: Build, p: Piece) {
+    fun placeByTaps(shadow: Build, p: Piece, selected: Boolean = false) {
         val (slot, k) = shadow.fit(p)
-        tap("piece_${p.id}")
+        if (!selected) tap("piece_${p.id}")     // tapping a piece that is already selected would turn it
         repeat(k) { tap("turn"); shadow.turn(p) }
         wait("rot_${p.id}_${p.rot}")
         tap("slot_$slot"); shadow.place(p, slot)

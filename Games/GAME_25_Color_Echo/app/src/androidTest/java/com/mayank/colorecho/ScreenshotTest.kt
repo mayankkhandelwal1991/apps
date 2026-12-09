@@ -36,7 +36,7 @@ class ScreenshotTest {
             d.tap("level_22"); val b = Echo(Levels.level(22)); d.echoRounds(b, 2); d.wait("your_turn"); shot("5_five_birds", 300)
             d.tap("echo_back"); d.wait("level_22")
             d.tap("level_2"); val c = Echo(Levels.level(2)); d.echoRounds(c, c.level.target)
-            d.wait("done"); shot("6_bravo", 600); d.wait("result"); shot("7_result", 1200)
+            d.wait("done"); d.wait("result"); shot("7_result", 1200)   // a "Bravo" shot would only catch the result card: waitForIdle runs the clock past it
         }
     }
 }

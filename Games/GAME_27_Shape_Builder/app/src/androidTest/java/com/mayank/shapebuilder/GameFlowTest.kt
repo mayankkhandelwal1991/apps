@@ -54,6 +54,7 @@ class GameFlowTest {
             d.tap("menu_play"); d.tap("level_30"); d.wait("board")
             val p = b.pieces.first { b.fit(it).second > 0 }
             d.tap("piece_${p.id}"); d.tap("piece_${p.id}"); b.turn(p); d.wait("rot_${p.id}_${p.rot}")   // tapping again turns it
+            d.placeByTaps(b, p, selected = true)
             d.solve(b)
             d.wait("built"); d.wait("result"); assertEquals(3, sp.getInt("stars_30", 0))
         }

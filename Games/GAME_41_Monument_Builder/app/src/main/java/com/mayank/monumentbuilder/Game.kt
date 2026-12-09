@@ -150,7 +150,7 @@ private fun Play(n: Int, onLevels: () -> Unit, onGo: (Int) -> Unit) {
     var tick by remember { mutableIntStateOf(0) }
     var picked by remember { mutableStateOf<Int?>(null) }
     var note by remember { mutableStateOf<String?>(null) }
-    var bad by remember { mutableStateOf(false) }
+    var bad by remember { mutableStateOf(false) }      // the note is red until the next right piece
     var dropping by remember { mutableStateOf(-1) }
     var quiz by remember { mutableStateOf(false) }
     var panel by remember { mutableStateOf(false) }
@@ -175,6 +175,7 @@ private fun Play(n: Int, onLevels: () -> Unit, onGo: (Int) -> Unit) {
         val pc = picked ?: run { kit.sound.play("tap"); note = "First tap a piece at the bottom."; tick++; return }
         when (b.put(pc, slot)) {
             Put.RIGHT, Put.DONE -> {
+                bad = false     // the red note stays until the child gets one right
                 picked = null; note = null; dropping = slot
                 scope.launch {
                     drop.snapTo(-1f); drop.animateTo(0f, spring(Spring.DampingRatioMediumBouncy, Spring.StiffnessMediumLow))
@@ -189,11 +190,11 @@ private fun Play(n: Int, onLevels: () -> Unit, onGo: (Int) -> Unit) {
                 speaker.say("The ${m.parts[slot].title}!")
             }
             Put.NEEDS_SUPPORT -> { bad = true; note = "The ${m.parts[pc].title} needs something under it first!"; kit.sound.play("error"); kit.sound.buzz(30); speaker.say(note!!)
-                scope.launch { shake.animateTo(0f, keyframes { durationMillis = 400; -10f at 60; 10f at 140; -7f at 220; 5f at 300 }); bad = false } }
+                scope.launch { shake.animateTo(0f, keyframes { durationMillis = 400; -10f at 60; 10f at 140; -7f at 220; 5f at 300 }) } }
             Put.WRONG_SPOT -> { bad = true; note = "That is not where the ${m.parts[pc].title} goes."; kit.sound.play("error"); kit.sound.buzz(30); speaker.say(note!!)
-                scope.launch { shake.animateTo(0f, keyframes { durationMillis = 400; -10f at 60; 10f at 140; -7f at 220; 5f at 300 }); bad = false } }
+                scope.launch { shake.animateTo(0f, keyframes { durationMillis = 400; -10f at 60; 10f at 140; -7f at 220; 5f at 300 }) } }
             Put.DECOY -> { picked = null; bad = true; note = "Oops! That piece is not from the ${m.title}. It goes away."; kit.sound.play("error"); speaker.say(note!!)
-                scope.launch { delay(600); bad = false } }
+                }
             Put.IGNORED -> {}
         }
         tick++

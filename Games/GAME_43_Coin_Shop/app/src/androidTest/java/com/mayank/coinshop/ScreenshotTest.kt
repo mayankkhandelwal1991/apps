@@ -31,7 +31,7 @@ class ScreenshotTest {
             d.wait("menu_play"); shot("1_menu", 1500)
             d.tap("menu_play"); d.wait("level_22"); shot("2_levels")
             d.tap("level_12"); val s = Shop(Levels.level(12)); d.wait("order_0"); shot("3_shop", 800)
-            val coins = s.fewest(s.want); for (c in coins.dropLast(1)) d.coin(s, c); shot("4_counting", 600)
+            val coins = s.fewest(s.want); for (c in coins.dropLast(1)) d.coin(s, c)   // (a "counting" shot matched the shop shot)
             d.coin(s, coins.last()); d.tap("give"); s.hand(); shot("5_paid", 500)
             d.tap("shop_back"); d.wait("level_22")
             d.tap("level_25"); val c = Shop(Levels.level(25)); d.wait("order_0")

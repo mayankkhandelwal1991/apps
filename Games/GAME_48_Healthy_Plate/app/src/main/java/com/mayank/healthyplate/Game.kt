@@ -132,7 +132,7 @@ private fun Play(n: Int, onLevels: () -> Unit, onGo: (Int) -> Unit) {
     var tick by remember { mutableIntStateOf(0) }
     var busy by remember { mutableStateOf(false) }
     var note by remember { mutableStateOf<String?>(null) }
-    var bad by remember { mutableStateOf(false) }
+    var bad by remember { mutableStateOf(false) }      // red note until the child does something new (note cleared)
     var panel by remember { mutableStateOf(false) }
     var shown by remember { mutableStateOf(k.current) }           // stays on screen while the eating animation plays
     var shownPlate by remember { mutableStateOf<List<Food>>(emptyList()) }
@@ -156,10 +156,10 @@ private fun Play(n: Int, onLevels: () -> Unit, onGo: (Int) -> Unit) {
 
     fun oops(msg: String) {
         bad = true; note = msg; kit.sound.play("error"); kit.sound.buzz(25); speaker.say(msg)
-        scope.launch { shake.animateTo(0f, keyframes { durationMillis = 400; -10f at 60; 10f at 140; -7f at 220; 5f at 300 }); delay(600); bad = false }
+        scope.launch { shake.animateTo(0f, keyframes { durationMillis = 400; -10f at 60; 10f at 140; -7f at 220; 5f at 300 }) }
     }
     fun roundDone(msg: String) {
-        busy = true; note = null; speaker.say(msg)
+        busy = true; note = null; bad = false; speaker.say(msg)
         scope.launch {
             energy = (k.round.toFloat() / Levels.ROUNDS)
             repeat(3) { kit.sound.play("munch"); munch.snapTo(0f); munch.animateTo(1f, tween(260)) }
@@ -175,7 +175,7 @@ private fun Play(n: Int, onLevels: () -> Unit, onGo: (Int) -> Unit) {
         if (busy) return
         if (k.current !is Round.Plate) return
         when (k.add(f)) {
-            Add.ADDED -> { kit.sound.play("plop"); shownPlate = shownPlate + f; note = null }
+            Add.ADDED -> { kit.sound.play("plop"); shownPlate = shownPlate + f; note = null; bad = false }
             Add.PLATE_DONE -> { kit.sound.play("plop"); shownPlate = shownPlate + f; roundDone("Yummy! A healthy plate with every food group.") }
             Add.TREAT -> oops("The ${f.title} is a treat. ${Group.TREAT.why}")
             Add.FULL -> oops("That is enough ${f.group.title.lowercase()}! Look for another food group.")
@@ -242,7 +242,7 @@ private fun Play(n: Int, onLevels: () -> Unit, onGo: (Int) -> Unit) {
                             // empty-slot labels for what is still needed
                             for ((g, c) in r.need) if (g != Group.DAIRY) for (i in placed.getOrDefault(g, 0) until c) {
                                 val o = spot(r.need, g, i) * side
-                                Text(g.title.take(5), style = Kid.copy(fontSize = 11.sp, color = groupColor(g).copy(alpha = .9f)), modifier = Modifier.align(Alignment.Center).offset((o.x / dens).dp, (o.y / dens).dp))
+                                Text(if (g == Group.VEG) "Veggies" else g.title, style = Kid.copy(fontSize = 12.sp, color = groupColor(g).copy(alpha = .9f)), modifier = Modifier.align(Alignment.Center).offset((o.x / dens).dp, (o.y / dens).dp))
                             }
                         }
                         if (Group.DAIRY in r.need) Column(Modifier.align(Alignment.TopEnd).padding(4.dp).size(64.dp, 86.dp).clip(RoundedCornerShape(12.dp)).background(groupColor(Group.DAIRY).copy(alpha = .25f))

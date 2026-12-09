@@ -15,8 +15,18 @@ fun launchGame(): ActivityScenario<MainActivity> = ActivityScenario.launch(MainA
 }
 
 @OptIn(ExperimentalTestApi::class)
+/** The belt runs on its own clock, and waitForIdle would run it to the end of the level, so inside a yard the
+ *  tests hold the clock ([enter]) and step it while waiting. */
 class Driver(private val rule: ComposeTestRule) {
-    fun wait(tag: String, ms: Long = 20_000) = rule.waitUntilAtLeastOneExists(hasTestTag(tag), ms)
+    fun step(ms: Long) { rule.mainClock.advanceTimeBy(ms); rule.waitForIdle() }
+    fun wait(tag: String, ms: Long = 20_000) {
+        if (rule.mainClock.autoAdvance) { rule.waitUntilAtLeastOneExists(hasTestTag(tag), ms); return }
+        var k = 0L; while (!has(tag) && k < ms / 50) { step(50); k++ }
+        check(has(tag)) { "'$tag' did not appear within ${ms}ms of game time" }
+    }
+    /** Taps into a yard with the clock held. */
+    fun enter(tag: String) { wait(tag); rule.mainClock.autoAdvance = false; rule.onAllNodesWithTag(tag)[0].performClick(); rule.waitForIdle() }
+    fun release() { rule.mainClock.autoAdvance = true }
     fun has(tag: String) = rule.onAllNodesWithTag(tag).fetchSemanticsNodes().isNotEmpty()
     fun gone(tag: String) = rule.waitUntil(10_000) { !has(tag) }
     fun tap(tag: String) { wait(tag); rule.onAllNodesWithTag(tag)[0].performClick(); rule.waitForIdle() }

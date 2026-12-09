@@ -189,7 +189,7 @@ private fun Play(n: Int, onLevels: () -> Unit, onGo: (Int) -> Unit) {
     var tick by remember { mutableIntStateOf(0) }
     var busy by remember { mutableStateOf(false) }
     var note by remember { mutableStateOf<String?>(null) }
-    var bad by remember { mutableStateOf(false) }
+    var bad by remember { mutableStateOf(false) }      // red note until the child does something new (note cleared)
     var panel by remember { mutableStateOf(false) }
     var shownWeather by remember { mutableStateOf<Weather?>(null) }      // the finished task's weather, kept during the finish
     var shownDials by remember { mutableStateOf<Dials?>(null) }
@@ -218,13 +218,13 @@ private fun Play(n: Int, onLevels: () -> Unit, onGo: (Int) -> Unit) {
 
     fun oops(msg: String) {
         bad = true; note = msg; kit.sound.play("error"); kit.sound.buzz(25); speaker.say(msg)
-        scope.launch { shake.animateTo(0f, keyframes { durationMillis = 400; -10f at 60; 10f at 140; -7f at 220; 5f at 300 }); delay(700); bad = false }
+        scope.launch { shake.animateTo(0f, keyframes { durationMillis = 400; -10f at 60; 10f at 140; -7f at 220; 5f at 300 }) }
     }
     fun right(msg: String, keep: Weather, keepDials: Dials) {
         busy = true; note = msg; shownWeather = keep; shownDials = keepDials; kit.sound.play("chime"); kit.sound.play("star"); speaker.say(msg)
         scope.launch {
             delay(2_800)
-            shownWeather = null; shownDials = null; note = null; busy = false; tick++
+            shownWeather = null; shownDials = null; note = null; bad = false; busy = false; tick++
             if (s.done) {
                 if (n == Levels.DAILY) { if (s.stars > kit.prefs.int("daily_$today")) kit.prefs.putInt("daily_$today", s.stars) } else kit.prefs.setStars(n, s.stars)
                 kit.sound.play("complete"); speaker.say("You are a weather wizard!"); delay(1_400); kit.sound.play("win"); panel = true
@@ -234,7 +234,7 @@ private fun Play(n: Int, onLevels: () -> Unit, onGo: (Int) -> Unit) {
     fun setDial(h: Int = dials.heat, c: Int = dials.clouds, w: Int = dials.wind) {
         if (busy) return
         val before = s.weather
-        s.set(h, c, w); note = null; tick++
+        s.set(h, c, w); note = null; bad = false; tick++
         val after = s.weather
         kit.sound.play(when { after == Weather.STORM && before != after -> "thunder"; after == Weather.RAIN && before != after -> "rain"; w != dials.wind -> "wind"; else -> "tap" })
     }

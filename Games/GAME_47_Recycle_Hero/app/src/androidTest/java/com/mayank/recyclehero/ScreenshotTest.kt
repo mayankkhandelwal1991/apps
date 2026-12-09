@@ -30,12 +30,12 @@ class ScreenshotTest {
         launchGame().use {
             d.wait("menu_play"); shot("1_menu", 1500)
             d.tap("menu_play"); d.wait("level_22"); shot("2_levels")
-            d.tap("level_22"); val y = Yard(Levels.level(22)); d.wait("item_0"); shot("3_belt", 1200)
+            d.enter("level_22"); val y = Yard(Levels.level(22)); d.wait("item_0"); d.step(1500); shot("3_belt", 300)
             repeat(3) { d.sort(y) }; d.wait("streak_3"); shot("4_streak", 400)
             val bad = y.level.bins.first { it != y.item!!.bin }; d.wait("ready"); d.tap("bin_${bad.name}"); d.wait("wrong"); shot("5_oops", 150)
             y.toss(bad); d.wait("item_${y.index}", 15_000)
             while (!y.done) d.sort(y)
-            d.wait("result", 30_000); shot("6_result", 1500)
+            d.wait("result", 30_000); d.step(1500); shot("6_result", 300); d.release()
         }
     }
 }

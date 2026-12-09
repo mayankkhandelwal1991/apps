@@ -13,6 +13,8 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -242,7 +244,7 @@ private fun Play(n: Int, onLevels: () -> Unit, onGo: (Int) -> Unit) {
         }
         // the question card
         val q = asking
-        if (q != null) Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = .35f * card.value)).clickable(enabled = false) {}, contentAlignment = Alignment.Center) {
+        if (q != null) Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = .35f * card.value)).pointerInput(Unit) { detectTapGestures { } }, contentAlignment = Alignment.Center) {
             Column(Modifier.fillMaxWidth().padding(20.dp).scale(.6f + .4f * card.value).shadow(14.dp, RoundedCornerShape(26.dp)).clip(RoundedCornerShape(26.dp)).background(Color.White).testTag("q_${q.id}"),
                 horizontalAlignment = Alignment.CenterHorizontally) {
                 Row(Modifier.fillMaxWidth().background(topicColor(q.topic)).padding(12.dp), verticalAlignment = Alignment.CenterVertically) {

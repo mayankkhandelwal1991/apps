@@ -34,7 +34,7 @@ class ScreenshotTest {
             repeat(3) { val i = b.nextBuildable()!!; d.put(b, i, i); d.wait("placed_${b.placed.size}") }
             d.tap("piece_${b.nextBuildable()!!}"); shot("3_building", 900); d.tap("piece_${b.nextBuildable()!!}")
             while (!b.built) { val i = b.nextBuildable()!!; d.put(b, i, i); d.wait("placed_${b.placed.size}") }
-            d.wait("built"); shot("4_built", 2600)
+            d.wait("built")   // (a "built" shot matched the quiz shot)
             d.wait("quiz", 15_000); shot("5_quiz", 600)
             d.tap("country_${b.m.country.replace(' ', '_')}"); b.answer(b.m.country)
             d.wait("result", 30_000); shot("6_result", 1500)

@@ -25,10 +25,10 @@ class GameFlowTest {
     @Test fun flickEverythingIntoTheRightBins() {
         val y = Yard(Levels.level(1))
         launchGame().use {
-            d.tap("menu_play"); d.tap("level_1"); d.wait("right_0")
+            d.tap("menu_play"); d.enter("level_1"); d.wait("right_0")
             while (!y.done) d.flick(y)
             d.wait("result", 30_000); assertEquals(3, sp.getInt("stars_1", 0))
-            d.tap("result_next"); d.wait("right_0")
+            d.tap("result_next"); d.wait("right_0"); d.release()
         }
     }
 
@@ -36,12 +36,12 @@ class GameFlowTest {
         sp.edit().putInt("stars_7", 3).commit()
         val y = Yard(Levels.level(8))
         launchGame().use {
-            d.tap("menu_play"); d.tap("level_8"); d.wait("right_0")
+            d.tap("menu_play"); d.enter("level_8"); d.wait("right_0")
             d.sort(y, y.level.bins.first { it != y.item!!.bin }); d.wait("right_0")
             // let one roll off the belt
             d.wait("ready"); y.toss(null); d.wait("item_${y.index}", 20_000)
             while (!y.done) d.sort(y)
-            d.wait("result", 30_000); assertEquals(2, sp.getInt("stars_8", 0))
+            d.wait("result", 30_000); assertEquals(2, sp.getInt("stars_8", 0)); d.release()
         }
     }
 
@@ -49,10 +49,10 @@ class GameFlowTest {
         sp.edit().putInt("stars_24", 3).commit()
         val y = Yard(Levels.level(25))
         launchGame().use {
-            d.tap("menu_play"); d.tap("level_25"); d.wait("bin_${Bin.METAL.name}")
+            d.tap("menu_play"); d.enter("level_25"); d.wait("bin_${Bin.METAL.name}")
             repeat(3) { d.sort(y) }; d.wait("streak_3")
             while (!y.done) d.sort(y)
-            d.wait("result", 30_000); assertEquals(3, sp.getInt("stars_25", 0))
+            d.wait("result", 30_000); assertEquals(3, sp.getInt("stars_25", 0)); d.release()
         }
     }
 

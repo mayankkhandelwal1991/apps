@@ -124,7 +124,7 @@ private fun Play(n: Int, onLevels: () -> Unit, onGo: (Int) -> Unit) {
     val tm = rememberTextMeasurer()
     var tick by remember { mutableIntStateOf(0) }
     var note by remember { mutableStateOf<String?>(null) }
-    var bad by remember { mutableStateOf(false) }
+    var bad by remember { mutableStateOf(false) }      // red note until the child does something new (note cleared)
     var busy by remember { mutableStateOf(false) }
     var panel by remember { mutableStateOf(false) }
     val trail = remember { mutableStateListOf<Pair<Int, Int>>() }
@@ -175,11 +175,11 @@ private fun Play(n: Int, onLevels: () -> Unit, onGo: (Int) -> Unit) {
         if (busy) return
         val from = pond.frog
         when (pond.jump(card)) {
-            Hop.MOVED -> { busy = true; note = null; trail += from to pond.frog; scope.launch { leap(pond.frog); busy = false; tick++ } }
-            Hop.CAUGHT -> { busy = true; note = null; val target = from + card; trail += from to target
+            Hop.MOVED -> { busy = true; note = null; bad = false; trail += from to pond.frog; scope.launch { leap(pond.frog); busy = false; tick++ } }
+            Hop.CAUGHT -> { busy = true; note = null; bad = false; val target = from + card; trail += from to target
                 scope.launch { leap(target); speaker.say("Gulp! ${sign(card)} lands on $target."); caught(pond.current?.start) } }
             Hop.OFF_LINE -> { bad = true; note = "Oops! ${sign(card)} would jump off the line."; kit.sound.play("error"); kit.sound.buzz(25); speaker.say(note!!)
-                scope.launch { shake.animateTo(0f, keyframes { durationMillis = 400; -10f at 60; 10f at 140; -7f at 220; 5f at 300 }); bad = false } }
+                scope.launch { shake.animateTo(0f, keyframes { durationMillis = 400; -10f at 60; 10f at 140; -7f at 220; 5f at 300 }) } }
             else -> {}
         }
         tick++
@@ -190,10 +190,10 @@ private fun Play(n: Int, onLevels: () -> Unit, onGo: (Int) -> Unit) {
         val r = pond.current ?: return
         if (r.mode != Mode.GUESS) return
         when (pond.guess(pad)) {
-            Hop.RIGHT -> { busy = true; note = null; trail += r.start to r.target
+            Hop.RIGHT -> { busy = true; note = null; bad = false; trail += r.start to r.target
                 scope.launch { leap(r.target); speaker.say("Yes! ${r.start} ${if (r.jump >= 0) "plus ${r.jump}" else "take away ${-r.jump}"} is ${r.target}."); caught(pond.current?.start) } }
             Hop.WRONG -> { bad = true; note = "Not $pad. Count the jumps from ${r.start}."; kit.sound.play("error"); kit.sound.buzz(25); speaker.say(note!!)
-                scope.launch { shake.animateTo(0f, keyframes { durationMillis = 400; -10f at 60; 10f at 140; -7f at 220; 5f at 300 }); bad = false } }
+                scope.launch { shake.animateTo(0f, keyframes { durationMillis = 400; -10f at 60; 10f at 140; -7f at 220; 5f at 300 }) } }
             else -> {}
         }
         tick++
@@ -222,7 +222,8 @@ private fun Play(n: Int, onLevels: () -> Unit, onGo: (Int) -> Unit) {
                     else -> "${r.start} ${if (r.jump >= 0) "+ ${r.jump}" else "− ${-r.jump}"} = ?   Tap where the frog lands."
                 }
                 Text(text, style = Kid.copy(fontSize = 18.sp, color = if (bad) Color(0xFFD32F2F) else Ink), textAlign = TextAlign.Center,
-                    modifier = Modifier.testTag(if (bad) "wrong" else if (r?.mode == Mode.GUESS) "guess_${pond.round}" else "hop_${pond.round}"))
+                    modifier = Modifier.testTag(if (bad) "wrong" else "note"))
+                Box(Modifier.testTag(if (r?.mode == Mode.GUESS) "guess_${pond.round}" else "hop_${pond.round}"))      // which round, while a hint shows too
             }
             if (!busy) Box(Modifier.testTag("ready"))
             // the pond with the number line

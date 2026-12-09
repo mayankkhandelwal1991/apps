@@ -184,7 +184,7 @@ private fun Play(n: Int, onLevels: () -> Unit, onGo: (Int) -> Unit) {
     LaunchedEffect(Unit) { day.showTask(); tick++; delay(500); ask() }
 
     fun good() {
-        happy = true; note = null; kit.sound.play("cuckoo"); kit.sound.play("star")
+        happy = true; note = null; bad = false; kit.sound.play("cuckoo"); kit.sound.play("star")
         scope.launch {
             launch { jump.snapTo(.6f); jump.animateTo(1f, spring(Spring.DampingRatioHighBouncy, Spring.StiffnessLow)) }
             repeat(2) { bird.animateTo(1f, tween(220)); delay(200); bird.animateTo(0f, tween(220)) }
@@ -198,10 +198,10 @@ private fun Play(n: Int, onLevels: () -> Unit, onGo: (Int) -> Unit) {
     }
     fun oops(msg: String) {
         bad = true; note = msg; kit.sound.play("error"); kit.sound.buzz(25); speaker.say(msg)
-        scope.launch { shake.animateTo(0f, keyframes { durationMillis = 400; -10f at 60; 10f at 140; -7f at 220; 5f at 300 }); bad = false }
+        scope.launch { shake.animateTo(0f, keyframes { durationMillis = 400; -10f at 60; 10f at 140; -7f at 220; 5f at 300 }) }
         tick++
     }
-    fun turn(minutes: Int) { if (day.task !is Task.Set || happy) return; day.clock.step(minutes); kit.sound.play("tick"); note = null; tick++ }
+    fun turn(minutes: Int) { if (day.task !is Task.Set || happy) return; day.clock.step(minutes); kit.sound.play("tick"); note = null; bad = false; tick++ }
 
     val bgTop = lerp(Color(0xFF81D4FA), Color(0xFF1A237E), night); val bgBottom = lerp(Color(0xFFFFF9C4), Color(0xFF5C6BC0), night)
     Box(Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(bgTop, bgBottom)))) {
@@ -226,8 +226,7 @@ private fun Play(n: Int, onLevels: () -> Unit, onGo: (Int) -> Unit) {
                 Spacer(Modifier.width(8.dp))
                 Column(Modifier.weight(1f)) {
                     if (!happy) Box(Modifier.testTag("ready"))
-                    when {
-                        note != null -> Text(note!!, style = Kid.copy(fontSize = 15.sp, color = Color(0xFFD32F2F)), modifier = Modifier.testTag("wrong"))
+                    when {      // the task stays on screen; a hint for a wrong try shows under it
                         task is Task.Set -> {
                             Text("Time to ${task.activity.title} at", style = Kid.copy(fontSize = 15.sp, color = Ink))
                             Text(task.time.words() + if (lv.numbers) "  (${task.time.digital()})" else "", style = Kid.copy(fontSize = 20.sp, color = MinuteHand), modifier = Modifier.testTag("set_${task.time.h}_${task.time.m}"))
@@ -235,6 +234,7 @@ private fun Play(n: Int, onLevels: () -> Unit, onGo: (Int) -> Unit) {
                         task is Task.Read -> Text("What time do we ${task.activity.title}?", style = Kid.copy(fontSize = 18.sp, color = Ink), modifier = Modifier.testTag("read_${day.round}"))
                         else -> Text("All done for today!", style = Kid.copy(fontSize = 18.sp, color = Ink), modifier = Modifier.testTag("day_done"))
                     }
+                    note?.let { Text(it, style = Kid.copy(fontSize = 14.sp, color = Color(0xFFD32F2F)), modifier = Modifier.testTag("wrong")) }
                 }
             }
             // the clock
@@ -252,7 +252,7 @@ private fun Play(n: Int, onLevels: () -> Unit, onGo: (Int) -> Unit) {
                             val deg = (Math.toDegrees(atan2((ch.position.y - c.y).toDouble(), (ch.position.x - c.x).toDouble())).toFloat() + 90f + 360f) % 360f
                             val before = day.clock.total
                             if (grab == 1) day.clock.hourTo(deg) else day.clock.minuteTo(deg)
-                            if (day.clock.total != before) { kit.sound.play("tick"); note = null; tick++ }
+                            if (day.clock.total != before) { kit.sound.play("tick"); note = null; bad = false; tick++ }
                         }
                         ch.consume()
                     }

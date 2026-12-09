@@ -132,7 +132,7 @@ private fun Play(n: Int, onLevels: () -> Unit, onGo: (Int) -> Unit) {
     val tm = rememberTextMeasurer()
     var tick by remember { mutableIntStateOf(0) }
     var note by remember { mutableStateOf<String?>(null) }
-    var bad by remember { mutableStateOf(false) }
+    var bad by remember { mutableStateOf(false) }      // red note until the child does something new (note cleared)
     var happy by remember { mutableStateOf(false) }
     var panel by remember { mutableStateOf(false) }
     val hop = remember { Animatable(0f) }
@@ -155,7 +155,7 @@ private fun Play(n: Int, onLevels: () -> Unit, onGo: (Int) -> Unit) {
         val o = shop.current ?: return
         when (shop.hand()) {
             Pay.RIGHT, Pay.DONE -> {
-                happy = true; note = null; kit.sound.play("till"); kit.sound.buzz(20)
+                happy = true; note = null; bad = false; kit.sound.play("till"); kit.sound.buzz(20)
                 speaker.say(if (o.mode == Mode.PAY) "Thank you! Here is your ${o.item.title}." else "Thank you for my change!")
                 scope.launch {
                     launch { slide.snapTo(0f); slide.animateTo(1f, tween(700)) }
@@ -168,9 +168,9 @@ private fun Play(n: Int, onLevels: () -> Unit, onGo: (Int) -> Unit) {
                 }
             }
             Pay.TOO_MUCH -> { bad = true; note = "That is ${shop.total}. Too much! We need ${shop.want}."; kit.sound.play("error"); kit.sound.buzz(25); speaker.say(note!!)
-                scope.launch { shake.animateTo(0f, keyframes { durationMillis = 400; -10f at 60; 10f at 140; -7f at 220; 5f at 300 }); bad = false } }
+                scope.launch { shake.animateTo(0f, keyframes { durationMillis = 400; -10f at 60; 10f at 140; -7f at 220; 5f at 300 }) } }
             Pay.TOO_LITTLE -> { bad = true; note = "That is ${shop.total}. Not enough yet! We need ${shop.want}."; kit.sound.play("error"); kit.sound.buzz(25); speaker.say(note!!)
-                scope.launch { shake.animateTo(0f, keyframes { durationMillis = 400; -10f at 60; 10f at 140; -7f at 220; 5f at 300 }); bad = false } }
+                scope.launch { shake.animateTo(0f, keyframes { durationMillis = 400; -10f at 60; 10f at 140; -7f at 220; 5f at 300 }) } }
             Pay.IGNORED -> { note = "Tap the coins in your purse to put them on the counter."; kit.sound.play("tap") }
         }
         tick++
@@ -229,13 +229,13 @@ private fun Play(n: Int, onLevels: () -> Unit, onGo: (Int) -> Unit) {
                     if (shop.counter.isNotEmpty()) Text("  (tap a coin to take it back)", style = Kid.copy(fontSize = 11.sp, color = Color.White.copy(alpha = .8f)))
                 }
                 FlowRow(Modifier.fillMaxWidth().heightIn(min = 52.dp).padding(top = 4.dp), horizontalArrangement = Arrangement.spacedBy(4.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    for ((i, c) in shop.counter.withIndex()) Coin(c, 44.dp, tm, Modifier.clickable { if (!happy && shop.remove(i)) { kit.sound.play("tap"); note = null; tick++ } }.testTag("counter_$i"))
+                    for ((i, c) in shop.counter.withIndex()) Coin(c, 44.dp, tm, Modifier.clickable { if (!happy && shop.remove(i)) { kit.sound.play("tap"); note = null; bad = false; tick++ } }.testTag("counter_$i"))
                 }
             }
             // purse
             @Suppress("UNUSED_EXPRESSION") tick
             Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp), horizontalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterHorizontally), verticalAlignment = Alignment.CenterVertically) {
-                for (c in lv.coins) Coin(c, 62.dp, tm, Modifier.clickable { if (!happy && shop.add(c)) { kit.sound.play("coin", .9f + c * .02f); note = null; tick++ } }.testTag("coin_$c"))
+                for (c in lv.coins) Coin(c, 62.dp, tm, Modifier.clickable { if (!happy && shop.add(c)) { kit.sound.play("coin", .9f + c * .02f); note = null; bad = false; tick++ } }.testTag("coin_$c"))
             }
             BigButton(if (o?.mode == Mode.CHANGE) "Give change" else "Pay", p.secondary, Modifier.fillMaxWidth().padding(12.dp), emoji = "🤝", height = 58.dp, fontSize = 22, tag = "give") { give() }
         }

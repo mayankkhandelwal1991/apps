@@ -37,7 +37,7 @@ class ScreenshotTest {
                 shot("3_build_$n", 500); d.tap("shape_back"); d.wait("level_22")
             }
             d.tap("level_12"); val b = Build(Levels.level(12)); d.solve(b)
-            d.wait("built"); shot("4_built", 800); d.wait("result"); shot("5_result", 1200)
+            d.wait("built"); d.wait("result")   // a "built" shot only ever caught the result card; shot("5_result", 1200)
         }
     }
 }

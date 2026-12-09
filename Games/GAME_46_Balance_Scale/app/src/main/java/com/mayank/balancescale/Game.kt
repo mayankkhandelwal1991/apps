@@ -127,7 +127,7 @@ private fun Play(n: Int, onLevels: () -> Unit, onGo: (Int) -> Unit) {
     val scope = rememberCoroutineScope()
     var tick by remember { mutableIntStateOf(0) }
     var note by remember { mutableStateOf<String?>(null) }
-    var bad by remember { mutableStateOf(false) }
+    var bad by remember { mutableStateOf(false) }      // red note until the child does something new (note cleared)
     var busy by remember { mutableStateOf(false) }
     var shown by remember { mutableStateOf<Round?>(lv.rounds.first()) }     // what the pans show (stays during the finish)
     var shownRight by remember { mutableStateOf<List<Int>>(emptyList()) }
@@ -151,7 +151,7 @@ private fun Play(n: Int, onLevels: () -> Unit, onGo: (Int) -> Unit) {
     fun settle() = scope.launch { tilt.animateTo(target(s.diff), spring(Spring.DampingRatioMediumBouncy, Spring.StiffnessLow)) }
 
     fun advance(msg: String) {
-        busy = true; note = null; kit.sound.play("ding"); kit.sound.play("star"); speaker.say(msg)
+        busy = true; note = null; bad = false; kit.sound.play("ding"); kit.sound.play("star"); speaker.say(msg)
         scope.launch {
             delay(2_600)
             shown = s.current; shownRight = emptyList(); tilt.snapTo(target(s.diff)); busy = false; tick++
@@ -170,7 +170,7 @@ private fun Play(n: Int, onLevels: () -> Unit, onGo: (Int) -> Unit) {
         kit.sound.play("clunk", .8f + b * .03f); shownRight = shownRight + b
         if (res == Move.BALANCED) { scope.launch { tilt.animateTo(0f, spring(Spring.DampingRatioMediumBouncy, Spring.StiffnessLow)) }; advance(if (r.hidden) "Level! The mystery box weighs ${r.weight}." else "Level! ${r.weight} on each side.") }
         else settle()
-        note = null; tick++
+        note = null; bad = false; tick++
     }
     fun remove(i: Int) {
         if (busy) return
@@ -191,7 +191,7 @@ private fun Play(n: Int, onLevels: () -> Unit, onGo: (Int) -> Unit) {
                 advance("Yes! A ${t.title} is heavier than a ${other.title}.")
             }
             Move.WRONG -> { bad = true; note = "Hmm, think again! Which one would be harder to lift?"; kit.sound.play("error"); kit.sound.buzz(25); speaker.say(note!!)
-                scope.launch { shake.animateTo(0f, keyframes { durationMillis = 400; -10f at 60; 10f at 140; -7f at 220; 5f at 300 }); bad = false } }
+                scope.launch { shake.animateTo(0f, keyframes { durationMillis = 400; -10f at 60; 10f at 140; -7f at 220; 5f at 300 }) } }
             else -> {}
         }
         tick++
@@ -220,7 +220,8 @@ private fun Play(n: Int, onLevels: () -> Unit, onGo: (Int) -> Unit) {
                     null -> "All balanced!"
                 }
                 Text(text, style = Kid.copy(fontSize = 16.sp, color = if (bad) Color(0xFFD32F2F) else Ink), textAlign = TextAlign.Center,
-                    modifier = Modifier.testTag(if (bad) "wrong" else if (r is Round.Heavier) "heavy_${s.round}" else "balance_${s.round}"))
+                    modifier = Modifier.testTag(if (bad) "wrong" else "note"))
+                Box(Modifier.testTag(if (r is Round.Heavier) "heavy_${s.round}" else "balance_${s.round}"))      // which round, while a hint shows too
             }
             // the scale
             BoxWithConstraints(Modifier.weight(1f).fillMaxWidth().padding(10.dp)) {

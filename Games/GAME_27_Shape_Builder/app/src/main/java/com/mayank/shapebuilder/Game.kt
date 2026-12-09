@@ -273,7 +273,7 @@ fun LogoShapes(modifier: Modifier) {
         val pic = Pictures.all[0]
         for ((i, s) in pic.slots.withIndex()) {
             val c = Offset((s.x + .5f) * u, (s.y + .3f) * u)
-            if (k > i + 1) shape(s.kind, s.rot, c, u) else drawPath(shapePath(s.kind, s.rot, c, u), Color.White.copy(alpha = .5f), style = Stroke(u * .1f))
+            if (k >= i) shape(s.kind, s.rot, c, u) else drawPath(shapePath(s.kind, s.rot, c, u), Color.Black.copy(alpha = .28f), style = Stroke(u * .12f))   // first shape always in; dark outlines show on the pale badge
         }
     }
 }

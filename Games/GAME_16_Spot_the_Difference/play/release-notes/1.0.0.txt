@@ -1,0 +1,5 @@
+First release of Spot the Difference:
+• 40 levels + daily puzzle
+• 6 animated places
+• 5 kinds of changes
+• Works offline, no sign-up

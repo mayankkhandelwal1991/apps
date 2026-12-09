@@ -1,0 +1,5 @@
+First release of Solar System Explorer:
+• 30 missions + daily mission
+• All 8 planets with spoken facts
+• Space picture questions
+• Works offline, no sign-up

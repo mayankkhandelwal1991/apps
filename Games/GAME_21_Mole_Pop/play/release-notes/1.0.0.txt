@@ -1,0 +1,5 @@
+First release of Mole Pop:
+• 30 levels + daily round
+• Golden moles and prickly hedgehogs
+• Squeaky toy hammer, no game over
+• Works offline, no sign-up

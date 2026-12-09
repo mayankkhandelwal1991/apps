@@ -1,0 +1,5 @@
+First release of Monument Builder:
+• 30 builds + daily monument
+• 8 world monuments
+• Flags and countries
+• Works offline, no sign-up

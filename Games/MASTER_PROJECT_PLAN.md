@@ -67,6 +67,36 @@ Each one uses a mechanic none of the other games use; all have AdMob (shared IDs
 Risk noted: many similar kids titles from one account can draw Play "repetitive content" scrutiny; each game gets its
 own look, music, listing and mechanic, and releases should be spaced out.
 
+## Batch 3: 20 learning games (requested 2026-12-09)
+Science, general knowledge, history and maths, each taught through its own way of playing. Same rules: AdMob (shared IDs),
+child-directed, no login, offline, original art drawn in code, original sounds. Facts are kept simple and checked.
+| # | Game | Subject | How you play |
+|---|---|---|---|
+| 31 | Solar System Explorer | space | drag each planet onto its orbit; it starts circling and says a fact |
+| 32 | Human Body Lab | body | drop organs into a see-through body; the heart beats, lungs breathe |
+| 33 | Animal Homes | nature | a scrolling world (ocean, jungle, desert, ice): send each animal home |
+| 34 | World Map Explorer | geography | tap the right continent / ocean on a drawn world map |
+| 35 | Dino Dig | prehistory | brush away sand to uncover bones, then build the skeleton |
+| 36 | Sink or Float Lab | physics | guess first, then drop the object in the tank and watch |
+| 37 | Circuit Builder | electricity | turn wire tiles to join battery and bulb; the bulb lights up |
+| 38 | Food Chain | nature | draw a line from each animal to what it eats |
+| 39 | Water Cycle Story | weather | tap sun, cloud, wind in the right order to make rain fill the river |
+| 40 | Time Machine | history | put inventions and eras in order on a time line |
+| 41 | Monument Builder | history / GK | build famous world landmarks brick by brick, then a fact card |
+| 42 | Clock Master | maths | turn the clock hands to the time asked |
+| 43 | Coin Shop | maths | pay exact prices with coins at a little shop |
+| 44 | Number Line Frog | maths | the frog hops along the number line to the answer |
+| 45 | Fraction Pizza | maths | slice pizzas and serve the fraction each customer wants |
+| 46 | Balance Scale | maths / science | load the scale until both sides balance |
+| 47 | Recycle Hero | environment | flick rubbish into the right recycling bin |
+| 48 | Healthy Plate | health | fill a plate from the food groups to please the eater |
+| 49 | Weather Maker | weather | mix sun, cloud, cold and wind to make the weather asked |
+| 50 | GK Quiz Adventure | general knowledge | roll the dice on a board; answer picture questions to move |
+
+**Status (2026-12-09):** all 20 are coded with levels, sounds, launcher icons, Play art, store kits and docs. Unit tests
+and the instrumented-test compile pass for all 20. Device tests and screenshots on the emulator: in progress (see
+each game's `docs/TESTING.md` once run). No upload keys, AABs or Play listings yet for this batch.
+
 ## Per-game checklist
 code + levels → unit tests → art (`scripts/art.py`) → sounds (`make_sounds.py`) → store kit (`scripts/store.py`)
 → on-phone tests + screenshots (`scripts/screenshots.sh`) → upload key → lint + `bundleRelease` → tracker update.

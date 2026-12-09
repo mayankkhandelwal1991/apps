@@ -1,0 +1,5 @@
+First release of Coin Shop:
+• 30 shop days + daily shop
+• Coins 1, 2, 5 and 10
+• Paying and giving change
+• Works offline, no sign-up

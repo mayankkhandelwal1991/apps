@@ -1,0 +1,5 @@
+First release of Water Cycle Story:
+• 30 stories + daily story
+• Evaporation to collection
+• Rain and snow days
+• Works offline, no sign-up

@@ -31,8 +31,8 @@ class ScreenshotTest {
             d.wait("menu_play"); shot("1_menu", 1500)
             d.tap("menu_play"); d.wait("level_1"); shot("2_races")
             d.tap("level_12"); d.wait("race_go"); d.tap("car_2"); shot("3_garage")
-            d.tap("race_go"); d.pass(3_000); d.pass(4_000); d.tap("steer_left"); d.pass(1_500); shot("4_race", 300)
-            d.tap("steer_right"); d.pass(3_000); shot("5_race", 300)
+            d.go(); d.step(3_000); d.step(4_000); d.tap("steer_left"); d.step(1_500); shot("4_race", 300)
+            d.tap("steer_right"); d.step(3_000); shot("5_race", 300)
             d.driveToFinish(); shot("6_result", 1500)
         }
     }

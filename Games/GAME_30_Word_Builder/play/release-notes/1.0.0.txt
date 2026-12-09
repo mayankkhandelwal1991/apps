@@ -1,0 +1,5 @@
+First release of Word Builder:
+• 30 levels + daily words
+• 44 picture words, 3-4 letters
+• Letters said aloud, hints
+• Works offline, no sign-up

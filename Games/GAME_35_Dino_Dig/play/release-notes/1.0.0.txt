@@ -1,0 +1,5 @@
+First release of Dino Dig:
+• 30 digs + daily dig
+• 6 dinosaurs with facts
+• Brush, dig and build
+• Works offline, no sign-up

@@ -1,0 +1,5 @@
+First release of Sky Hop:
+• 30 levels + daily flight
+• One-tap gentle flying
+• Soft clouds, no game over
+• Works offline, no sign-up

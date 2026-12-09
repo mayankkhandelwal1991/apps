@@ -1,0 +1,5 @@
+First release of Little Garden:
+• 30 levels + daily garden
+• 6 crops, 5 growth stages
+• Water, sun and ladybird care
+• Works offline, no sign-up

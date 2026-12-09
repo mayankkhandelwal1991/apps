@@ -1,0 +1,5 @@
+First release of Tower Stack:
+• 30 levels + daily tower
+• One-tap stacking with perfect drops
+• No game over
+• Works offline, no sign-up

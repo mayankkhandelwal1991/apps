@@ -1,0 +1,5 @@
+First release of Recycle Hero:
+• 30 yards + daily sort
+• Five kinds of bins
+• Real recycling facts
+• Works offline, no sign-up

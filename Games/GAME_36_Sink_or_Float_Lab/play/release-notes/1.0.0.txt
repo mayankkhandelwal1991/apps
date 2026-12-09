@@ -1,0 +1,5 @@
+First release of Sink or Float Lab:
+• 30 experiments + daily experiment
+• 20 everyday things
+• A reason for every result
+• Works offline, no sign-up

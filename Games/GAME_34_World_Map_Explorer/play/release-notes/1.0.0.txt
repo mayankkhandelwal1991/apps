@@ -1,0 +1,5 @@
+First release of World Map Explorer:
+• 30 journeys + daily journey
+• 7 continents, 5 oceans
+• Animals and 8 famous landmarks
+• Works offline, no sign-up

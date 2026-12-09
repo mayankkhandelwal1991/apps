@@ -1,0 +1,1 @@
+Run a little shop: count coins to the price and give change to customers!

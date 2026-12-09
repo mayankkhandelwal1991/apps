@@ -1,0 +1,5 @@
+First release of Shape Builder:
+• 30 builds + daily build
+• 10 pictures that come alive
+• Drag or tap, turn shapes
+• Works offline, no sign-up

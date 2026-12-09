@@ -1,0 +1,5 @@
+First release of Balance Scale:
+• 30 balances + daily balance
+• Adding and making totals
+• Mystery boxes and real weights
+• Works offline, no sign-up

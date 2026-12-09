@@ -1,0 +1,5 @@
+First release of Animal Doctor:
+• 30 patients + daily patient
+• 6 animals, 6 problems, 7 tools
+• Guided early levels, light-bulb hints
+• Works offline, no sign-up

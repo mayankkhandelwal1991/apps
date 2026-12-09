@@ -1,0 +1,5 @@
+First release of Fraction Pizza:
+• 30 shops + daily pizzas
+• Halves to eighths
+• Equal parts and comparing
+• Works offline, no sign-up

@@ -1,0 +1,5 @@
+First release of Slide Puzzle:
+• 30 puzzles + daily puzzle
+• 10 animated pictures
+• Numbers and peek helpers
+• Works offline, no sign-up

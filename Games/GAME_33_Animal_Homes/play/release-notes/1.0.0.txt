@@ -1,0 +1,5 @@
+First release of Animal Homes:
+• 30 trips + daily trip
+• 6 habitats, 23 animals
+• Spoken animal facts
+• Works offline, no sign-up

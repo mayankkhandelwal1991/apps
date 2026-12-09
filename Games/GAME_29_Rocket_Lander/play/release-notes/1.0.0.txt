@@ -1,0 +1,5 @@
+First release of Rocket Lander:
+• 30 flights + daily flight
+• One-finger flying
+• Soft bounces, no crashes
+• Works offline, no sign-up

@@ -1,0 +1,5 @@
+First release of Weather Maker:
+• 30 studios + daily weather
+• Eight kinds of weather
+• Real weather facts
+• Works offline, no sign-up

@@ -1,0 +1,5 @@
+First release of Maze Explorer:
+• 40 mazes + daily maze
+• 5 animal friends
+• Drag or arrow buttons, footprints trail
+• Works offline, no sign-up

@@ -75,6 +75,7 @@ import com.mayank.gamekit.Title
 import com.mayank.gamekit.darker
 import com.mayank.gamekit.lighter
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import kotlin.math.abs
 import kotlin.math.cos
 import kotlin.math.floor
@@ -115,8 +116,9 @@ private fun RaceScreen(levelNo: Int, onLevels: () -> Unit, onNext: (Int) -> Unit
 
     LaunchedEffect(phase) {
         when (phase) {
-            1 -> { for (c in 3 downTo 1) { count = c; kit.sound.play("tap", .8f + (3 - c) * .1f); delay(650) }; count = 0; kit.sound.play("complete", 1.2f); phase = 2; delay(500); count = -1 }
+            1 -> { for (c in 3 downTo 1) { count = c; kit.sound.play("tap", .8f + (3 - c) * .1f); delay(650) }; count = 0; kit.sound.play("complete", 1.2f); phase = 2 }   // changing phase restarts this effect, so "GO!" is hidden from branch 2
             2 -> {
+                launch { delay(500); count = -1 }
                 var last = -1L
                 while (!race.finished) {
                     withFrameNanos { now ->

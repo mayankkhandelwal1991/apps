@@ -1,0 +1,5 @@
+First release of Circuit Builder:
+• 30 circuits + daily circuit
+• Bulbs, fans, bells and switches
+• Simple electricity facts
+• Works offline, no sign-up

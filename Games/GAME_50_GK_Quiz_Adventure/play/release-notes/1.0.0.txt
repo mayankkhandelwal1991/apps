@@ -1,0 +1,5 @@
+First release of GK Quiz Adventure:
+• 30 adventures + daily adventure
+• 60 questions in five topics
+• Easy to harder
+• Works offline, no sign-up

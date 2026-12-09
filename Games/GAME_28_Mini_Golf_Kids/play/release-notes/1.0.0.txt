@@ -1,0 +1,5 @@
+First release of Mini Golf Kids:
+• 30 holes + daily hole
+• Bumpers, sand, bouncy walls
+• Light-bulb shot helper
+• Works offline, no sign-up

@@ -1,0 +1,5 @@
+First release of Food Chain:
+• 30 chains + daily chain
+• 7 habitats, 25 living things
+• Producers, consumers, predators
+• Works offline, no sign-up

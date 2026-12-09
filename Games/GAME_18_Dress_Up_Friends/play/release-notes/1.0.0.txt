@@ -1,0 +1,5 @@
+First release of Dress Up Friends:
+• 30 levels + daily outfit
+• 4 friends, 6 kinds of day
+• 36 things to wear, spoken names
+• Works offline, no sign-up

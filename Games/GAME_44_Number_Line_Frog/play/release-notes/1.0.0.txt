@@ -1,0 +1,5 @@
+First release of Number Line Frog:
+• 30 ponds + daily pond
+• Adding and taking away
+• Number lines to 10, 20, 30
+• Works offline, no sign-up

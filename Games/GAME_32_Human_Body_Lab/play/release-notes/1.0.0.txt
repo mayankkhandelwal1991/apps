@@ -1,0 +1,5 @@
+First release of Human Body Lab:
+• 30 check-ups + daily check-up
+• Organs and bones X-ray views
+• Spoken facts for 12 body parts
+• Works offline, no sign-up

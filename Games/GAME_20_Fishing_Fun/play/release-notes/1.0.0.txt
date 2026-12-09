@@ -1,0 +1,5 @@
+First release of Fishing Fun:
+• 30 levels + daily catch
+• Colours, patterns, sizes, counting
+• Animated pond and boat
+• Works offline, no sign-up

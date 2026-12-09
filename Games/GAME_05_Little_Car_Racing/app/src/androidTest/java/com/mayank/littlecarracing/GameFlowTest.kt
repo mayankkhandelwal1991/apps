@@ -6,6 +6,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.mayank.gamekit.Ads
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
@@ -25,8 +26,9 @@ class GameFlowTest {
 
     @Test fun countdownThenRaceToTheFinishAndUnlockRace2() {
         launchGame().use {
-            d.tap("menu_play"); d.tap("level_1"); d.tap("race_go")
-            d.wait("countdown"); d.pass(3_000); d.wait("steer_left")
+            d.tap("menu_play"); d.tap("level_1"); d.go()
+            d.step(700); d.wait("countdown"); d.step(3_000); d.wait("steer_left")
+            d.step(1_000); assertFalse("GO! must clear once the race is on", d.has("countdown"))
             d.driveToFinish()
             assertTrue(sp.getInt("stars_1", 0) >= 1)
             d.tap("result_next"); d.wait("race_go")
@@ -35,12 +37,13 @@ class GameFlowTest {
 
     @Test fun steeringButtonsChangeLanesWithinTheRoad() {
         launchGame().use {
-            d.tap("menu_play"); d.tap("level_1"); d.tap("race_go"); d.pass(3_000); d.wait("steer_left")
+            d.tap("menu_play"); d.tap("level_1"); d.go(); d.step(3_000); d.wait("steer_left")
             d.wait("lane_1")
-            d.tap("steer_right"); d.pass(100); d.wait("lane_2")
-            d.tap("steer_right"); d.pass(100); d.wait("lane_2")
-            d.tap("steer_left"); d.tap("steer_left"); d.pass(100); d.wait("lane_0")
-            d.tap("steer_left"); d.pass(100); d.wait("lane_0")
+            d.tap("steer_right"); d.step(100); d.wait("lane_2")
+            d.tap("steer_right"); d.step(100); d.wait("lane_2")
+            d.tap("steer_left"); d.tap("steer_left"); d.step(100); d.wait("lane_0")
+            d.tap("steer_left"); d.step(100); d.wait("lane_0")
+            rule.mainClock.autoAdvance = true
         }
     }
 
@@ -59,7 +62,7 @@ class GameFlowTest {
     @Test fun dailyRaceBackAndParentalGate() {
         val today = System.currentTimeMillis() / 86_400_000L
         launchGame().use {
-            d.tap("menu_daily"); d.tap("race_go"); d.pass(3_000)
+            d.tap("menu_daily"); d.go(); d.step(3_000)
             d.driveToFinish()
             assertTrue(sp.getInt("daily_$today", 0) >= 1)
             d.tap("result_levels"); d.wait("menu_play")

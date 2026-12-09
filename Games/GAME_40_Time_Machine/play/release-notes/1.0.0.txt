@@ -1,0 +1,5 @@
+First release of Time Machine:
+• 30 trips + daily trip
+• 16 moments in history
+• Time travel facts
+• Works offline, no sign-up

@@ -1,0 +1,5 @@
+First release of Clock Master:
+• 30 days + daily clock
+• O'clock to five-minute times
+• Drag the hands or use buttons
+• Works offline, no sign-up

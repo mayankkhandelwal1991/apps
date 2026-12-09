@@ -1,0 +1,5 @@
+First release of Color Echo:
+• 30 songs + daily song
+• 3 to 6 singing birds
+• Gentle: wrong notes just replay
+• Works offline, no sign-up

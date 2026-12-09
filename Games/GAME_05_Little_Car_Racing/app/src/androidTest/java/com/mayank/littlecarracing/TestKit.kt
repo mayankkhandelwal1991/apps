@@ -19,10 +19,16 @@ class Driver(private val rule: ComposeTestRule) {
     fun tap(tag: String) { wait(tag); rule.onAllNodesWithTag(tag)[0].performClick(); rule.waitForIdle() }
     fun pass(ms: Long) { rule.mainClock.advanceTimeBy(ms); rule.waitForIdle(); Thread.sleep(minOf(ms, 250)) }
 
-    /** Lets the race run (virtual clock) until the result panel shows. */
-    fun driveToFinish(maxS: Int = 120) {
+    /** Starts a race with the test clock held: a race asks for a frame every frame, so Compose is never idle and an
+     *  auto-advancing clock would run the whole race inside one waitForIdle. Use [step] to move time on. */
+    fun go() { rule.mainClock.autoAdvance = false; tap("race_go") }
+    fun step(ms: Long) { rule.mainClock.advanceTimeBy(ms); rule.waitForIdle(); Thread.sleep(minOf(ms / 4, 120)) }
+
+    /** Lets the race run (stepped clock) until the result panel shows, then gives the clock back. */
+    fun driveToFinish(maxS: Int = 150) {
         var s = 0
-        while (!has("result") && s < maxS * 2) { pass(500); s++ }
+        while (!has("result") && s < maxS * 2) { step(500); s++ }
+        rule.mainClock.autoAdvance = true
         wait("result")
     }
 }

@@ -35,10 +35,10 @@ whole developer account (which already holds 20 apps).
 4. 08 Bubble Pop Friends — **done: build ready, store kit, tests**
 5. 07 Animal Rescue Puzzle — **done: build ready, store kit, tests**
 6. 06 Magic Drawing Kids — **done: build ready, store kit, tests** (release launch check pending)
-7. 02 Happy Pet World — **done: build ready, store kit, unit tests** (device tests + screenshots pending: phone USB)
-8. 10 Tiny Chef World — **done: build ready, store kit, unit tests** (device tests + screenshots pending: phone USB)
-9. 05 Little Car Racing — **done: build ready, store kit, unit tests** (device tests + screenshots pending: phone USB)
-10. 09 Sweet Candy Sort — **done (conveyor belt): build ready, store kit, unit tests** (device tests + screenshots pending: phone USB)
+7. 02 Happy Pet World — **done: build ready, store kit, tests** (device tests pass on emulator)
+8. 10 Tiny Chef World — **done: build ready, store kit, tests** (device tests pass on emulator)
+9. 05 Little Car Racing — **done: store kit, tests** (device tests pass on emulator; the "GO!" fix came after the AAB, so rebuild it)
+10. 09 Sweet Candy Sort — **done (conveyor belt): build ready, store kit, tests** (device tests pass on emulator)
 
 ## Batch 2: 20 more games (requested 2026-12-08)
 Each one uses a mechanic none of the other games use; all have AdMob (shared IDs), child-directed, no login, offline.
@@ -64,6 +64,8 @@ Each one uses a mechanic none of the other games use; all have AdMob (shared IDs
 | 28 | Mini Golf Kids | drag to aim and putt, bouncy walls |
 | 29 | Rocket Lander | tap thrust to land gently on pads |
 | 30 | Word Builder | spell 3-4 letter words from picture clues |
+**Status (2026-12-09):** all 20 coded; unit tests, device tests (emulator, Pixel 4 Android 10) and store screenshots
+pass for every game (see each `docs/TESTING.md`). 15-30 have no upload keys, AABs or Play listings yet.
 Risk noted: many similar kids titles from one account can draw Play "repetitive content" scrutiny; each game gets its
 own look, music, listing and mechanic, and releases should be spaced out.
 
@@ -93,9 +95,11 @@ child-directed, no login, offline, original art drawn in code, original sounds. 
 | 49 | Weather Maker | weather | mix sun, cloud, cold and wind to make the weather asked |
 | 50 | GK Quiz Adventure | general knowledge | roll the dice on a board; answer picture questions to move |
 
-**Status (2026-12-09):** all 20 are coded with levels, sounds, launcher icons, Play art, store kits and docs. Unit tests
-and the instrumented-test compile pass for all 20. Device tests and screenshots on the emulator: in progress (see
-each game's `docs/TESTING.md` once run). No upload keys, AABs or Play listings yet for this batch.
+**Status (2026-12-09):** all 20 are coded with levels, sounds, launcher icons, Play art, store kits and docs. Unit tests,
+device tests (emulator, Pixel 4 Android 10) and store screenshots pass for all 20 (see each `docs/TESTING.md`). The device
+runs found real bugs that are now fixed: dragging arrows in 38 never worked; 42 hid the asked time behind a hint; wrong-answer
+notes faded after 0.4 s in 41-49; 50's question overlay merged the card for TalkBack. No upload keys, AABs or Play
+listings yet for this batch.
 
 ## Per-game checklist
 code + levels → unit tests → art (`scripts/art.py`) → sounds (`make_sounds.py`) → store kit (`scripts/store.py`)

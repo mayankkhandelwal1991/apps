@@ -37,7 +37,7 @@ class ScreenshotTest {
                 if (step == Step.ASK) break
             }
             val q = t.question!!; d.wait("q_${q.id}"); shot("4_question", 900)
-            d.tap("opt_${q.answer}"); t.answer(q.answer); d.wait("right"); shot("5_right", 200)
+            d.tapHeld("opt_${q.answer}"); t.answer(q.answer); shot("5_right", 200); d.release()
             d.gone("q_${q.id}"); if (!t.done) d.wait("ready", 15_000)
             repeat(2) { if (!t.done) d.turn(t) }; shot("6_progress", 600)
             while (!t.done) d.turn(t)

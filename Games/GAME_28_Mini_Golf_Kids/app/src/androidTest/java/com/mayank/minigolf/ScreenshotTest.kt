@@ -44,7 +44,7 @@ class ScreenshotTest {
                 d.tap("golf_back"); d.wait("level_22")
             }
             d.tap("level_7"); d.playHole(Levels.course(7))
-            d.wait("sunk"); d.wait("result")   // a "sunk" shot would only catch the result card; shot("5_result", 1200)
+            d.wait("sunk"); d.wait("result"); shot("5_result", 1200)   // a "sunk" shot would only catch the result card
         }
     }
 }

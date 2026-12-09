@@ -3,7 +3,7 @@ game,folder,package,status,updated,notes
 02,GAME_02_Happy_Pet_World,com.mayank.happypetworld,Build Ready,2026-12-08,Pet care (puppy/kitten/bunny), shop, daily gift; on-phone tests written but not run yet (phone USB)
 03,GAME_03_Fruit_Match_Mania,com.mayank.fruitmatchmania,Build Ready,2026-12-08,60 match-3 levels (bot-calibrated) + daily; striped and rainbow fruits
 04,GAME_04_Brainy_Kids_Academy,com.mayank.brainykidsacademy,Build Ready,2026-12-08,5 lessons x 3 levels + memory + daily quiz; owl mascot
-05,GAME_05_Little_Car_Racing,com.mayank.littlecarracing,Build Ready,2026-12-08,3-lane racer, 30 races + daily, garage of 5 cars; on-phone tests written but not run yet (phone USB)
+05,GAME_05_Little_Car_Racing,com.mayank.littlecarracing,Build Ready,2026-12-08,3-lane racer, 30 races + daily, garage of 5 cars; device tests pass on emulator; 6 store screenshots
 06,GAME_06_Magic_Drawing_Kids,com.mayank.magicdrawingkids,Build Ready,2026-12-08,Colouring book (16 pages, magic fills) + magic doodle (5 brushes); release launch on phone still to check
 07,GAME_07_Animal_Rescue_Puzzle,com.mayank.animalrescuepuzzle,Build Ready,2026-12-08,60 rotate-the-path puzzles + daily rescue; six baby animals
 08,GAME_08_Bubble_Pop_Friends,com.mayank.bubblepopfriends,Build Ready,2026-12-08,60 bubble-shooter levels (bot-calibrated) + daily; chicks to free; aim guide
@@ -13,19 +13,39 @@ game,folder,package,status,updated,notes
 12,GAME_12_Baby_Piano_Music,com.mayank.babypianomusic,Build Ready,2026-12-08,Piano/xylophone/bells with singing animals, 10 follow-the-lights songs + song of the day
 13,GAME_13_ABC_Tracing,com.mayank.abctracing,Build Ready,2026-12-08,Trace A-Z, a-z, 0-9 in stroke order; pictures + spoken words; letter of the day
 14,GAME_14_Dot_to_Dot_Pictures,com.mayank.dottodotpictures,Build Ready,2026-12-08,Join 1-20 / A-T dots, 30 pictures that fill and come alive, counts aloud; picture of the day
-15,GAME_15_Hidden_Objects_Fun,com.mayank.hiddenobjectsfun,Planned,2026-12-08,Batch 2
-16,GAME_16_Spot_the_Difference,com.mayank.spotthedifference,Planned,2026-12-08,Batch 2
-17,GAME_17_Maze_Explorer,com.mayank.mazeexplorer,Planned,2026-12-08,Batch 2
-18,GAME_18_Dress_Up_Friends,com.mayank.dressupfriends,Planned,2026-12-08,Batch 2
-19,GAME_19_Little_Garden,com.mayank.littlegarden,Planned,2026-12-08,Batch 2
-20,GAME_20_Fishing_Fun,com.mayank.fishingfun,Planned,2026-12-08,Batch 2
-21,GAME_21_Mole_Pop,com.mayank.molepop,Planned,2026-12-08,Batch 2
-22,GAME_22_Tower_Stack,com.mayank.towerstack,Planned,2026-12-08,Batch 2
-23,GAME_23_Sky_Hop,com.mayank.skyhop,Planned,2026-12-08,Batch 2
-24,GAME_24_Slide_Puzzle,com.mayank.slidepuzzle,Planned,2026-12-08,Batch 2
-25,GAME_25_Simon_Colors,com.mayank.simoncolors,Planned,2026-12-08,Batch 2
-26,GAME_26_Animal_Doctor,com.mayank.animaldoctor,Planned,2026-12-08,Batch 2
-27,GAME_27_Shape_Builder,com.mayank.shapebuilder,Planned,2026-12-08,Batch 2
-28,GAME_28_Mini_Golf_Kids,com.mayank.minigolfkids,Planned,2026-12-08,Batch 2
-29,GAME_29_Rocket_Lander,com.mayank.rocketlander,Planned,2026-12-08,Batch 2
-30,GAME_30_Word_Builder,com.mayank.wordbuilder,Planned,2026-12-08,Batch 2
+15,GAME_15_Hidden_Objects_Fun,com.mayank.hiddenobjectsfun,Emulator-tested,2026-12-09,Batch 2; 6 store screenshots; no upload key / AAB yet
+16,GAME_16_Spot_the_Difference,com.mayank.spotthedifference,Emulator-tested,2026-12-09,Batch 2; 6 store screenshots; no upload key / AAB yet
+17,GAME_17_Maze_Explorer,com.mayank.mazeexplorer,Emulator-tested,2026-12-09,Batch 2; 6 store screenshots; no upload key / AAB yet
+18,GAME_18_Dress_Up_Friends,com.mayank.dressupfriends,Emulator-tested,2026-12-09,Batch 2; 7 store screenshots; no upload key / AAB yet
+19,GAME_19_Little_Garden,com.mayank.littlegarden,Emulator-tested,2026-12-09,Batch 2; 6 store screenshots; no upload key / AAB yet
+20,GAME_20_Fishing_Fun,com.mayank.fishingfun,Emulator-tested,2026-12-09,Batch 2; 7 store screenshots; no upload key / AAB yet
+21,GAME_21_Mole_Pop,com.mayank.molepop,Emulator-tested,2026-12-09,Batch 2; 4 store screenshots; no upload key / AAB yet
+22,GAME_22_Tower_Stack,com.mayank.towerstack,Emulator-tested,2026-12-09,Batch 2; 7 store screenshots; no upload key / AAB yet
+23,GAME_23_Sky_Hop,com.mayank.skyhop,Emulator-tested,2026-12-09,Batch 2; 7 store screenshots; no upload key / AAB yet
+24,GAME_24_Slide_Puzzle,com.mayank.slidepuzzle,Emulator-tested,2026-12-09,Batch 2; 7 store screenshots; no upload key / AAB yet
+25,GAME_25_Color_Echo,com.mayank.colorecho,Emulator-tested,2026-12-09,Batch 2; 6 store screenshots; no upload key / AAB yet
+26,GAME_26_Animal_Doctor,com.mayank.animaldoctor,Emulator-tested,2026-12-09,Batch 2; 6 store screenshots; no upload key / AAB yet
+27,GAME_27_Shape_Builder,com.mayank.shapebuilder,Emulator-tested,2026-12-09,Batch 2; 6 store screenshots; no upload key / AAB yet
+28,GAME_28_Mini_Golf_Kids,com.mayank.minigolf,Emulator-tested,2026-12-09,Batch 2; 6 store screenshots; no upload key / AAB yet
+29,GAME_29_Rocket_Lander,com.mayank.rocketlander,Emulator-tested,2026-12-09,Batch 2; 7 store screenshots; no upload key / AAB yet
+30,GAME_30_Word_Builder,com.mayank.wordbuilder,Emulator-tested,2026-12-09,Batch 2; 6 store screenshots; no upload key / AAB yet
+31,GAME_31_Solar_System_Explorer,com.mayank.solarsystemexplorer,Emulator-tested,2026-12-09,Batch 3; 6 store screenshots; no upload key / AAB yet
+32,GAME_32_Human_Body_Lab,com.mayank.humanbodylab,Emulator-tested,2026-12-09,Batch 3; 6 store screenshots; no upload key / AAB yet
+33,GAME_33_Animal_Homes,com.mayank.animalhomes,Emulator-tested,2026-12-09,Batch 3; 6 store screenshots; no upload key / AAB yet
+34,GAME_34_World_Map_Explorer,com.mayank.worldmapexplorer,Emulator-tested,2026-12-09,Batch 3; 5 store screenshots; no upload key / AAB yet
+35,GAME_35_Dino_Dig,com.mayank.dinodig,Emulator-tested,2026-12-09,Batch 3; 6 store screenshots; no upload key / AAB yet
+36,GAME_36_Sink_or_Float_Lab,com.mayank.sinkorfloat,Emulator-tested,2026-12-09,Batch 3; 6 store screenshots; no upload key / AAB yet
+37,GAME_37_Circuit_Builder,com.mayank.circuitbuilder,Emulator-tested,2026-12-09,Batch 3; 6 store screenshots; no upload key / AAB yet
+38,GAME_38_Food_Chain,com.mayank.foodchain,Emulator-tested,2026-12-09,Batch 3; 6 store screenshots; no upload key / AAB yet
+39,GAME_39_Water_Cycle_Story,com.mayank.watercycle,Emulator-tested,2026-12-09,Batch 3; 6 store screenshots; no upload key / AAB yet
+40,GAME_40_Time_Machine,com.mayank.timemachine,Emulator-tested,2026-12-09,Batch 3; 4 store screenshots; no upload key / AAB yet
+41,GAME_41_Monument_Builder,com.mayank.monumentbuilder,Emulator-tested,2026-12-09,Batch 3; 5 store screenshots; no upload key / AAB yet
+42,GAME_42_Clock_Master,com.mayank.clockmaster,Emulator-tested,2026-12-09,Batch 3; 5 store screenshots; no upload key / AAB yet
+43,GAME_43_Coin_Shop,com.mayank.coinshop,Emulator-tested,2026-12-09,Batch 3; 6 store screenshots; no upload key / AAB yet
+44,GAME_44_Number_Line_Frog,com.mayank.numberfrog,Emulator-tested,2026-12-09,Batch 3; 6 store screenshots; no upload key / AAB yet
+45,GAME_45_Fraction_Pizza,com.mayank.fractionpizza,Emulator-tested,2026-12-09,Batch 3; 6 store screenshots; no upload key / AAB yet
+46,GAME_46_Balance_Scale,com.mayank.balancescale,Emulator-tested,2026-12-09,Batch 3; 7 store screenshots; no upload key / AAB yet
+47,GAME_47_Recycle_Hero,com.mayank.recyclehero,Emulator-tested,2026-12-09,Batch 3; 6 store screenshots; no upload key / AAB yet
+48,GAME_48_Healthy_Plate,com.mayank.healthyplate,Emulator-tested,2026-12-09,Batch 3; 7 store screenshots; no upload key / AAB yet
+49,GAME_49_Weather_Maker,com.mayank.weathermaker,Emulator-tested,2026-12-09,Batch 3; 7 store screenshots; no upload key / AAB yet
+50,GAME_50_GK_Quiz_Adventure,com.mayank.gkquiz,Emulator-tested,2026-12-09,Batch 3; 7 store screenshots; no upload key / AAB yet

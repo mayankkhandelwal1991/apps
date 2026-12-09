@@ -36,7 +36,7 @@ class ScreenshotTest {
                 shot("3_patient_$n", 600); d.tap("doc_back"); d.wait("level_22")
             }
             d.tap("level_3"); val v = Visit(Levels.level(3)); d.treat(v)
-            d.wait("all_better"); d.wait("result")   // an "all better" shot would only catch the result card; shot("5_result", 1200)
+            d.wait("all_better"); d.wait("result"); shot("5_result", 1200)   // an "all better" shot would only catch the result card
         }
     }
 }

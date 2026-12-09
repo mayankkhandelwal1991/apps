@@ -157,7 +157,8 @@ private fun Play(n: Int, onLevels: () -> Unit, onGo: (Int) -> Unit) {
     var dragFrom by remember { mutableStateOf<Being?>(null) }
     var dragTo by remember { mutableStateOf<Offset?>(null) }
     var note by remember { mutableStateOf<String?>(null) }
-    var bad by remember { mutableStateOf<Being?>(null) }
+    var bad by remember { mutableStateOf<Being?>(null) }           // the card that shakes
+    var oops by remember { mutableStateOf(false) }                 // the wrong-arrow note stays pink until the next arrow
     var munch by remember { mutableStateOf<Being?>(null) }
     var panel by remember { mutableStateOf(false) }
     val shake = remember { Animatable(0f) }
@@ -175,13 +176,13 @@ private fun Play(n: Int, onLevels: () -> Unit, onGo: (Int) -> Unit) {
         when (chain.link(from, to)) {
             Link.IGNORED -> { if (from != chain.end) { note = "Start your arrow from the ${chain.end.title.lowercase()}."; kit.sound.play("tap") } }
             Link.WRONG -> {
-                kit.sound.play("error"); kit.sound.buzz(25); bad = to
+                kit.sound.play("error"); kit.sound.buzz(25); bad = to; oops = true
                 note = if (from == Being.SUN) "The ${to.title} can't make food from sunlight." else "The ${to.title} does not eat the ${from.title}."
                 speaker.say(note!!)
                 scope.launch { shake.snapTo(0f); shake.animateTo(0f, keyframes { durationMillis = 400; -12f at 60; 12f at 140; -8f at 220; 6f at 300 }); bad = null }
             }
             Link.RIGHT, Link.DONE -> {
-                kit.sound.play("munch"); kit.sound.play("star"); munch = to; note = "${to.emoji} ${to.eats}"
+                kit.sound.play("munch"); kit.sound.play("star"); munch = to; oops = false; note = "${to.emoji} ${to.eats}"
                 speaker.say("Yes! The ${to.title}. ${to.eats}")
                 scope.launch { chomp.snapTo(.6f); chomp.animateTo(1f, spring(Spring.DampingRatioHighBouncy, Spring.StiffnessLow)); munch = null }
                 if (chain.done) {
@@ -207,25 +208,29 @@ private fun Play(n: Int, onLevels: () -> Unit, onGo: (Int) -> Unit) {
             }
             @Suppress("UNUSED_EXPRESSION") tick
             Box(Modifier.fillMaxWidth().padding(horizontal = 14.dp).heightIn(min = 60.dp).shadow(6.dp, RoundedCornerShape(20.dp)).clip(RoundedCornerShape(20.dp))
-                .background(if (bad != null) Color(0xFFFFEBEE) else Color.White).padding(10.dp), contentAlignment = Alignment.Center) {
+                .background(if (oops) Color(0xFFFFEBEE) else Color.White).padding(10.dp), contentAlignment = Alignment.Center) {
                 val text = note ?: if (chain.end == Being.SUN) "Draw an arrow from the Sun ☀️ to the plant that uses its light." else "Draw an arrow from the ${chain.end.title} ${chain.end.emoji} to what eats it."
-                Text(text, style = Kid.copy(fontSize = 16.sp, color = Ink), textAlign = TextAlign.Center, modifier = Modifier.testTag(if (chain.done) "chain_done" else if (bad != null) "wrong" else "note"))
+                Text(text, style = Kid.copy(fontSize = 16.sp, color = Ink), textAlign = TextAlign.Center, modifier = Modifier.testTag(if (chain.done) "chain_done" else if (oops) "wrong" else "note"))
             }
-            BoxWithConstraints(Modifier.weight(1f).fillMaxWidth().padding(12.dp).shadow(10.dp, RoundedCornerShape(22.dp)).clip(RoundedCornerShape(22.dp))) {
+            BoxWithConstraints(Modifier.weight(1f).fillMaxWidth().padding(12.dp).shadow(10.dp, RoundedCornerShape(22.dp)).clip(RoundedCornerShape(22.dp))
+                // drags are read here, on the parent: the cards sit on top of the scene, so a drag that starts on a card
+                // would never reach the scene canvas. A drag past touch slop cancels the card's tap.
+                .pointerInput(Unit) {
+                    val cardR = CARD_DP * density * .6f
+                    fun at(o: Offset) = lv.cards.firstOrNull { hypot(it.x * size.width - o.x, it.y * size.height - o.y) < cardR }
+                    detectDragGestures(
+                        onDragStart = { o -> dragFrom = at(o)?.being; dragTo = o },
+                        onDrag = { ch, _ -> dragTo = ch.position },
+                        onDragEnd = { val f = dragFrom; val to = dragTo?.let { at(it) }?.being; dragFrom = null; dragTo = null; if (f != null && to != null && to != f) link(f, to) },
+                        onDragCancel = { dragFrom = null; dragTo = null },
+                    )
+                }) {
                 val dens = LocalDensity.current.density
                 val w = constraints.maxWidth.toFloat(); val hh = constraints.maxHeight.toFloat()
                 val cardPx = CARD_DP * dens
                 fun pos(c: Card) = Offset(c.x * w, c.y * hh)
-                fun cardAt(o: Offset) = lv.cards.firstOrNull { hypot(pos(it).x - o.x, pos(it).y - o.y) < cardPx * .6f }
                 @Suppress("UNUSED_EXPRESSION") tick
-                Canvas(Modifier.fillMaxSize().testTag("scene").pointerInput(Unit) {
-                    detectDragGestures(
-                        onDragStart = { o -> dragFrom = cardAt(o)?.being; dragTo = o },
-                        onDrag = { ch, _ -> dragTo = ch.position },
-                        onDragEnd = { val f = dragFrom; val to = dragTo?.let { cardAt(it) }?.being; dragFrom = null; dragTo = null; if (f != null && to != null && to != f) link(f, to) },
-                        onDragCancel = { dragFrom = null; dragTo = null },
-                    )
-                }) {
+                Canvas(Modifier.fillMaxSize().testTag("scene")) {
                     habitat(h, t)
                     val byBeing = lv.cards.associateBy { it.being }
                     for (i in 1 until chain.linked) {

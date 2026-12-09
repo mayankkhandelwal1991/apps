@@ -32,7 +32,7 @@ class ScreenshotTest {
             d.tap("menu_play"); d.wait("level_22"); shot("2_levels")
             d.tap("level_9"); val tl = Timeline(Levels.level(9)); d.wait("placed_1")
             d.placeRight(tl); d.placeRight(tl); shot("3_timeline", 800)
-            val m = tl.current!!; d.tap("gap_${tl.rightGap()}"); tl.place(tl.rightGap()); d.wait("fact"); shot("4_travel", 1400)
+            val m = tl.current!!; d.tap("gap_${tl.rightGap()}"); tl.place(tl.rightGap()); d.wait("fact")   // (a shot here caught the yellow travel flash)
             d.wait("now_${tl.current!!.name}", 15_000)
             d.placeAll(tl); d.wait("result", 30_000); shot("5_result", 1500)
             check(m != tl.current)

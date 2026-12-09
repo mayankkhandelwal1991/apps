@@ -24,7 +24,7 @@ class Driver(private val rule: ComposeTestRule) {
     /** Flies to [h] with the map, then drops the animal; mirrors it on [shadow]. */
     fun deliver(shadow: Trip, h: Home = shadow.animal!!.home, byBalloon: Boolean = false) {
         val a = shadow.animal!!
-        wait("ask_${a.name}")
+        rule.waitUntil(20_000) { has("ask_${a.name}") || has("wrong") }     // after a wrong home the hint line explains instead of asking
         tap("map_${h.name}"); wait("over_${h.name}")
         tap(if (byBalloon) "balloon" else "drop")
         val r = shadow.drop(h)

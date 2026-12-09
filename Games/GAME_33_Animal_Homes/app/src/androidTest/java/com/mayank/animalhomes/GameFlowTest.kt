@@ -40,7 +40,7 @@ class GameFlowTest {
             d.tap("menu_play"); d.tap("level_1"); d.wait("over_OCEAN")
             d.swipeWorld(); d.wait("over_DESERT")
             val a = t.animal!!; val wrong = t.level.homes.first { it != a.home }
-            d.deliver(t, wrong); assertTrue(d.has("ask_${a.name}")); assertTrue(d.has("delivered_0"))
+            d.deliver(t, wrong); assertTrue(d.has("wrong")); assertTrue(d.has("delivered_0")); assertTrue(t.animal == a)
             while (!t.done) d.deliver(t)
             d.wait("result"); assertEquals(2, sp.getInt("stars_1", 0))
         }

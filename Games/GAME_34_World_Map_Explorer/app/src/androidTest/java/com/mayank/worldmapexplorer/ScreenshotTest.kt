@@ -34,7 +34,7 @@ class ScreenshotTest {
             d.answer(a); d.answer(a)
             val q = a.question!!.answer; d.tapMap(q.pin.first, q.pin.second); a.tap(q.pin.first, q.pin.second); d.wait("right_${q.name}"); shot("4_stamp_and_fact", 700)
             d.tap("map_back"); d.wait("level_22")
-            d.tap("level_17"); val b = Trip(Levels.level(17)); d.wait("q_0"); shot("5_landmark_or_animal", 800)
+            d.tap("level_17"); val b = Trip(Levels.level(17)); d.wait("q_0")   // (a shot here repeated the first question screen)
             repeat(Levels.ROUNDS) { d.answer(b) }
             d.wait("result"); shot("6_result", 1500)
         }

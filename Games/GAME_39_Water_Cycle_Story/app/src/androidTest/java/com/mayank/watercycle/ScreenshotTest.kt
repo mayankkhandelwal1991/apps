@@ -35,7 +35,7 @@ class ScreenshotTest {
             while (c.stage != Stage.PRECIPITATION) d.step(c)
             d.step(c); shot("4_rain", 900)
             while (c.stage != Stage.COLLECTION) d.step(c)
-            Thread.sleep(1200); shot("5_flow", 200)
+            Thread.sleep(1200)   // (a shot here matched the quiz shot)
             c.collected(); d.wait("quiz", 15_000); shot("6_quiz", 600)
             val q = c.question!!; d.tap("choice_${q.stage.name}"); c.answer(q.stage)
             while (!c.done) d.cycle(c)

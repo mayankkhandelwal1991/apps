@@ -3,7 +3,7 @@ game,admob_sdk,child_directed,admob_app_created,real_ids_file,banner,interstitia
 02,play-services-ads 25.5.0,Yes (TFCD + max G; AD_ID removed),Yes (shared app),Yes (shared ~/keystores/games),Menu only,After level (every 3rd; 2 min gap),Not used
 03,play-services-ads 25.5.0,Yes (TFCD + max G; AD_ID removed),Yes (shared app),Yes (shared ~/keystores/games),Menu + level map,After level (every 3rd; 2 min gap),Optional +5 moves when out of moves
 04,play-services-ads 25.5.0,Yes (TFCD + max G; AD_ID removed),Yes (shared app),Yes (shared ~/keystores/games),Menu + lesson list,After lesson (every 3rd; 2 min gap),Not used
-05,play-services-ads 25.5.0,Yes (TFCD + max G; AD_ID removed),Yes (shared app),Yes (shared ~/keystores/games),Menu + race list,After level (every 3rd; 2 min gap),Not used
+05,play-services-ads 25.5.0,Yes (TFCD + max G; AD_ID removed),Yes (shared app),Yes (shared ~/keystores/games),Main menu; level select,After level (every 3rd; 2 min gap),Not used
 06,play-services-ads 25.5.0,Yes (TFCD + max G; AD_ID removed),Yes (shared app),Yes (shared ~/keystores/games),Studio + book screens,After level (every 3rd; 2 min gap),Not used
 07,play-services-ads 25.5.0,Yes (TFCD + max G; AD_ID removed),Yes (shared app),Yes (shared ~/keystores/games),Menu + level map,After level (every 3rd; 2 min gap),Not used
 08,play-services-ads 25.5.0,Yes (TFCD + max G; AD_ID removed),Yes (shared app),Yes (shared ~/keystores/games),Menu + level map,After level (every 3rd; 2 min gap),Optional +5 bubbles when out of shots
@@ -13,19 +13,39 @@ game,admob_sdk,child_directed,admob_app_created,real_ids_file,banner,interstitia
 12,play-services-ads 25.5.0,Yes (TFCD + max G; AD_ID removed),Yes (shared app),Yes (shared ~/keystores/games),Home + song book,After level (every 3rd; 2 min gap),Not used
 13,play-services-ads 25.5.0,Yes (TFCD + max G; AD_ID removed),Yes (shared app),Yes (shared ~/keystores/games),Picker,After level (every 3rd; 2 min gap),Not used
 14,play-services-ads 25.5.0,Yes (TFCD + max G; AD_ID removed),Yes (shared app),Yes (shared ~/keystores/games),Level list,After level (every 3rd; 2 min gap),Not used
-15,play-services-ads 25.5.0,Yes (TFCD + max G; AD_ID removed),Yes (shared app),Yes (shared ~/keystores/games),Planned,After level (every 3rd; 2 min gap),Planned
-16,play-services-ads 25.5.0,Yes (TFCD + max G; AD_ID removed),Yes (shared app),Yes (shared ~/keystores/games),Planned,After level (every 3rd; 2 min gap),Planned
-17,play-services-ads 25.5.0,Yes (TFCD + max G; AD_ID removed),Yes (shared app),Yes (shared ~/keystores/games),Planned,After level (every 3rd; 2 min gap),Planned
-18,play-services-ads 25.5.0,Yes (TFCD + max G; AD_ID removed),Yes (shared app),Yes (shared ~/keystores/games),Planned,After level (every 3rd; 2 min gap),Planned
-19,play-services-ads 25.5.0,Yes (TFCD + max G; AD_ID removed),Yes (shared app),Yes (shared ~/keystores/games),Planned,After level (every 3rd; 2 min gap),Planned
-20,play-services-ads 25.5.0,Yes (TFCD + max G; AD_ID removed),Yes (shared app),Yes (shared ~/keystores/games),Planned,After level (every 3rd; 2 min gap),Planned
-21,play-services-ads 25.5.0,Yes (TFCD + max G; AD_ID removed),Yes (shared app),Yes (shared ~/keystores/games),Planned,After level (every 3rd; 2 min gap),Planned
-22,play-services-ads 25.5.0,Yes (TFCD + max G; AD_ID removed),Yes (shared app),Yes (shared ~/keystores/games),Planned,After level (every 3rd; 2 min gap),Planned
-23,play-services-ads 25.5.0,Yes (TFCD + max G; AD_ID removed),Yes (shared app),Yes (shared ~/keystores/games),Planned,After level (every 3rd; 2 min gap),Planned
-24,play-services-ads 25.5.0,Yes (TFCD + max G; AD_ID removed),Yes (shared app),Yes (shared ~/keystores/games),Planned,After level (every 3rd; 2 min gap),Planned
-25,play-services-ads 25.5.0,Yes (TFCD + max G; AD_ID removed),Yes (shared app),Yes (shared ~/keystores/games),Planned,After level (every 3rd; 2 min gap),Planned
-26,play-services-ads 25.5.0,Yes (TFCD + max G; AD_ID removed),Yes (shared app),Yes (shared ~/keystores/games),Planned,After level (every 3rd; 2 min gap),Planned
-27,play-services-ads 25.5.0,Yes (TFCD + max G; AD_ID removed),Yes (shared app),Yes (shared ~/keystores/games),Planned,After level (every 3rd; 2 min gap),Planned
-28,play-services-ads 25.5.0,Yes (TFCD + max G; AD_ID removed),Yes (shared app),Yes (shared ~/keystores/games),Planned,After level (every 3rd; 2 min gap),Planned
-29,play-services-ads 25.5.0,Yes (TFCD + max G; AD_ID removed),Yes (shared app),Yes (shared ~/keystores/games),Planned,After level (every 3rd; 2 min gap),Planned
-30,play-services-ads 25.5.0,Yes (TFCD + max G; AD_ID removed),Yes (shared app),Yes (shared ~/keystores/games),Planned,After level (every 3rd; 2 min gap),Planned
+15,play-services-ads 25.5.0,Yes (TFCD + max G; AD_ID removed),Yes (shared app),Yes (shared ~/keystores/games),Main menu; level select,After level (every 3rd; 2 min gap),Not used
+16,play-services-ads 25.5.0,Yes (TFCD + max G; AD_ID removed),Yes (shared app),Yes (shared ~/keystores/games),Main menu; level select,After level (every 3rd; 2 min gap),Not used
+17,play-services-ads 25.5.0,Yes (TFCD + max G; AD_ID removed),Yes (shared app),Yes (shared ~/keystores/games),Main menu; level select,After level (every 3rd; 2 min gap),Not used
+18,play-services-ads 25.5.0,Yes (TFCD + max G; AD_ID removed),Yes (shared app),Yes (shared ~/keystores/games),Main menu; level select,After level (every 3rd; 2 min gap),Not used
+19,play-services-ads 25.5.0,Yes (TFCD + max G; AD_ID removed),Yes (shared app),Yes (shared ~/keystores/games),Main menu; level select,After level (every 3rd; 2 min gap),Not used
+20,play-services-ads 25.5.0,Yes (TFCD + max G; AD_ID removed),Yes (shared app),Yes (shared ~/keystores/games),Main menu; level select,After level (every 3rd; 2 min gap),Not used
+21,play-services-ads 25.5.0,Yes (TFCD + max G; AD_ID removed),Yes (shared app),Yes (shared ~/keystores/games),Main menu; level select,After level (every 3rd; 2 min gap),Not used
+22,play-services-ads 25.5.0,Yes (TFCD + max G; AD_ID removed),Yes (shared app),Yes (shared ~/keystores/games),Main menu; level select,After level (every 3rd; 2 min gap),Not used
+23,play-services-ads 25.5.0,Yes (TFCD + max G; AD_ID removed),Yes (shared app),Yes (shared ~/keystores/games),Main menu; level select,After level (every 3rd; 2 min gap),Not used
+24,play-services-ads 25.5.0,Yes (TFCD + max G; AD_ID removed),Yes (shared app),Yes (shared ~/keystores/games),Main menu; level select,After level (every 3rd; 2 min gap),Not used
+25,play-services-ads 25.5.0,Yes (TFCD + max G; AD_ID removed),Yes (shared app),Yes (shared ~/keystores/games),Main menu; level select,After level (every 3rd; 2 min gap),Not used
+26,play-services-ads 25.5.0,Yes (TFCD + max G; AD_ID removed),Yes (shared app),Yes (shared ~/keystores/games),Main menu; level select,After level (every 3rd; 2 min gap),Not used
+27,play-services-ads 25.5.0,Yes (TFCD + max G; AD_ID removed),Yes (shared app),Yes (shared ~/keystores/games),Main menu; level select,After level (every 3rd; 2 min gap),Not used
+28,play-services-ads 25.5.0,Yes (TFCD + max G; AD_ID removed),Yes (shared app),Yes (shared ~/keystores/games),Main menu; level select,After level (every 3rd; 2 min gap),Not used
+29,play-services-ads 25.5.0,Yes (TFCD + max G; AD_ID removed),Yes (shared app),Yes (shared ~/keystores/games),Main menu; level select,After level (every 3rd; 2 min gap),Not used
+30,play-services-ads 25.5.0,Yes (TFCD + max G; AD_ID removed),Yes (shared app),Yes (shared ~/keystores/games),Main menu; level select,After level (every 3rd; 2 min gap),Not used
+31,play-services-ads 25.5.0,Yes (TFCD + max G; AD_ID removed),Yes (shared app),Yes (shared ~/keystores/games),Planned,After level (every 3rd; 2 min gap),Planned
+32,play-services-ads 25.5.0,Yes (TFCD + max G; AD_ID removed),Yes (shared app),Yes (shared ~/keystores/games),Planned,After level (every 3rd; 2 min gap),Planned
+33,play-services-ads 25.5.0,Yes (TFCD + max G; AD_ID removed),Yes (shared app),Yes (shared ~/keystores/games),Planned,After level (every 3rd; 2 min gap),Planned
+34,play-services-ads 25.5.0,Yes (TFCD + max G; AD_ID removed),Yes (shared app),Yes (shared ~/keystores/games),Planned,After level (every 3rd; 2 min gap),Planned
+35,play-services-ads 25.5.0,Yes (TFCD + max G; AD_ID removed),Yes (shared app),Yes (shared ~/keystores/games),Planned,After level (every 3rd; 2 min gap),Planned
+36,play-services-ads 25.5.0,Yes (TFCD + max G; AD_ID removed),Yes (shared app),Yes (shared ~/keystores/games),Planned,After level (every 3rd; 2 min gap),Planned
+37,play-services-ads 25.5.0,Yes (TFCD + max G; AD_ID removed),Yes (shared app),Yes (shared ~/keystores/games),Planned,After level (every 3rd; 2 min gap),Planned
+38,play-services-ads 25.5.0,Yes (TFCD + max G; AD_ID removed),Yes (shared app),Yes (shared ~/keystores/games),Planned,After level (every 3rd; 2 min gap),Planned
+39,play-services-ads 25.5.0,Yes (TFCD + max G; AD_ID removed),Yes (shared app),Yes (shared ~/keystores/games),Planned,After level (every 3rd; 2 min gap),Planned
+40,play-services-ads 25.5.0,Yes (TFCD + max G; AD_ID removed),Yes (shared app),Yes (shared ~/keystores/games),Planned,After level (every 3rd; 2 min gap),Planned
+41,play-services-ads 25.5.0,Yes (TFCD + max G; AD_ID removed),Yes (shared app),Yes (shared ~/keystores/games),Planned,After level (every 3rd; 2 min gap),Planned
+42,play-services-ads 25.5.0,Yes (TFCD + max G; AD_ID removed),Yes (shared app),Yes (shared ~/keystores/games),Planned,After level (every 3rd; 2 min gap),Planned
+43,play-services-ads 25.5.0,Yes (TFCD + max G; AD_ID removed),Yes (shared app),Yes (shared ~/keystores/games),Planned,After level (every 3rd; 2 min gap),Planned
+44,play-services-ads 25.5.0,Yes (TFCD + max G; AD_ID removed),Yes (shared app),Yes (shared ~/keystores/games),Planned,After level (every 3rd; 2 min gap),Planned
+45,play-services-ads 25.5.0,Yes (TFCD + max G; AD_ID removed),Yes (shared app),Yes (shared ~/keystores/games),Planned,After level (every 3rd; 2 min gap),Planned
+46,play-services-ads 25.5.0,Yes (TFCD + max G; AD_ID removed),Yes (shared app),Yes (shared ~/keystores/games),Planned,After level (every 3rd; 2 min gap),Planned
+47,play-services-ads 25.5.0,Yes (TFCD + max G; AD_ID removed),Yes (shared app),Yes (shared ~/keystores/games),Planned,After level (every 3rd; 2 min gap),Planned
+48,play-services-ads 25.5.0,Yes (TFCD + max G; AD_ID removed),Yes (shared app),Yes (shared ~/keystores/games),Planned,After level (every 3rd; 2 min gap),Planned
+49,play-services-ads 25.5.0,Yes (TFCD + max G; AD_ID removed),Yes (shared app),Yes (shared ~/keystores/games),Planned,After level (every 3rd; 2 min gap),Planned
+50,play-services-ads 25.5.0,Yes (TFCD + max G; AD_ID removed),Yes (shared app),Yes (shared ~/keystores/games),Planned,After level (every 3rd; 2 min gap),Planned

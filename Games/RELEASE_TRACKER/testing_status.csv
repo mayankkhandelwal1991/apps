@@ -3,7 +3,7 @@ game,unit_tests,device_tests,device,release_build,report
 02,Pass (8),Pass (6 flow + screenshot run),OPPO CPH1859 Android 9 (5 of 6); Emulator Pixel 4 Android 10 (all),Pass (lint 0 errors; AAB 7.1 MB),GAME_02_Happy_Pet_World/docs/TESTING.md
 03,Pass (8),Pass (5 flow + screenshot run),OPPO CPH1859 Android 9,Pass (lint 0 errors; AAB 7.1 MB),GAME_03_Fruit_Match_Mania/docs/TESTING.md
 04,Pass (6),Pass (6 flow + screenshot run),OPPO CPH1859 Android 9,Pass (lint 0 errors; AAB 7.2 MB),GAME_04_Brainy_Kids_Academy/docs/TESTING.md
-05,Pass (7),Pass (4 flow + screenshot run),Emulator Pixel 4 Android 10,Pass (lint 0 errors; AAB 7.1 MB),GAME_05_Little_Car_Racing/docs/TESTING.md
+05,Pass (7),Pass (4 flow + screenshot run),Emulator Pixel 4 Android 10,Pass (lint 0 errors; AAB 7.2 MB),GAME_05_Little_Car_Racing/docs/TESTING.md
 06,Pass (6),Pass (5 flow + screenshot run),OPPO CPH1859 Android 9,Pass (lint 0 errors; AAB 7.1 MB),GAME_06_Magic_Drawing_Kids/docs/TESTING.md
 07,Pass (6),Pass (5 flow + screenshot run),OPPO CPH1859 Android 9,Pass (lint 0 errors; AAB 7.0 MB),GAME_07_Animal_Rescue_Puzzle/docs/TESTING.md
 08,Pass (8),Pass (5 flow + screenshot run),OPPO CPH1859 Android 9,Pass (lint 0 errors; AAB 7.1 MB),GAME_08_Bubble_Pop_Friends/docs/TESTING.md
@@ -13,22 +13,22 @@ game,unit_tests,device_tests,device,release_build,report
 12,Pass (4),Pass (4 flow + screenshot run),Emulator Pixel 4 Android 10,Pass (lint 0 errors; AAB 7.5 MB),GAME_12_Baby_Piano_Music/docs/TESTING.md
 13,Pass (6),Pass (4 flow + screenshot run),Emulator Pixel 4 Android 10,Pass (lint 0 errors; AAB 6.8 MB),GAME_13_ABC_Tracing/docs/TESTING.md
 14,Pass (5),Pass (4 flow + screenshot run),Emulator Pixel 4 Android 10,Pass (lint 0 errors; AAB 6.9 MB),GAME_14_Dot_to_Dot_Pictures/docs/TESTING.md
-15,Pass (5),Pass (4 flow + screenshot run),Emulator Pixel 4 Android 10,Not started,GAME_15_Hidden_Objects_Fun/docs/TESTING.md
-16,Pass (5),Pass (4 flow + screenshot run),Emulator Pixel 4 Android 10,Not started,GAME_16_Spot_the_Difference/docs/TESTING.md
-17,Pass (5),Pass (4 flow + screenshot run),Emulator Pixel 4 Android 10,Not started,GAME_17_Maze_Explorer/docs/TESTING.md
-18,Pass (6),Pass (4 flow + screenshot run),Emulator Pixel 4 Android 10,Not started,GAME_18_Dress_Up_Friends/docs/TESTING.md
-19,Pass (4),Pass (4 flow + screenshot run),Emulator Pixel 4 Android 10,Not started,GAME_19_Little_Garden/docs/TESTING.md
-20,Pass (6),Pass (4 flow + screenshot run),Emulator Pixel 4 Android 10,Not started,GAME_20_Fishing_Fun/docs/TESTING.md
-21,Pass (5),Pass (4 flow + screenshot run),Emulator Pixel 4 Android 10,Not started,GAME_21_Mole_Pop/docs/TESTING.md
-22,Pass (5),Pass (4 flow + screenshot run),Emulator Pixel 4 Android 10,Not started,GAME_22_Tower_Stack/docs/TESTING.md
-23,Pass (5),Pass (4 flow + screenshot run),Emulator Pixel 4 Android 10,Not started,GAME_23_Sky_Hop/docs/TESTING.md
-24,Pass (5),Pass (4 flow + screenshot run),Emulator Pixel 4 Android 10,Not started,GAME_24_Slide_Puzzle/docs/TESTING.md
-25,Pass (4),Pass (4 flow + screenshot run),Emulator Pixel 4 Android 10,Not started,GAME_25_Color_Echo/docs/TESTING.md
-26,Pass (5),Pass (4 flow + screenshot run),Emulator Pixel 4 Android 10,Not started,GAME_26_Animal_Doctor/docs/TESTING.md
-27,Pass (6),Pass (4 flow + screenshot run),Emulator Pixel 4 Android 10,Not started,GAME_27_Shape_Builder/docs/TESTING.md
-28,Pass (5),Pass (4 flow + screenshot run),Emulator Pixel 4 Android 10,Not started,GAME_28_Mini_Golf_Kids/docs/TESTING.md
-29,Pass (5),Pass (4 flow + screenshot run),Emulator Pixel 4 Android 10,Not started,GAME_29_Rocket_Lander/docs/TESTING.md
-30,Pass (4),Pass (4 flow + screenshot run),Emulator Pixel 4 Android 10,Not started,GAME_30_Word_Builder/docs/TESTING.md
+15,Pass (5),Pass (4 flow + screenshot run),Emulator Pixel 4 Android 10,Pass (lint 0 errors; AAB 7.2 MB),GAME_15_Hidden_Objects_Fun/docs/TESTING.md
+16,Pass (5),Pass (4 flow + screenshot run),Emulator Pixel 4 Android 10,Pass (lint 0 errors; AAB 7.2 MB),GAME_16_Spot_the_Difference/docs/TESTING.md
+17,Pass (5),Pass (4 flow + screenshot run),Emulator Pixel 4 Android 10,Pass (lint 0 errors; AAB 7.1 MB),GAME_17_Maze_Explorer/docs/TESTING.md
+18,Pass (6),Pass (4 flow + screenshot run),Emulator Pixel 4 Android 10,Pass (lint 0 errors; AAB 7.2 MB),GAME_18_Dress_Up_Friends/docs/TESTING.md
+19,Pass (4),Pass (4 flow + screenshot run),Emulator Pixel 4 Android 10,Pass (lint 0 errors; AAB 7.2 MB),GAME_19_Little_Garden/docs/TESTING.md
+20,Pass (6),Pass (4 flow + screenshot run),Emulator Pixel 4 Android 10,Pass (lint 0 errors; AAB 7.1 MB),GAME_20_Fishing_Fun/docs/TESTING.md
+21,Pass (5),Pass (4 flow + screenshot run),Emulator Pixel 4 Android 10,Pass (lint 0 errors; AAB 7.2 MB),GAME_21_Mole_Pop/docs/TESTING.md
+22,Pass (5),Pass (4 flow + screenshot run),Emulator Pixel 4 Android 10,Pass (lint 0 errors; AAB 7.1 MB),GAME_22_Tower_Stack/docs/TESTING.md
+23,Pass (5),Pass (4 flow + screenshot run),Emulator Pixel 4 Android 10,Pass (lint 0 errors; AAB 7.1 MB),GAME_23_Sky_Hop/docs/TESTING.md
+24,Pass (5),Pass (4 flow + screenshot run),Emulator Pixel 4 Android 10,Pass (lint 0 errors; AAB 7.2 MB),GAME_24_Slide_Puzzle/docs/TESTING.md
+25,Pass (4),Pass (4 flow + screenshot run),Emulator Pixel 4 Android 10,Pass (lint 0 errors; AAB 7.2 MB),GAME_25_Color_Echo/docs/TESTING.md
+26,Pass (5),Pass (4 flow + screenshot run),Emulator Pixel 4 Android 10,Pass (lint 0 errors; AAB 7.2 MB),GAME_26_Animal_Doctor/docs/TESTING.md
+27,Pass (6),Pass (4 flow + screenshot run),Emulator Pixel 4 Android 10,Pass (lint 0 errors; AAB 7.1 MB),GAME_27_Shape_Builder/docs/TESTING.md
+28,Pass (5),Pass (4 flow + screenshot run),Emulator Pixel 4 Android 10,Pass (lint 0 errors; AAB 7.1 MB),GAME_28_Mini_Golf_Kids/docs/TESTING.md
+29,Pass (5),Pass (4 flow + screenshot run),Emulator Pixel 4 Android 10,Pass (lint 0 errors; AAB 7.1 MB),GAME_29_Rocket_Lander/docs/TESTING.md
+30,Pass (4),Pass (4 flow + screenshot run),Emulator Pixel 4 Android 10,Pass (lint 0 errors; AAB 7.1 MB),GAME_30_Word_Builder/docs/TESTING.md
 31,Pass (4),Pass (4 flow + screenshot run),Emulator Pixel 4 Android 10,Not started,GAME_31_Solar_System_Explorer/docs/TESTING.md
 32,Pass (4),Pass (4 flow + screenshot run),Emulator Pixel 4 Android 10,Not started,GAME_32_Human_Body_Lab/docs/TESTING.md
 33,Pass (3),Pass (4 flow + screenshot run),Emulator Pixel 4 Android 10,Not started,GAME_33_Animal_Homes/docs/TESTING.md

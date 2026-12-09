@@ -20,22 +20,42 @@ the same Play tooling as the other apps in this repository.
 | 12 | Baby Piano Music | `com.mayank.babypianomusic` | Build ready, store kit done |
 | 13 | ABC Tracing | `com.mayank.abctracing` | Build ready, store kit done |
 | 14 | Dot to Dot Pictures | `com.mayank.dottodotpictures` | Build ready, store kit done |
-| 15 | Hidden Objects Fun | `com.mayank.hiddenobjectsfun` | Planned |
-| 16 | Spot the Difference | `com.mayank.spotthedifference` | Planned |
-| 17 | Maze Explorer | `com.mayank.mazeexplorer` | Planned |
-| 18 | Dress Up Friends | `com.mayank.dressupfriends` | Planned |
-| 19 | Little Garden | `com.mayank.littlegarden` | Planned |
-| 20 | Fishing Fun | `com.mayank.fishingfun` | Planned |
-| 21 | Mole Pop | `com.mayank.molepop` | Planned |
-| 22 | Tower Stack | `com.mayank.towerstack` | Planned |
-| 23 | Sky Hop | `com.mayank.skyhop` | Planned |
-| 24 | Slide Puzzle | `com.mayank.slidepuzzle` | Planned |
-| 25 | Simon Colors | `com.mayank.simoncolors` | Planned |
-| 26 | Animal Doctor | `com.mayank.animaldoctor` | Planned |
-| 27 | Shape Builder | `com.mayank.shapebuilder` | Planned |
-| 28 | Mini Golf Kids | `com.mayank.minigolfkids` | Planned |
-| 29 | Rocket Lander | `com.mayank.rocketlander` | Planned |
-| 30 | Word Builder | `com.mayank.wordbuilder` | Planned |
+| 15 | Hidden Objects Fun | `com.mayank.hiddenobjectsfun` | Build ready, store kit done |
+| 16 | Spot the Difference | `com.mayank.spotthedifference` | Build ready, store kit done |
+| 17 | Maze Explorer | `com.mayank.mazeexplorer` | Build ready, store kit done |
+| 18 | Dress Up Friends | `com.mayank.dressupfriends` | Build ready, store kit done |
+| 19 | Little Garden | `com.mayank.littlegarden` | Build ready, store kit done |
+| 20 | Fishing Fun | `com.mayank.fishingfun` | Build ready, store kit done |
+| 21 | Mole Pop | `com.mayank.molepop` | Build ready, store kit done |
+| 22 | Tower Stack | `com.mayank.towerstack` | Build ready, store kit done |
+| 23 | Sky Hop | `com.mayank.skyhop` | Build ready, store kit done |
+| 24 | Slide Puzzle | `com.mayank.slidepuzzle` | Build ready, store kit done |
+| 25 | Simon Colors | `com.mayank.simoncolors` | Build ready, store kit done |
+| 26 | Animal Doctor | `com.mayank.animaldoctor` | Build ready, store kit done |
+| 27 | Shape Builder | `com.mayank.shapebuilder` | Build ready, store kit done |
+| 28 | Mini Golf Kids | `com.mayank.minigolfkids` | Build ready, store kit done |
+| 29 | Rocket Lander | `com.mayank.rocketlander` | Build ready, store kit done |
+| 30 | Word Builder | `com.mayank.wordbuilder` | Build ready, store kit done |
+| 31 | Solar System Explorer | `com.mayank.solarsystemexplorer` | Planned |
+| 32 | Human Body Lab | `com.mayank.humanbodylab` | Planned |
+| 33 | Animal Homes | `com.mayank.animalhomes` | Planned |
+| 34 | World Map Explorer | `com.mayank.worldmapexplorer` | Planned |
+| 35 | Dino Dig | `com.mayank.dinodig` | Planned |
+| 36 | Sink or Float Lab | `com.mayank.sinkorfloat` | Planned |
+| 37 | Circuit Builder | `com.mayank.circuitbuilder` | Planned |
+| 38 | Food Chain | `com.mayank.foodchain` | Planned |
+| 39 | Water Cycle Story | `com.mayank.watercycle` | Planned |
+| 40 | Time Machine | `com.mayank.timemachine` | Planned |
+| 41 | Monument Builder | `com.mayank.monumentbuilder` | Planned |
+| 42 | Clock Master | `com.mayank.clockmaster` | Planned |
+| 43 | Coin Shop | `com.mayank.coinshop` | Planned |
+| 44 | Number Line Frog | `com.mayank.numberfrog` | Planned |
+| 45 | Fraction Pizza | `com.mayank.fractionpizza` | Planned |
+| 46 | Balance Scale | `com.mayank.balancescale` | Planned |
+| 47 | Recycle Hero | `com.mayank.recyclehero` | Planned |
+| 48 | Healthy Plate | `com.mayank.healthyplate` | Planned |
+| 49 | Weather Maker | `com.mayank.weathermaker` | Planned |
+| 50 | GK Quiz Adventure | `com.mayank.gkquiz` | Planned |
 
 Live status: `RELEASE_TRACKER/*.csv`. Plan and rules: `MASTER_PROJECT_PLAN.md`.
 

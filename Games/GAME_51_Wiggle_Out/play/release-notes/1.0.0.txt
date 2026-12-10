@@ -1,0 +1,5 @@
+First release of Wiggle Out:
+• 300 levels in 10 worlds
+• Daily tangle
+• Trophies and hints
+• Works offline, no sign-up

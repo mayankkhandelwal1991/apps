@@ -1,0 +1,5 @@
+First release of Picnic Tiles:
+• 300 levels in 10 worlds
+• Daily picnic
+• Undo, coins and trophies
+• Works offline, no sign-up

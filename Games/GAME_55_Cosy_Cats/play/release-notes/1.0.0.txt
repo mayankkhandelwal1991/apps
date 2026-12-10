@@ -1,0 +1,5 @@
+First release of Cosy Cats:
+• 240 logic puzzles
+• Daily puzzle
+• Hints and trophies
+• Works offline, no sign-up

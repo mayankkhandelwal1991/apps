@@ -38,6 +38,25 @@ def icon53(d):
     def melon(x, y): d.pieslice([x - 66, y - 90, x + 66, y + 42], 0, 180, fill="#2E7D32"); d.pieslice([x - 54, y - 78, x + 54, y + 30], 0, 180, fill="#FF5252")
     def egg(x, y): d.ellipse([x - 56, y - 56, x + 56, y + 56], fill="#EC407A"); d.ellipse([x - 20, y - 20, x + 20, y + 20], fill="#FFFBF0")
     tile(60, 90, melon); tile(282, 90, egg); tile(171, 220, apple)
+def icon54(d):
+    d.polygon([(70, 290), (442, 290), (380, 430), (132, 430)], fill="#E53935"); d.rectangle([82, 290, 430, 318], fill="white")
+    for x, c in ((170, "#FFB300"), (256, "#43A047"), (342, "#EC407A")):
+        for k in (-1, 1): d.ellipse([x + k * 36 - 20, 150, x + k * 36 + 20, 190], fill=c)
+        d.ellipse([x - 54, 160, x + 54, 288], fill=c)
+        for k in (-20, 20): d.ellipse([x + k - 11, 205, x + k + 11, 227], fill="white"); d.ellipse([x + k - 5, 211, x + k + 5, 221], fill="black")
+    for x in range(40, 440, 100): d.arc([x, 430, x + 80, 480], 0, 180, fill="white", width=10)
+def icon55(d):
+    for x in range(4):
+        for y in range(4): d.rectangle([56 + x * 100, 56 + y * 100, 155 + x * 100, 155 + y * 100], fill=["#FFCC80", "#90CAF9", "#F48FB1", "#A5D6A7"][(x // 2) + (y // 2) * 2])
+    for k in (-1, 1): d.polygon([(256 + k * 130, 110), (256 + k * 140, 260), (256 + k * 30, 180)], fill="#FB8C00"); d.polygon([(256 + k * 115, 145), (256 + k * 118, 220), (256 + k * 60, 185)], fill="#F8BBD0")
+    d.ellipse([108, 160, 404, 400], fill="#FB8C00")
+    for k in (-1, 1): d.arc([256 + k * 62 - 30, 235, 256 + k * 62 + 30, 285], 10, 170, fill="#3E2723", width=12)
+    d.ellipse([238, 290, 274, 318], fill="#EC407A"); d.arc([216, 300, 296, 350], 20, 160, fill="#3E2723", width=10)
+def icon56(d):
+    for i, c in enumerate(("#BA68C8", "#FFD54F", "#81C784", "#F06292")):
+        y = 350 - i * 78; w = 170
+        d.ellipse([256 - w, y - 30, 256 + w, y + 76], fill=c); d.ellipse([256 - w + 8, y - 44, 256 + w - 8, y + 52], fill="#FFF8E1"); d.ellipse([256 - w, y - 70, 256 + w, y + 30], fill=c)
+    d.ellipse([150, 60, 290, 92], fill="#F8A5C2")
 SPECS = {
  "51": dict(folder="GAME_51_Wiggle_Out", pkg="wiggleout", name="Wiggle Out", title="Wiggle Out: Worm Puzzle", fn="WiggleGame", tag="Free every worm!", logo="🐛", daily="Daily tangle",
   col=("DCEDC8", "7CB342", "558B2F", "F4511E", "FFCA28"), icon=icon51, seed=51, root=415.3, cat="Puzzle",
@@ -54,6 +73,21 @@ SPECS = {
   help=[("👆", "Tap a bright tile to take it."), ("🍎", "Three the same pack into the basket."), ("🧺", "The basket holds seven. Don't fill it!"), ("↩️", "Undo puts the last tile back.")],
   short="Tap the picnic tiles, match three the same and clear the whole table!",
   full="Picnic Tiles: the table is piled high with treats. Pack them all!\n\n★ Match three\nTap tiles to move them to your basket. Three the same pack away.\n\n★ Plan ahead\nTiles underneath stay dark until you clear what is on top. The basket holds seven, so choose with care.\n\n★ 300 levels in 10 worlds\nEvery level can be cleared.\n\n★ No timer\n\n★ A daily picnic, coins, undo and trophies\n", notes=["300 levels in 10 worlds", "Daily picnic", "Undo, coins and trophies"]),
+ "54": dict(folder="GAME_54_Harbor_Hop", pkg="harborhop", name="Harbor Hop", title="Harbor Hop: Boat Jam Puzzle", fn="HarborGame", tag="All aboard!", logo="⛵", daily="Daily sailing",
+  col=("B3E5FC", "039BE5", "01579B", "FF7043", "FFCA28"), icon=icon54, seed=54, root=392.0, cat="Puzzle",
+  help=[("👆", "Tap a front boat to send it to a dock."), ("🐱", "Animals only board a boat of their own kind."), ("⛵", "Three animals fill a boat and it sails away."), ("⚓", "Don't let all the docks get stuck!")],
+  short="Send the right boats to the docks and help every animal get aboard!",
+  full="Harbor Hop: animals are lining up at the pier and the harbor is packed with boats.\n\n★ Send the right boat\nTap a boat at the front of its lane. Animals hop into boats of their own kind, and a full boat sails away.\n\n★ Mind the docks\nThere are only five. Send the wrong boats and the harbor jams!\n\n★ 300 levels in 10 worlds\nEvery level can be won with three stars.\n\n★ No timer, a daily sailing, coins and trophies\n", notes=["300 levels in 10 worlds", "Daily sailing", "Coins and trophies"]),
+ "55": dict(folder="GAME_55_Cosy_Cats", pkg="cosycats", name="Cosy Cats", title="Cosy Cats: Logic Puzzle", fn="CatsGame", tag="A nap for every cat", logo="🐱", daily="Daily nap",
+  col=("FFE0B2", "F48FB1", "AD1457", "6A1B9A", "FFB74D"), icon=icon55, seed=55, root=329.6, cat="Puzzle",
+  help=[("🐱", "Put one cat in every row, column and rug."), ("↔️", "Cats never touch, not even at corners."), ("👆", "Tap once for a cross, again for a cat."), ("❤️", "Three wrong cats and you start again.")],
+  short="One cat in every row, column and rug. A calm logic puzzle with 240 levels!",
+  full="Cosy Cats is a calm logic puzzle about finding every cat a place to nap.\n\n★ Simple rules\nOne cat in every row, every column and every coloured rug. Cats never touch.\n\n★ Pure logic\nEvery puzzle has exactly one answer.\n\n★ 240 puzzles in 8 worlds\nFrom tiny 5 by 5 rooms to tricky 9 by 9 ones.\n\n★ No timer, a daily nap, hints and trophies\n", notes=["240 logic puzzles", "Daily puzzle", "Hints and trophies"]),
+ "56": dict(folder="GAME_56_Macaron_Stacks", pkg="macaronstacks", name="Macaron Stacks", title="Macaron Stacks: Hexa Sort", fn="MacaronGame", tag="Stack, slide, box!", logo="🍪", daily="Daily box",
+  col=("F8BBD0", "CE93D8", "6A1B9A", "00897B", "FFB300"), icon=icon56, seed=56, root=369.9, cat="Puzzle",
+  help=[("👆", "Pick a pile, then tap a place on the table."), ("🍪", "Same flavours on top slide together."), ("🎁", "Ten of one flavour get boxed."), ("🥄", "Don't let the table fill up!")],
+  short="Stack sweet macarons, slide matching flavours together and box up ten!",
+  full="Macaron Stacks: a sweet sorting puzzle on a honeycomb table.\n\n★ Stack and slide\nPlace piles of macarons. When two touching piles have the same flavour on top, they slide together.\n\n★ Box up ten\nTen of one flavour get boxed. Reach the goal before the table is full!\n\n★ 240 levels in 8 worlds\nMore flavours, bigger tables and flower vases in the way.\n\n★ No timer, a daily box, coins and trophies\n", notes=["240 levels in 8 worlds", "Daily box", "Coins and trophies"]),
 }
 def kt(s): return json.dumps(s, ensure_ascii=False).replace("$", "\\$")
 def make(nn):

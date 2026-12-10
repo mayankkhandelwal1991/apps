@@ -1,0 +1,18 @@
+Cosy Cats is a calm logic puzzle about finding every cat a place to nap.
+
+★ Simple rules
+One cat in every row, every column and every coloured rug. Cats never touch.
+
+★ Pure logic
+Every puzzle has exactly one answer.
+
+★ 240 puzzles in 8 worlds
+From tiny 5 by 5 rooms to tricky 9 by 9 ones.
+
+★ No timer, a daily nap, hints and trophies
+
+★ Safe and simple
+• No sign-up, no login, no in-app purchases
+• Coins are earned by playing and never cost money
+• Works offline
+• Child-safe ads, never during a level

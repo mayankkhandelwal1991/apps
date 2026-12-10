@@ -1,0 +1,5 @@
+First release of Macaron Stacks:
+• 240 levels in 8 worlds
+• Daily box
+• Coins and trophies
+• Works offline, no sign-up

@@ -102,6 +102,22 @@ runs found real bugs that are now fixed: dragging arrows in 38 never worked; 42 
 notes faded after 0.4 s in 41-49; 50's question overlay merged the card for TalkBack. Upload keys and signed AABs done
 (lint 0 errors). Play Console apps not created yet (owner step).
 
+## Batch 4 (51-60): popular genres with a lot of content (2026-12-10)
+Original themes, names, art and levels; only the genres are familiar. Nothing costs real money.
+
+| # | Game | Genre | Content |
+|---|---|---|---|
+| 51 | Wiggle Out | arrow escape | 300 levels + daily: tap worms so each slides out; blocked worms bump (3 bumps lose) |
+| 52 | Quilt Pop | block fit | 240 levels + daily: drag cloth patches; full rows and columns pop and free the buttons |
+| 53 | Picnic Tiles | triple tile match | 300 levels + daily: take free tiles from a layered pile; three the same pack away; seven-tile basket |
+| 54 | Harbor Hop | boat jam queue | 300 levels + daily: send boats from lanes to five docks so queued animals can board |
+| 55 | Cosy Cats | logic grid | 240 puzzles + 60 dailies: one cat per row, column and rug, none touching |
+| 56 | Macaron Stacks | hexagon stack sort | 240 levels + daily: place piles on a honeycomb; matching tops slide together; ten get boxed |
+| 57 | Word Blossom | word connect | 400 levels + daily: swipe letters to fill little crosswords with everyday words |
+| 58 | Honey Hive Tycoon | idle tycoon | 12 places, helper bees, 8-hour offline honey, new queens, 60 goals |
+| 59 | Bubble Brigade | tower defense | 160 levels + daily: place and upgrade four bubble machines against waves of mud |
+| 60 | Comet Keeper | survivor arena | 160 patrols + daily: fly, auto-shoot sparks, collect gems and pick boosts |
+
 ## Per-game checklist
 code + levels → unit tests → art (`scripts/art.py`) → sounds (`make_sounds.py`) → store kit (`scripts/store.py`)
 → on-phone tests + screenshots (`scripts/screenshots.sh`) → upload key → lint + `bundleRelease` → tracker update.

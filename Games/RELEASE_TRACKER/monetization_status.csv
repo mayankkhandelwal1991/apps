@@ -49,3 +49,13 @@ game,admob_sdk,child_directed,admob_app_created,real_ids_file,banner,interstitia
 48,play-services-ads 25.5.0,Yes (TFCD + max G; AD_ID removed),Yes (shared app),Yes (shared ~/keystores/games),Main menu; level select,After level (every 3rd; 2 min gap),Not used
 49,play-services-ads 25.5.0,Yes (TFCD + max G; AD_ID removed),Yes (shared app),Yes (shared ~/keystores/games),Main menu; level select,After level (every 3rd; 2 min gap),Not used
 50,play-services-ads 25.5.0,Yes (TFCD + max G; AD_ID removed),Yes (shared app),Yes (shared ~/keystores/games),Main menu; level select,After level (every 3rd; 2 min gap),Not used
+51,play-services-ads 25.5.0,Yes (TFCD + max G; AD_ID removed),Yes (shared app),Yes (shared ~/keystores/games),Main menu; level map,After level (every 3rd; 2 min gap),Not used
+52,play-services-ads 25.5.0,Yes (TFCD + max G; AD_ID removed),Yes (shared app),Yes (shared ~/keystores/games),Main menu; level map,After level (every 3rd; 2 min gap),Not used
+53,play-services-ads 25.5.0,Yes (TFCD + max G; AD_ID removed),Yes (shared app),Yes (shared ~/keystores/games),Main menu; level map,After level (every 3rd; 2 min gap),Not used
+54,play-services-ads 25.5.0,Yes (TFCD + max G; AD_ID removed),Yes (shared app),Yes (shared ~/keystores/games),Main menu; level map,After level (every 3rd; 2 min gap),Not used
+55,play-services-ads 25.5.0,Yes (TFCD + max G; AD_ID removed),Yes (shared app),Yes (shared ~/keystores/games),Main menu; level map,After level (every 3rd; 2 min gap),Not used
+56,play-services-ads 25.5.0,Yes (TFCD + max G; AD_ID removed),Yes (shared app),Yes (shared ~/keystores/games),Main menu; level map,After level (every 3rd; 2 min gap),Not used
+57,play-services-ads 25.5.0,Yes (TFCD + max G; AD_ID removed),Yes (shared app),Yes (shared ~/keystores/games),Main menu; level map,After level (every 3rd; 2 min gap),Not used
+58,play-services-ads 25.5.0,Yes (TFCD + max G; AD_ID removed),Yes (shared app),Yes (shared ~/keystores/games),Main menu,After level (every 3rd; 2 min gap),Not used
+59,play-services-ads 25.5.0,Yes (TFCD + max G; AD_ID removed),Yes (shared app),Yes (shared ~/keystores/games),Main menu; level map,After level (every 3rd; 2 min gap),Not used
+60,play-services-ads 25.5.0,Yes (TFCD + max G; AD_ID removed),Yes (shared app),Yes (shared ~/keystores/games),Main menu; level map,After level (every 3rd; 2 min gap),Not used

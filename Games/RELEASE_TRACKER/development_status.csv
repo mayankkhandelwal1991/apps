@@ -49,3 +49,13 @@ game,folder,package,status,updated,notes
 48,GAME_48_Healthy_Plate,com.mayank.healthyplate,Build Ready,2026-12-09,health: fill a plate from the food groups to please the eater; device tests pass on emulator
 49,GAME_49_Weather_Maker,com.mayank.weathermaker,Build Ready,2026-12-09,weather: mix sun; cloud; cold and wind to make the weather asked; device tests pass on emulator
 50,GAME_50_GK_Quiz_Adventure,com.mayank.gkquiz,Build Ready,2026-12-09,general knowledge: roll the dice on a board; answer picture questions to move; device tests pass on emulator
+51,GAME_51_Wiggle_Out,com.mayank.wiggleout,Build Ready,2026-12-10,arrow escape: 300 levels + daily: tap worms so each slides out; blocked worms bump (3 bumps lose); device tests pass on emulator
+52,GAME_52_Quilt_Pop,com.mayank.quiltpop,Build Ready,2026-12-10,block fit: 240 levels + daily: drag cloth patches; full rows and columns pop and free the buttons; device tests pass on emulator
+53,GAME_53_Picnic_Tiles,com.mayank.picnictiles,Build Ready,2026-12-10,triple tile match: 300 levels + daily: take free tiles from a layered pile; three the same pack away; seven-tile basket; device tests pass on emulator
+54,GAME_54_Harbor_Hop,com.mayank.harborhop,Build Ready,2026-12-10,boat jam queue: 300 levels + daily: send boats from lanes to five docks so queued animals can board; device tests pass on emulator
+55,GAME_55_Cosy_Cats,com.mayank.cosycats,Build Ready,2026-12-10,logic grid: 240 puzzles + 60 dailies: one cat per row; column and rug; none touching; device tests pass on emulator
+56,GAME_56_Macaron_Stacks,com.mayank.macaronstacks,Build Ready,2026-12-10,hexagon stack sort: 240 levels + daily: place piles on a honeycomb; matching tops slide together; ten get boxed; device tests pass on emulator
+57,GAME_57_Word_Blossom,com.mayank.wordblossom,Build Ready,2026-12-10,word connect: 400 levels + daily: swipe letters to fill little crosswords with everyday words; device tests pass on emulator
+58,GAME_58_Honey_Hive_Tycoon,com.mayank.honeyhive,Build Ready,2026-12-10,idle tycoon: 12 places; helper bees; 8-hour offline honey; new queens; 60 goals; device tests pass on emulator
+59,GAME_59_Bubble_Brigade,com.mayank.bubblebrigade,Build Ready,2026-12-10,tower defense: 160 levels + daily: place and upgrade four bubble machines against waves of mud; device tests pass on emulator
+60,GAME_60_Comet_Keeper,com.mayank.cometkeeper,Build Ready,2026-12-10,survivor arena: 160 patrols + daily: fly; auto-shoot sparks; collect gems and pick boosts; device tests pass on emulator

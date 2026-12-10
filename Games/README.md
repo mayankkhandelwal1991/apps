@@ -56,6 +56,16 @@ the same Play tooling as the other apps in this repository.
 | 48 | Healthy Plate | `com.mayank.healthyplate` | Build ready, store kit done |
 | 49 | Weather Maker | `com.mayank.weathermaker` | Build ready, store kit done |
 | 50 | GK Quiz Adventure | `com.mayank.gkquiz` | Build ready, store kit done |
+| 51 | Wiggle Out | `com.mayank.wiggleout` | Build ready, store kit done |
+| 52 | Quilt Pop | `com.mayank.quiltpop` | Build ready, store kit done |
+| 53 | Picnic Tiles | `com.mayank.picnictiles` | Build ready, store kit done |
+| 54 | Harbor Hop | `com.mayank.harborhop` | Build ready, store kit done |
+| 55 | Cosy Cats | `com.mayank.cosycats` | Build ready, store kit done |
+| 56 | Macaron Stacks | `com.mayank.macaronstacks` | Build ready, store kit done |
+| 57 | Word Blossom | `com.mayank.wordblossom` | Build ready, store kit done |
+| 58 | Honey Hive Tycoon | `com.mayank.honeyhive` | Build ready, store kit done |
+| 59 | Bubble Brigade | `com.mayank.bubblebrigade` | Build ready, store kit done |
+| 60 | Comet Keeper | `com.mayank.cometkeeper` | Build ready, store kit done |
 
 Live status: `RELEASE_TRACKER/*.csv`. Plan and rules: `MASTER_PROJECT_PLAN.md`.
 

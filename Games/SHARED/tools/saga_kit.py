@@ -57,6 +57,29 @@ def icon56(d):
         y = 350 - i * 78; w = 170
         d.ellipse([256 - w, y - 30, 256 + w, y + 76], fill=c); d.ellipse([256 - w + 8, y - 44, 256 + w - 8, y + 52], fill="#FFF8E1"); d.ellipse([256 - w, y - 70, 256 + w, y + 30], fill=c)
     d.ellipse([150, 60, 290, 92], fill="#F8A5C2")
+def icon57(d):
+    import math
+    from PIL import ImageFont
+    f = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 130)
+    for i in range(6):
+        a = math.radians(60 * i - 30); x, y = 256 + 130 * math.cos(a), 256 + 130 * math.sin(a); d.ellipse([x - 88, y - 88, x + 88, y + 88], fill=("#F06292", "#EC407A")[i % 2])
+    d.ellipse([166, 166, 346, 346], fill="#FFD54F"); w = d.textsize("W", font=f)[0]; d.text((256 - w / 2, 180), "W", font=f, fill="#6A1B4D")
+def icon58(d):
+    d.polygon([(256, 60), (425, 158), (425, 354), (256, 452), (87, 354), (87, 158)], fill="#FFB300"); d.polygon([(256, 92), (397, 174), (397, 338), (256, 420), (115, 338), (115, 174)], fill="#FFE082")
+    d.ellipse([250, 130, 350, 250], fill="white"); d.ellipse([180, 140, 270, 250], fill="white"); d.ellipse([146, 210, 366, 350], fill="#FFC107")
+    for x in (205, 262): d.rectangle([x, 220, x + 26, 340], fill="#3E2723")
+    d.ellipse([318, 250, 340, 272], fill="#3E2723")
+def icon59(d):
+    for x, y, r in ((170, 190, 100), (330, 130, 62), (370, 250, 40)): d.ellipse([x - r, y - r, x + r, y + r], fill="#B3E5FC", outline="white", width=10); d.ellipse([x - r * .5, y - r * .6, x - r * .1, y - r * .25], fill="white")
+    d.ellipse([190, 280, 430, 460], fill="#795548"); d.ellipse([150, 380, 470, 470], fill="#795548")
+    for x in (270, 350): d.ellipse([x - 28, 330, x + 28, 386], fill="white"); d.ellipse([x - 12, 348, x + 12, 372], fill="black")
+    d.line([(250, 316), (295, 334)], fill="#3E2723", width=12); d.line([(370, 334), (412, 316)], fill="#3E2723", width=12); d.arc([280, 398, 340, 440], 190, 350, fill="#3E2723", width=10)
+def icon60(d):
+    for x, y, r in ((90, 100, 8), (420, 90, 10), (440, 300, 7), (70, 360, 9), (250, 60, 6)): d.ellipse([x - r, y - r, x + r, y + r], fill="white")
+    d.polygon([(256, 110), (350, 330), (256, 290), (162, 330)], fill="#ECEFF1"); d.polygon([(256, 110), (256, 290), (162, 330)], fill="#B0BEC5"); d.ellipse([226, 200, 286, 260], fill="#29B6F6")
+    d.polygon([(220, 310), (256, 420), (292, 310), (256, 290)], fill="#FFB300")
+    d.ellipse([340, 110, 450, 210], fill="#8D6E63"); d.ellipse([365, 130, 390, 150], fill="#5D4037"); d.ellipse([405, 165, 430, 185], fill="#5D4037")
+    d.ellipse([60, 180, 140, 250], fill="#8D6E63"); d.ellipse([80, 200, 100, 215], fill="#5D4037")
 SPECS = {
  "51": dict(folder="GAME_51_Wiggle_Out", pkg="wiggleout", name="Wiggle Out", title="Wiggle Out: Worm Puzzle", fn="WiggleGame", tag="Free every worm!", logo="🐛", daily="Daily tangle",
   col=("DCEDC8", "7CB342", "558B2F", "F4511E", "FFCA28"), icon=icon51, seed=51, root=415.3, cat="Puzzle",
@@ -88,7 +111,28 @@ SPECS = {
   help=[("👆", "Pick a pile, then tap a place on the table."), ("🍪", "Same flavours on top slide together."), ("🎁", "Ten of one flavour get boxed."), ("🥄", "Don't let the table fill up!")],
   short="Stack sweet macarons, slide matching flavours together and box up ten!",
   full="Macaron Stacks: a sweet sorting puzzle on a honeycomb table.\n\n★ Stack and slide\nPlace piles of macarons. When two touching piles have the same flavour on top, they slide together.\n\n★ Box up ten\nTen of one flavour get boxed. Reach the goal before the table is full!\n\n★ 240 levels in 8 worlds\nMore flavours, bigger tables and flower vases in the way.\n\n★ No timer, a daily box, coins and trophies\n", notes=["240 levels in 8 worlds", "Daily box", "Coins and trophies"]),
+ "57": dict(folder="GAME_57_Word_Blossom", pkg="wordblossom", name="Word Blossom", title="Word Blossom: Word Connect", fn="WordGame", tag="Swipe, spell, bloom!", logo="🌸", daily="Daily bouquet",
+  col=("FCE4EC", "EC407A", "AD1457", "2E7D32", "FFB300"), icon=icon57, seed=57, root=311.1, cat="Word",
+  help=[("👆", "Swipe across letters to spell a word."), ("🌸", "Find every word to fill the crossword."), ("🔀", "Shuffle the letters for a fresh look."), ("💡", "Hints show a letter, but cost stars.")],
+  short="Swipe letters to spell words and fill little crosswords. 400 cosy levels!",
+  full="Word Blossom: swipe letters, find words and watch the crossword bloom.\n\n★ Swipe to spell\nSlide your finger from letter to letter. Every word you find fills part of the crossword.\n\n★ 400 levels in 8 gardens\nFrom easy four-letter puzzles to tricky seven-letter ones.\n\n★ Friendly everyday words\nAll words are common and child-friendly, great for spelling practice.\n\n★ No timer, a daily bouquet, hints and trophies\n", notes=["400 word puzzles", "Daily bouquet", "Hints and trophies"]),
+ "58": dict(folder="GAME_58_Honey_Hive_Tycoon", pkg="honeyhive", name="Honey Hive Tycoon", title="Honey Hive Tycoon: Idle Bees", fn="HiveGame", tag="Grow a honey empire!", logo="🐝", daily=None,
+  col=("FFECB3", "FFA000", "6D4C41", "E65100", "FFCA28"), icon=icon58, seed=58, root=349.2, cat="Simulation",
+  help=[("🍀", "Tap a place to make honey."), ("🛒", "Buy levels to make more."), ("🐝", "Hire helper bees to work for you."), ("👑", "A new queen makes the next hive faster.")],
+  short="Grow a tiny clover patch into a honey empire. Helper bees work while you rest!",
+  full="Honey Hive Tycoon: start with one little clover patch and grow a honey empire!\n\n★ 12 places to open\nFrom the clover patch to the honey bakery, the bee school and a garden on the moon.\n\n★ Helper bees\nHire bees to work for you. They keep making honey for up to 8 hours while the game is closed.\n\n★ New queens\nStart a fresh hive with a queen and grow even faster.\n\n★ 60 goals that make your hive stronger\n\n★ Nothing to pay: honey is only earned by playing\n", notes=["12 places to grow", "Helper bees work while you rest", "60 goals and new queens"]),
+ "59": dict(folder="GAME_59_Bubble_Brigade", pkg="bubblebrigade", name="Bubble Brigade", title="Bubble Brigade: Tower Defense", fn="YardGame", tag="Wash the mud away!", logo="🏡", daily="Daily clean-up",
+  col=("B3E5FC", "4FC3F7", "00695C", "F4511E", "FFCA28"), icon=icon59, seed=59, root=369.9, cat="Strategy",
+  help=[("👆", "Tap the grass to place bubble machines."), ("🏡", "Stop the mud before it reaches the house."), ("💧", "Washing mud earns drops to spend."), ("⭐", "Tap a machine to upgrade it.")],
+  short="Place bubble machines and wash the grumpy mud blobs before they get home!",
+  full="Bubble Brigade: grumpy mud blobs are sliding towards the clean house. Wash them away!\n\n★ Four bubble machines\nQuick Bubblers, splashy Buckets, slowing Breezes and far-reaching Rainbows. Place them, upgrade them, sell them.\n\n★ 160 levels in 8 worlds\nEvery level has its own winding path and waves of mud, with giant blobs along the way.\n\n★ Friendly fun\nNo fighting and no weapons: just soap, bubbles and a lot of mud.\n\n★ A daily clean-up, coins and trophies\n", notes=["160 levels in 8 worlds", "Four bubble machines to upgrade", "Daily clean-up"]),
+ "60": dict(folder="GAME_60_Comet_Keeper", pkg="cometkeeper", name="Comet Keeper", title="Comet Keeper: Space Survivor", fn="SpaceGame", tag="Guard the stars!", logo="🚀", daily="Daily patrol",
+  col=("3949AB", "1A1447", "5E35B1", "F4511E", "FFB300"), icon=icon60, seed=60, root=293.7, cat="Action",
+  help=[("👆", "Touch and drag to fly the ship."), ("✨", "It shoots sparks by itself."), ("💎", "Collect gems to pick a boost."), ("⏱️", "Keep away from rocks until time is up!")],
+  short="Fly, dodge grumpy space rocks, collect gems and pick boosts. 160 patrols!",
+  full="Comet Keeper: grumpy space rocks are everywhere. Keep your little ship safe until the patrol is over!\n\n★ One finger to fly\nDrag to move. The ship shoots sparks by itself.\n\n★ Pick your boosts\nCollect gems and choose: more sparks, a guard star, a star burst, a gem magnet and others. Every patrol is different.\n\n★ 160 patrols in 8 worlds\nFrom the moon base to the star core, with giant rocks on every fifth patrol.\n\n★ A daily patrol, coins and trophies\n", notes=["160 patrols in 8 worlds", "Eight boosts to mix", "Daily patrol"]),
 }
+def ink(s): return "white" if s["pkg"] == "cometkeeper" else "#2B2140"
 def kt(s): return json.dumps(s, ensure_ascii=False).replace("$", "\\$")
 def make(nn):
     s = SPECS[nn]; R = G / s["folder"]; top, bot, pri, sec, acc = s["col"]
@@ -119,11 +163,11 @@ class MainActivity : GameActivity() {{
         music = R.raw.music_loop,
         ads = Ads.AdIds(BuildConfig.AD_BANNER, BuildConfig.AD_INTERSTITIAL, BuildConfig.AD_REWARDED),
         versionName = BuildConfig.VERSION_NAME,
-        dailyLabel = {kt(s["daily"])},
+        dailyLabel = {kt(s["daily"]) if s["daily"] else "null"},
         logoArt = {{ m -> Image(painterResource(R.drawable.logo_art), null, m) }},
     )
 
-    @Composable override fun Play(daily: Boolean, exit: () -> Unit) = {s["fn"]}(daily, exit)
+    @Composable override fun Play(daily: Boolean, exit: () -> Unit) = {s["fn"]}({'daily, ' if s['daily'] else ''}exit)
 }}
 ''', encoding="utf-8")
     (R / "play/graphics").mkdir(parents=True, exist_ok=True)
@@ -138,8 +182,8 @@ class MainActivity : GameActivity() {{
     from PIL import ImageFont
     f = lambda z: ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", z)
     im = bg(1024, 500); im.paste(lg.resize((430, 430), Image.LANCZOS), (560, 35), lg.resize((430, 430), Image.LANCZOS)); d = ImageDraw.Draw(im)
-    for i, word in enumerate(s["name"].split()): d.text((50, 100 + i * 100), word, font=f(88), fill="#2B2140")
-    d.text((54, 330), s["tag"], font=f(36), fill="#2B2140"); im.save(R / "play/graphics/feature-1024x500.png", optimize=True)
+    for i, word in enumerate(s["name"].split()): d.text((50, (100 if len(s["name"].split()) < 3 else 50) + i * (100 if len(s["name"].split()) < 3 else 90)), word, font=f(88 if len(s["name"].split()) < 3 else 76), fill=ink(s))
+    d.text((54, 330), s["tag"], font=f(36), fill=ink(s)); im.save(R / "play/graphics/feature-1024x500.png", optimize=True)
     subprocess.run([sys.executable, str(G / "SHARED/tools/game_icon.py"), str(R)], check=True)
 if __name__ == "__main__":
     for nn in sys.argv[1:] or SPECS: make(nn)

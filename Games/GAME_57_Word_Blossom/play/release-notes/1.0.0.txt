@@ -1,0 +1,5 @@
+First release of Word Blossom:
+• 400 word puzzles
+• Daily bouquet
+• Hints and trophies
+• Works offline, no sign-up

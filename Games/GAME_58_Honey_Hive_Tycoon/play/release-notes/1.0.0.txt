@@ -1,0 +1,5 @@
+First release of Honey Hive Tycoon:
+• 12 places to grow
+• Helper bees work while you rest
+• 60 goals and new queens
+• Works offline, no sign-up

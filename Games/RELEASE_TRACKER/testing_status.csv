@@ -49,3 +49,13 @@ game,unit_tests,device_tests,device,release_build,report
 48,Pass (3),Pass (4 flow + screenshot run),Emulator Pixel 4 Android 10,Pass (lint 0 errors; AAB 7.2 MB),GAME_48_Healthy_Plate/docs/TESTING.md
 49,Pass (4),Pass (4 flow + screenshot run),Emulator Pixel 4 Android 10,Pass (lint 0 errors; AAB 7.3 MB),GAME_49_Weather_Maker/docs/TESTING.md
 50,Pass (4),Pass (4 flow + screenshot run),Emulator Pixel 4 Android 10,Pass (lint 0 errors; AAB 7.2 MB),GAME_50_GK_Quiz_Adventure/docs/TESTING.md
+51,Pass (5),Pass (3 flow + screenshot run),Emulator Pixel 4 Android 10,Pass (lint 0 errors; AAB 7.2 MB),GAME_51_Wiggle_Out/docs/TESTING.md
+52,Pass (4),Pass (2 flow + screenshot run),Emulator Pixel 4 Android 10,Pass (lint 0 errors; AAB 7.3 MB),GAME_52_Quilt_Pop/docs/TESTING.md
+53,Pass (6),Pass (3 flow + screenshot run),Emulator Pixel 4 Android 10,Pass (lint 0 errors; AAB 7.2 MB),GAME_53_Picnic_Tiles/docs/TESTING.md
+54,Pass (5),Pass (3 flow + screenshot run),Emulator Pixel 4 Android 10,Pass (lint 0 errors; AAB 7.2 MB),GAME_54_Harbor_Hop/docs/TESTING.md
+55,Pass (3),Pass (3 flow + screenshot run),Emulator Pixel 4 Android 10,Pass (lint 0 errors; AAB 7.2 MB),GAME_55_Cosy_Cats/docs/TESTING.md
+56,Pass (4),Pass (3 flow + screenshot run),Emulator Pixel 4 Android 10,Pass (lint 0 errors; AAB 7.2 MB),GAME_56_Macaron_Stacks/docs/TESTING.md
+57,Pass (4),Pass (2 flow + screenshot run),Emulator Pixel 4 Android 10,Pass (lint 0 errors; AAB 7.3 MB),GAME_57_Word_Blossom/docs/TESTING.md
+58,Pass (6),Pass (3 flow + screenshot run),Emulator Pixel 4 Android 10,Pass (lint 0 errors; AAB 7.2 MB),GAME_58_Honey_Hive_Tycoon/docs/TESTING.md
+59,Pass (5),Pass (3 flow + screenshot run),Emulator Pixel 4 Android 10,Pass (lint 0 errors; AAB 7.3 MB),GAME_59_Bubble_Brigade/docs/TESTING.md
+60,Pass (5),Pass (3 flow + screenshot run),Emulator Pixel 4 Android 10,Pass (lint 0 errors; AAB 7.2 MB),GAME_60_Comet_Keeper/docs/TESTING.md

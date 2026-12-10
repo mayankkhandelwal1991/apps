@@ -1,0 +1,5 @@
+First release of Comet Keeper:
+• 160 patrols in 8 worlds
+• Eight boosts to mix
+• Daily patrol
+• Works offline, no sign-up

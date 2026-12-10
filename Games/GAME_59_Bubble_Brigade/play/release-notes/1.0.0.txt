@@ -1,0 +1,5 @@
+First release of Bubble Brigade:
+• 160 levels in 8 worlds
+• Four bubble machines to upgrade
+• Daily clean-up
+• Works offline, no sign-up

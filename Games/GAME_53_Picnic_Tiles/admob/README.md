@@ -31,9 +31,9 @@ Then `./gradlew :app:bundleRelease`. `BuildConfig.ADS_LIVE` is true only when th
 ## Placements
 | Format | Where | Limits |
 |---|---|---|
-| Adaptive banner | Main menu, level select | Not on the puzzle screen, away from game buttons |
+| Adaptive banner | Main menu, level map | Not on the puzzle screen, away from game buttons |
 | Interstitial | After a level, when the player taps Next or Levels | Every 3rd level, ≥ 2 min apart, none in the first 2 min |
-| Rewarded | Not used in this game | (kit supports it; never required to progress) |
+| Rewarded | Not used | (kit supports it; never required to progress) |
 
 ## Testing ads
 - Debug build: Google test ads ("Test Ad" label). Safe to tap.

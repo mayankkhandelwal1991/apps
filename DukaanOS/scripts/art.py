@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""DukaanOS artwork (tools/brand_art.py). Mark: a shop front with an awning and a rising-graph badge. Original artwork."""
+"""DukaanOS artwork (tools/brand_art.py). Mark: a shop front with an awning (no badge: Play metadata policy). Original artwork."""
 import os, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "..", "tools"))
@@ -11,9 +11,6 @@ SHAPES = [
     ("rect", 30, 44, 78, 80, "fg"),                                     # shop body
     ("rect", 36, 52, 52, 80, "bg"),                                     # door
     ("rect", 58, 52, 72, 64, "bg"),                                     # window
-    ("circle", 76, 76, 13.5, "bg"),
-    ("circle", 76, 76, 11, "accent"),
-    ("poly", [(69, 80), (74, 75), (77, 78), (82, 72), (83.5, 73.5), (77, 81), (74, 78), (70.5, 81.5)], "ink"),   # rising line
 ]
 
 if __name__ == "__main__":

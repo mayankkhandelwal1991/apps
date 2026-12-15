@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""SocietyBook artwork (tools/brand_art.py). Mark: an apartment block with windows and a tick badge. Original artwork."""
+"""SocietyBook artwork (tools/brand_art.py). Mark: an apartment block with windows and a tick badge (no badge: Play metadata policy). Original artwork."""
 import os, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "..", "tools"))
@@ -11,9 +11,6 @@ SHAPES = [
     ("rrect", 37, 44, 47, 52, 1.5, "bg"), ("rrect", 61, 44, 71, 52, 1.5, "bg"),
     ("rrect", 37, 58, 47, 66, 1.5, "bg"), ("rrect", 61, 58, 71, 66, 1.5, "bg"),
     ("rrect", 49, 70, 59, 84, 1.5, "bg"),
-    ("circle", 80, 80, 12.5, "bg"),
-    ("circle", 80, 80, 10, "accent"),
-    ("poly", [(74.5, 80), (77.5, 77), (79.5, 79), (84.5, 74), (87.5, 77), (79.5, 85)], "ink"),
 ]
 
 if __name__ == "__main__":

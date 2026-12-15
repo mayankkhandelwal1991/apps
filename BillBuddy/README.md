@@ -1,7 +1,7 @@
 # BillBuddy
 
-Bill, EMI and subscription reminders for Indian households: Android, English + Hindi, **fully offline**
-(no internet permission, no account, no ads, no analytics, no SMS or bank access).
+Bill, EMI and subscription reminders for Indian households: Android, English + Hindi, **offline data**
+(no account, no SMS or bank access). Since 1.1.0 one AdMob banner at the end of the Bills list, the only use of the internet.
 
 * Bills with type (electricity, mobile, credit card, rent, loan EMI, insurance, fees…), fixed or varying amount,
   due date and repeat (once / monthly / 2, 3, 6 months / yearly). Day-31 bills land on the month's last day and come back

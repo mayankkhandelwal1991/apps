@@ -13,8 +13,8 @@
 scripts/verify-release.sh app/build/outputs/bundle/release/app-release.aab
 ```
 Bump `versionCode` (+1) and `versionName` in `app/build.gradle.kts` for every upload after the first.
-`verify-release.sh` fails if the bundle is not signed with the upload key, is debuggable, or asks for the
-INTERNET or advertising-ID permission (BillBuddy must stay offline), that POST_NOTIFICATIONS + WorkManager are present and that Hindi is in the base module.
+`verify-release.sh` fails if the bundle is not signed with the upload key, is debuggable, asks for the
+advertising-ID permission or carries test ad IDs; it also checks that POST_NOTIFICATIONS + WorkManager are present and that Hindi is in the base module.
 
 ## Publish
 1. The first upload of a new app is done by hand in **Play Console** (walkthrough: `docs/PLAY_FIRST_RELEASE.md`).
@@ -34,7 +34,7 @@ INTERNET or advertising-ID permission (BillBuddy must stay offline), that POST_N
 ## Play Console content (`play/`)
 * `listing/<locale>/` title, short and full description (en-US, hi-IN), within Play's limits (`listing.py --dry-run` checks).
 * `release-notes/<ver>.txt` (+ `.hi.txt`), max 500 characters; `<ver>.play-console.txt` is the paste-ready form.
-* `data-safety.md`: answers for App content and Data safety ("no data collected").
+* `data-safety.md`: answers for App content and Data safety (AdMob banner since 1.1.0).
 * `graphics/icon-512.png` (`scripts/make_icons.py`), `graphics/feature-1024x500.png` (`scripts/make_feature_graphic.py`),
   `screenshots/` (`scripts/screenshots.sh`).
 * Public pages (GitHub Pages from `main`), generated from the in-app texts by `python3 scripts/make_legal_pages.py`:

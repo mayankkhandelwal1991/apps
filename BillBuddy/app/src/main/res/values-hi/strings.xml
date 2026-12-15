@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="legal_last_updated">अंतिम अपडेट: 3 दिसंबर 2026</string>
+    <string name="legal_last_updated">अंतिम अपडेट: 15 दिसंबर 2026</string>
 
     <string name="welcome_tagline">कोई भी ड्यू डेट न छूटे</string>
     <string name="welcome_title">आपके सारे बिल और EMI, हर एक से पहले रिमाइंडर के साथ</string>
     <string name="welcome_point_1">बिजली, मोबाइल, क्रेडिट कार्ड, किराया, EMI और सब्सक्रिप्शन एक बार जोड़ें</string>
     <string name="welcome_point_2">हर ड्यू डेट से कुछ दिन पहले रिमाइंडर पाएँ</string>
     <string name="welcome_point_3">पूरा महीना कैलेंडर पर देखें और कितना चुकाना है</string>
-    <string name="welcome_point_4">कोई साइन-अप नहीं, बैंक का कोई एक्सेस नहीं। सब कुछ आपके फ़ोन पर रहता है।</string>
-    <string name="welcome_privacy">BillBuddy बिल नहीं भरता और आपके SMS नहीं पढ़ता। यह सिर्फ़ याद दिलाता है। आपका डेटा फ़ोन से बाहर नहीं जाता; फ़ोन बदलते समय सेटिंग्स से बैकअप फ़ाइल ले लें।</string>
+    <string name="welcome_point_4">कोई साइन-अप नहीं, बैंक का कोई एक्सेस नहीं। आपके बिल आपके फ़ोन पर ही रहते हैं।</string>
+    <string name="welcome_privacy">BillBuddy बिल नहीं भरता और आपके SMS नहीं पढ़ता। यह सिर्फ़ याद दिलाता है। आपके बिल आपके फ़ोन पर ही रहते हैं; फ़ोन बदलते समय सेटिंग्स से बैकअप फ़ाइल ले लें।</string>
     <string name="welcome_start">शुरू करें</string>
     <string name="language_label">भाषा / Language</string>
 
@@ -149,6 +149,8 @@
     <string name="settings_about">ऐप के बारे में</string>
     <string name="settings_privacy">गोपनीयता नीति</string>
     <string name="settings_terms">उपयोग की शर्तें</string>
+    <string name="settings_ad_choices">विज्ञापन गोपनीयता विकल्प</string>
+    <string name="ad_label">विज्ञापन</string>
     <string name="settings_version">वर्शन %1$s</string>
 
     <string name="notif_channel">बिल रिमाइंडर</string>

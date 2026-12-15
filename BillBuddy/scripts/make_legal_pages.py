@@ -68,11 +68,11 @@ def legal(kind: str, title: str) -> str:
 
 
 INDEX = """<h1>BillBuddy</h1>
-<p>Bill, EMI and subscription reminders for India, in English and Hindi. BillBuddy works fully offline:
-no sign-up, no ads, no bank access, and your data never leaves your phone.</p>
+<p>Bill, EMI and subscription reminders for India, in English and Hindi. No sign-up and no bank access, and the
+bills you enter stay on your phone. BillBuddy is free and shows a banner ad, which needs the internet; everything else works offline.</p>
 <ul><li><a href="privacy.html">Privacy policy</a></li><li><a href="terms.html">Terms of use</a></li></ul>
 <p class="muted">Delete your data at any time: delete bills and payments in the app, or clear the app's storage / uninstall it.
-BillBuddy has no account, so there is nothing stored on any server.</p>"""
+BillBuddy has no account, and we keep none of your data on any server.</p>"""
 
 if __name__ == "__main__":
     WEB.mkdir(exist_ok=True)

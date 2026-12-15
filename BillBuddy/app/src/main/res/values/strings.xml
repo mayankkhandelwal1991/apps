@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name" translatable="false">BillBuddy</string>
-    <string name="legal_last_updated">Last updated: 3 December 2026</string>
+    <string name="legal_last_updated">Last updated: 15 December 2026</string>
 
     <string name="welcome_tagline">Never miss a due date</string>
     <string name="welcome_title">All your bills and EMIs, with a reminder before each one</string>
     <string name="welcome_point_1">Add electricity, mobile, credit card, rent, EMIs and subscriptions once</string>
     <string name="welcome_point_2">Get a reminder a few days before each due date</string>
     <string name="welcome_point_3">See the whole month on a calendar and what you have to pay</string>
-    <string name="welcome_point_4">No sign-up, no bank access. Everything stays on your phone.</string>
-    <string name="welcome_privacy">BillBuddy does not pay bills or read your SMS. It only reminds you. Your data never leaves your phone; take a backup file from Settings when you change phones.</string>
+    <string name="welcome_point_4">No sign-up, no bank access. Your bills stay on your phone.</string>
+    <string name="welcome_privacy">BillBuddy does not pay bills or read your SMS. It only reminds you. Your bills stay on your phone; take a backup file from Settings when you change phones.</string>
     <string name="welcome_start">Get started</string>
     <string name="language_label">भाषा / Language</string>
 
@@ -150,6 +150,8 @@
     <string name="settings_about">About</string>
     <string name="settings_privacy">Privacy policy</string>
     <string name="settings_terms">Terms of use</string>
+    <string name="settings_ad_choices">Ad privacy choices</string>
+    <string name="ad_label">Advertisement</string>
     <string name="settings_version">Version %1$s</string>
 
     <string name="notif_channel">Bill reminders</string>

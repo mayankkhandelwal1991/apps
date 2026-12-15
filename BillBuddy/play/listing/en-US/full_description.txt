@@ -25,9 +25,10 @@ SEE YOUR MONTH
 • Calendar: every due date of the month at a glance
 • Paid: what you paid each month, by type
 
-PRIVATE AND OFFLINE
-• No sign-up, no ads, no internet permission
+YOUR BILLS STAY PRIVATE
+• No sign-up, and bills and reminders work offline
+• Free with a small banner ad, the only thing that uses the internet
 • Does not read your SMS and has no access to your bank
-• Your data stays on your phone. Save a backup file (CSV, opens in Excel or Google Sheets) and restore it on a new phone
+• The bills you enter stay on your phone. Save a backup file (CSV, opens in Excel or Google Sheets) and restore it on a new phone
 
 BillBuddy only reminds you. It does not pay bills; you pay through your own bank, biller or UPI app.

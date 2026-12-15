@@ -19,8 +19,8 @@ Grow users → Store presence → Store settings: category **Productivity** (a r
 developer Gmail, website `https://mayankkhandelwal1991.github.io/apps/`.
 
 ## 3. App content (Policy → App content)
-Answer every section from `play/data-safety.md` (privacy policy URL, App access: no restrictions, no ads,
-content rating questionnaire, target audience 18+, Data safety: **no data collected or shared**, financial
+Answer every section from `play/data-safety.md` (privacy policy URL, App access: no restrictions, contains ads,
+content rating questionnaire, target audience 18+, Data safety: **only what the AdMob SDK collects**, financial
 features: none). Permissions are explained in `play/data-safety.md`; no sensitive-permission declaration is
 needed (notifications only, no exact alarms or SMS).
 
@@ -41,7 +41,7 @@ then Dashboard → Apply for production → Production → create release from t
 ### Checklist
 - [ ] App created (Free)
 - [ ] Store settings (category, contact email)
-- [ ] App content complete (Data safety: no data collected)
+- [ ] App content complete (Data safety as in `play/data-safety.md`)
 - [ ] Internal release uploaded, Play App Signing accepted
 - [ ] Store listing EN + HI with graphics
 - [ ] Closed test: 12+ testers × 14 days

@@ -1,0 +1,10 @@
+<en-US>
+• Free app now supported by one small banner ad at the end of your bills list
+• Your bills still stay on your phone and work offline
+• Updated privacy policy
+</en-US>
+<hi-IN>
+• मुफ़्त ऐप अब बिल लिस्ट के आख़िर में एक छोटे बैनर विज्ञापन के साथ
+• आपके बिल पहले की तरह आपके फ़ोन पर ही रहते हैं और ऑफ़लाइन काम करते हैं
+• गोपनीयता नीति अपडेट की गई
+</hi-IN>

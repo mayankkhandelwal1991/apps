@@ -69,7 +69,7 @@ private val Teal = Color(0xFF1FA2B8)
 private val Panel = Color(0xFF12405C)
 private val Rose = Color(0xFFE5484D)
 
-private enum class Screen { HOME, PLAY, SONGS, LESSON }
+private enum class Screen { HOME, PLAY, SONGS, LESSON, COLORS }
 
 /** Sizes follow the screen's height ([u] is one hundredth of it), so phones and tablets look alike. */
 private class Ui(val u: Dp)
@@ -80,6 +80,10 @@ fun App(save: Save, sounds: Sounds, ads: Ads, onStore: (String) -> Unit, onMore:
     var song by rememberSaveable { mutableIntStateOf(0) }
     var instrument by remember { mutableStateOf(save.instrument) }
     var names by remember { mutableStateOf(save.names) }
+    var wallet by remember { mutableStateOf(save.wallet) }
+    var colors by remember { mutableStateOf(save.colors) }
+    fun wallet(w: Wallet) { wallet = w; save.wallet = w }
+    LaunchedEffect(colors) { save.colors = colors }
     LaunchedEffect(instrument) { sounds.instrument = instrument; save.instrument = instrument }
     LaunchedEffect(names) { save.names = names }
 
@@ -93,18 +97,24 @@ fun App(save: Save, sounds: Sounds, ads: Ads, onStore: (String) -> Unit, onMore:
         val nextInstrument = { instrument = Instrument.entries[(instrument.ordinal + 1) % Instrument.entries.size] }
         val nextNames = { names = Names.entries[(names.ordinal + 1) % Names.entries.size] }
         when (screen) {
-            Screen.HOME -> Home(ui, ads, onPlay = { screen = Screen.PLAY }, onSongs = { screen = Screen.SONGS },
+            Screen.HOME -> Home(ui, ads, wallet.coins, colors, onColors = { screen = Screen.COLORS }, onPlay = { screen = Screen.PLAY }, onSongs = { screen = Screen.SONGS },
                 onRate = { onStore("com.mk.piano") }, onKidsQuiz = { onStore("com.mk.kidsquiz") }, onMore = onMore)
-            Screen.PLAY -> FreePlay(ui, save, sounds, instrument, names, nextInstrument, nextNames) { ads.show(); screen = Screen.HOME }
+            Screen.PLAY -> FreePlay(ui, save, sounds, colors, instrument, names, nextInstrument, nextNames) { ads.show(); screen = Screen.HOME }
             Screen.SONGS -> SongList(ui, save, ads, onBack = { screen = Screen.HOME }) { song = it; screen = Screen.LESSON }
-            Screen.LESSON -> LessonScreen(ui, save, sounds, SONGS[song], instrument, names, nextInstrument, nextNames,
-                onNext = { song = (song + 1) % SONGS.size }, onBack = { screen = Screen.SONGS }, onSongOver = ads::show)
+            Screen.LESSON -> LessonScreen(ui, save, sounds, colors, SONGS[song], instrument, names, nextInstrument, nextNames,
+                onNext = { song = (song + 1) % SONGS.size }, onBack = { screen = Screen.SONGS }, onSongOver = ads::show, onEarn = { wallet(wallet.earn(it)) })
+            Screen.COLORS -> ColorShop(ui, save, ads, wallet, colors, onBack = { screen = Screen.HOME },
+                onPick = { c ->
+                    if (wallet.canBuy(c)) wallet(wallet.buy(c))
+                    if (c in wallet.owned) colors = c
+                },
+                onVideoSeen = { wallet(wallet.earn(COINS_PER_VIDEO)) })
         }
     }
 }
 
 @Composable
-private fun Home(ui: Ui, ads: Ads, onPlay: () -> Unit, onSongs: () -> Unit, onRate: () -> Unit, onKidsQuiz: () -> Unit, onMore: () -> Unit) {
+private fun Home(ui: Ui, ads: Ads, coins: Int, colors: KeyColors, onColors: () -> Unit, onPlay: () -> Unit, onSongs: () -> Unit, onRate: () -> Unit, onKidsQuiz: () -> Unit, onMore: () -> Unit) {
     val keys = remember { keysFrom(7) }
     Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally) {
         Spacer(Modifier.height(ui.u * 9))
@@ -117,7 +127,8 @@ private fun Home(ui: Ui, ads: Ads, onPlay: () -> Unit, onSongs: () -> Unit, onRa
         }
         Spacer(Modifier.height(ui.u * 5))
         Row(horizontalArrangement = Arrangement.spacedBy(ui.u * 4), verticalAlignment = Alignment.CenterVertically) {
-            Pill("Rate us", ui, Panel, Color.White, 4.6f, Modifier.width(ui.u * 30).height(ui.u * 11), onClick = onRate)
+            Pill("● $coins  Key colors", ui, Panel, Amber, 4.6f, Modifier.width(ui.u * 42).height(ui.u * 11).semantics { contentDescription = "Key colors, $coins coins" }, onClick = onColors)
+            Pill("Rate us", ui, Panel, Color.White, 4.6f, Modifier.width(ui.u * 26).height(ui.u * 11), onClick = onRate)
             Row(Modifier.width(ui.u * 38).height(ui.u * 11).clip(RoundedCornerShape(ui.u * 3)).background(Panel).tap(onKidsQuiz),
                 Arrangement.Center, Alignment.CenterVertically) {
                 Image(painterResource(R.drawable.kids_quiz), null, Modifier.size(ui.u * 9).clip(RoundedCornerShape(ui.u * 2)))
@@ -129,7 +140,7 @@ private fun Home(ui: Ui, ads: Ads, onPlay: () -> Unit, onSongs: () -> Unit, onRa
         Spacer(Modifier.height(ui.u * 5))
         Canvas(Modifier.fillMaxWidth().weight(1f)) { // just a picture of a keyboard
             val tall = size.height * 1.5f
-            for (k in keys) drawKey(k, tall, if (isBlack(k.note)) Color(0xFF14181C) else Color.White)
+            for (k in keys) drawKey(k, tall, Color(if (isBlack(k.note)) colors.black else colors.white))
         }
         AdBanner(ads)
     }
@@ -139,9 +150,73 @@ private fun Home(ui: Ui, ads: Ads, onPlay: () -> Unit, onSongs: () -> Unit, onRa
 @Composable
 private fun AdBanner(ads: Ads) = AndroidView(factory = { ads.banner() }, modifier = Modifier.fillMaxWidth())
 
+/** Colours for the keys, bought with coins. The video is a plain, labelled choice; there is no banner here. */
+@Composable
+private fun ColorShop(
+    ui: Ui, save: Save, ads: Ads, wallet: Wallet, colors: KeyColors,
+    onBack: () -> Unit, onPick: (KeyColors) -> Unit, onVideoSeen: () -> Unit,
+) {
+    var watched by remember { mutableStateOf(save.watched) }
+    val today = System.currentTimeMillis() / 86_400_000
+    val left = watched.left(today)
+    LaunchedEffect(left, ads.ready) { if (left > 0) ads.loadVideo() }
+    Column(Modifier.fillMaxSize().padding(horizontal = ui.u * 2)) {
+        Row(Modifier.fillMaxWidth().height(ui.u * 20), verticalAlignment = Alignment.CenterVertically) {
+            Bar("‹", ui, 13f, "Back", onClick = onBack)
+            Spacer(Modifier.width(ui.u * 4))
+            Words("Key colors", ui, 8f, Color.White)
+            Spacer(Modifier.weight(1f))
+            Words("● ${wallet.coins} coins", ui, 7f, Amber)
+            Spacer(Modifier.width(ui.u * 4))
+        }
+        Column(Modifier.fillMaxWidth().weight(1f), Arrangement.spacedBy(ui.u * 3)) {
+            KeyColors.entries.chunked(3).forEach { row ->
+                Row(Modifier.fillMaxWidth().weight(1f), Arrangement.spacedBy(ui.u * 3)) {
+                    for (c in row) {
+                        val state = when {
+                            c == colors -> "Using"
+                            c in wallet.owned -> "Use"
+                            else -> "● ${c.price}"
+                        }
+                        Row(Modifier.weight(1f).fillMaxHeight().clip(RoundedCornerShape(ui.u * 3)).background(Panel)
+                            .border(ui.u * 0.7f, if (c == colors) Amber else Color.Transparent, RoundedCornerShape(ui.u * 3))
+                            .semantics { contentDescription = "${c.label} keys" }.tap { onPick(c) }.padding(ui.u * 3),
+                            Arrangement.spacedBy(ui.u * 3), Alignment.CenterVertically) {
+                            Swatch(c, Modifier.width(ui.u * 18).fillMaxHeight())
+                            Column {
+                                Words(c.label, ui, 5.4f, Color.White)
+                                Words(state, ui, 5f, if (c in wallet.owned || wallet.canBuy(c)) Amber else Color(0xFF8FB3C4))
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        Row(Modifier.fillMaxWidth().height(ui.u * 21), Arrangement.spacedBy(ui.u * 4), Alignment.CenterVertically) {
+            Column(Modifier.weight(1f)) {
+                Words("Finish a song: $COINS_PER_STAR coins for each star.", ui, 4.4f, Color.White)
+                Words("All songs and sounds are free. Coins are not real money.", ui, 3.8f, Color(0xFFB9D9E8))
+            }
+            val on = left > 0 && ads.videoReady
+            Pill(when { left == 0 -> "No more videos today"; on -> "Ad: watch a video, +$COINS_PER_VIDEO"; else -> "No video right now" }, ui,
+                if (on) Teal else Panel.copy(alpha = 0.5f), if (on) Color.White else Color(0x99FFFFFF), 4.4f,
+                Modifier.width(ui.u * 60).height(ui.u * 13).semantics { contentDescription = "Watch a video ad" }) {
+                if (on) ads.showVideo { watched = watched.plusOne(today); save.watched = watched; onVideoSeen() }
+            }
+        }
+    }
+}
+
+@Composable
+private fun Swatch(c: KeyColors, modifier: Modifier) = Canvas(modifier.clip(RoundedCornerShape(8))) {
+    val w = size.width / 3
+    for (i in 0..2) drawRect(Color(c.white), Offset(i * w + w * 0.04f, 0f), Size(w * 0.92f, size.height))
+    for (i in 1..2) drawRect(Color(c.black), Offset(i * w - w * 0.3f, 0f), Size(w * 0.6f, size.height * 0.6f))
+}
+
 @Composable
 private fun FreePlay(
-    ui: Ui, save: Save, sounds: Sounds, instrument: Instrument, names: Names,
+    ui: Ui, save: Save, sounds: Sounds, colors: KeyColors, instrument: Instrument, names: Names,
     nextInstrument: () -> Unit, nextNames: () -> Unit, onBack: () -> Unit,
 ) {
     var octave by rememberSaveable { mutableIntStateOf(1) }
@@ -187,7 +262,7 @@ private fun FreePlay(
             Bar("◄", ui, 13f, "Lower notes", on = octave > 0) { octave-- }
             Bar("►", ui, 13f, "Higher notes", on = octave < STARTS.lastIndex) { octave++ }
         }
-        Keyboard(STARTS[octave], sounds, names, Modifier.fillMaxSize(), lit = lit.keys) { n ->
+        Keyboard(STARTS[octave], sounds, colors, names, Modifier.fillMaxSize(), lit = lit.keys) { n ->
             if (recording) {
                 val now = SystemClock.elapsedRealtime()
                 if (taken.isEmpty()) began = now
@@ -225,8 +300,8 @@ private fun SongList(ui: Ui, save: Save, ads: Ads, onBack: () -> Unit, onPick: (
 
 @Composable
 private fun LessonScreen(
-    ui: Ui, save: Save, sounds: Sounds, song: Song, instrument: Instrument, names: Names,
-    nextInstrument: () -> Unit, nextNames: () -> Unit, onNext: () -> Unit, onBack: () -> Unit, onSongOver: () -> Unit,
+    ui: Ui, save: Save, sounds: Sounds, colors: KeyColors, song: Song, instrument: Instrument, names: Names,
+    nextInstrument: () -> Unit, nextNames: () -> Unit, onNext: () -> Unit, onBack: () -> Unit, onSongOver: () -> Unit, onEarn: (Int) -> Unit,
 ) {
     var attempt by remember(song) { mutableIntStateOf(0) }
     val lesson = remember(song, attempt) { Lesson(song) }
@@ -252,7 +327,7 @@ private fun LessonScreen(
         listening = false
     }
     LaunchedEffect(lesson, done) {
-        if (lesson.finished) { save.stars(song, lesson.stars); delay(900); over = true }
+        if (lesson.finished) { save.stars(song, lesson.stars); onEarn(lesson.stars * COINS_PER_STAR); delay(900); over = true }
     }
 
     Box(Modifier.fillMaxSize()) {
@@ -270,7 +345,7 @@ private fun LessonScreen(
                 Bar(namesLabel(names), ui, 22f, "Key names", onClick = nextNames)
                 Bar(if (listening) "■ Stop" else "▶ Listen", ui, 28f, if (listening) "Stop listening" else "Listen", Teal) { listening = !listening }
             }
-            Keyboard(STARTS[1], sounds, names, Modifier.fillMaxSize(),
+            Keyboard(STARTS[1], sounds, colors, names, Modifier.fillMaxSize(),
                 lit = setOfNotNull(showing), target = if (listening || done == song.notes.size) null else song.notes[done].note,
                 shake = wrong) { n ->
                 if (!listening && !lesson.finished) { lesson.press(n); done = lesson.done; wrong = lesson.mistakes }
@@ -283,6 +358,7 @@ private fun LessonScreen(
                 Spacer(Modifier.height(ui.u * 3))
                 Stars(lesson.stars, ui, 16f)
                 Words(if (wrong == 1) "1 wrong key" else "$wrong wrong keys", ui, 5f, Color(0xFFB9D9E8))
+                Words("+${lesson.stars * COINS_PER_STAR} coins", ui, 5f, Amber)
                 Spacer(Modifier.height(ui.u * 6))
                 Row(horizontalArrangement = Arrangement.spacedBy(ui.u * 4)) {
                     // A finished song is a natural break for a full-screen ad (at most one a minute).
@@ -298,7 +374,7 @@ private fun LessonScreen(
 /** The piano. Any number of fingers; sliding plays every key on the way. */
 @Composable
 private fun Keyboard(
-    start: Int, sounds: Sounds, names: Names, modifier: Modifier,
+    start: Int, sounds: Sounds, colors: KeyColors, names: Names, modifier: Modifier,
     lit: Set<Int> = emptySet(), target: Int? = null, shake: Int = 0, onPress: (Int) -> Unit,
 ) {
     val keys = remember(start) { keysFrom(start) }
@@ -337,15 +413,15 @@ private fun Keyboard(
                 k.note in down && bad && target != null && k.note != target -> Rose
                 k.note in down || k.note in lit -> Teal
                 k.note == target -> Amber
-                black -> Color(0xFF14181C)
-                else -> Color.White
+                black -> Color(colors.black)
+                else -> Color(colors.white)
             }
             drawKey(k, size.height, color)
             val label = keyName(k.note, names)
             if (label.isNotEmpty() && (!black || k.note == target)) {
                 val px = (k.right - k.left) * size.width * if (black) 0.34f else if (names == Names.SARGAM) 0.26f else 0.32f
                 val t = measurer.measure(label, TextStyle(
-                    if (color == Color.White) Color(0xFF5C6B75) else Color.Black, px.toSp(), FontWeight.Bold))
+                    if (color == Color(colors.white)) Color(0xFF4A5862) else Color.Black, px.toSp(), FontWeight.Bold))
                 drawText(t, topLeft = Offset((k.left + k.right) / 2 * size.width - t.size.width / 2f, k.bottom * size.height - t.size.height * 1.5f))
             }
         }

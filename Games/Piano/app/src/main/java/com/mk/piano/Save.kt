@@ -16,6 +16,18 @@ class Save(context: Context) {
         get() = Recording.parse(p.getString("recording", "").orEmpty())
         set(v) = p.edit { putString("recording", v.toString()) }
 
+    var wallet: Wallet
+        get() = Wallet(p.getInt("coins", 0), p.getStringSet("colors", null).orEmpty().mapNotNull(::color).toSet() + KeyColors.CLASSIC)
+        set(v) = p.edit { putInt("coins", v.coins); putStringSet("colors", v.owned.map { it.name }.toSet()) }
+    var colors: KeyColors
+        get() = color(p.getString("color", null)) ?: KeyColors.CLASSIC
+        set(v) = p.edit { putString("color", v.name) }
+    var watched: Watched
+        get() = Watched(p.getLong("video_day", 0), p.getInt("video_count", 0))
+        set(v) = p.edit { putLong("video_day", v.day); putInt("video_count", v.count) }
+
+    private fun color(name: String?) = KeyColors.entries.firstOrNull { it.name == name }
+
     fun stars(song: Song) = p.getInt("stars_${song.title}", 0)
     fun stars(song: Song, n: Int) { if (n > stars(song)) p.edit { putInt("stars_${song.title}", n) } }
 }

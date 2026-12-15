@@ -19,8 +19,8 @@ android {
         applicationId = "com.mk.balloonCrush" // must never change: this is the app on Google Play
         minSdk = 24
         targetSdk = 36
-        versionCode = 7 // Play already has 6
-        versionName = "7.0"
+        versionCode = 8 // Play already has 7
+        versionName = "8.0"
     }
 
     signingConfigs {
@@ -48,11 +48,11 @@ android {
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             signingConfig = signingConfigs.findByName("release")
-            // The same AdMob app and interstitial the live version 4 uses.
+            // AdMob app Balloon Pop; "new_banner", "new_Interstitial", "new_Rewarded" units (v8).
             manifestPlaceholders["admobAppId"] = "ca-app-pub-6850862418034067~6851124518"
-            buildConfigField("String", "AD_INTERSTITIAL", "\"ca-app-pub-6850862418034067/4963327778\"")
-            buildConfigField("String", "AD_BANNER", "\"ca-app-pub-6850862418034067/7589491114\"")
-            buildConfigField("String", "AD_REWARDED", "\"ca-app-pub-6850862418034067/3458674412\"")
+            buildConfigField("String", "AD_INTERSTITIAL", "\"ca-app-pub-6850862418034067/8932359729\"")
+            buildConfigField("String", "AD_BANNER", "\"ca-app-pub-6850862418034067/2558523068\"")
+            buildConfigField("String", "AD_REWARDED", "\"ca-app-pub-6850862418034067/1819981458\"")
         }
     }
 

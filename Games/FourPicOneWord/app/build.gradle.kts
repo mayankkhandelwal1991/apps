@@ -19,8 +19,8 @@ android {
         applicationId = "com.mk.fourpiconeword" // must never change: this is the app on Google Play
         minSdk = 24
         targetSdk = 36
-        versionCode = 37 // Play already has 36
-        versionName = "37.0"
+        versionCode = 38 // Play already has 37
+        versionName = "38.0"
     }
 
     signingConfigs {
@@ -47,10 +47,10 @@ android {
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             signingConfig = signingConfigs.findByName("release")
-            // The same AdMob app and interstitial the live version 34 uses.
+            // AdMob app 4 PIC 1 WORD; "new_Interstitial" and "new_Rewarded" units (v38).
             manifestPlaceholders["admobAppId"] = "ca-app-pub-6850862418034067~4617309633"
-            buildConfigField("String", "AD_INTERSTITIAL", "\"ca-app-pub-6850862418034067/7570776038\"")
-            buildConfigField("String", "AD_REWARDED", "\"ca-app-pub-6850862418034067/7875899797\"")
+            buildConfigField("String", "AD_INTERSTITIAL", "\"ca-app-pub-6850862418034067/8106876560\"")
+            buildConfigField("String", "AD_REWARDED", "\"ca-app-pub-6850862418034067/1768010564\"")
         }
     }
 

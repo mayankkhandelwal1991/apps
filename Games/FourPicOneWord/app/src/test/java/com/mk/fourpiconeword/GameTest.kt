@@ -36,6 +36,14 @@ class GameTest {
         assertEquals(levels.size, migratedIndex(levels, 260))
     }
 
+    @Test fun startingALevelNeverBlocksOrGoesNegative() {
+        assertEquals(5, afterStart(10))
+        assertEquals(0, afterStart(5))
+        assertEquals(0, afterStart(3))
+        assertEquals(0, afterStart(0))
+        assertTrue("a solved level still earns", afterStart(WIN_COINS) > 0)
+    }
+
     @Test fun ratingNeverFallsOnAnAdLevel() {
         val asks = (1..203).filter(::asksRating)
         assertEquals(listOf(3, 13, 23), asks.take(3))

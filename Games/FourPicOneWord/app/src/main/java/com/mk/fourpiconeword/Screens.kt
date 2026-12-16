@@ -60,23 +60,33 @@ private sealed interface Popup {
     data object Rate : Popup
     data class Hint(val cost: Int) : Popup
     data object Video : Popup
+    data object Loading : Popup
     data class Oops(val text: String) : Popup
 }
 
 @Composable
 fun App(
-    levels: List<Level>, save: Save, onAd: (next: () -> Unit) -> Unit, videoReady: () -> Boolean, onVideo: (onReward: () -> Unit) -> Unit, onRate: () -> Unit, onKidsQuiz: () -> Unit, onMore: () -> Unit, onExit: () -> Unit) {
+    levels: List<Level>, save: Save, onAd: (next: () -> Unit) -> Unit, findVideo: (then: (Boolean) -> Unit) -> Unit, onVideo: (onReward: () -> Unit) -> Unit, onRate: () -> Unit, onKidsQuiz: () -> Unit, onMore: () -> Unit, onExit: () -> Unit) {
     var screen by rememberSaveable { mutableStateOf("home") }
     var popup by remember { mutableStateOf<Popup?>(null) }
     var level by remember { mutableIntStateOf(save.level) }
     var coins by remember { mutableIntStateOf(save.coins) }
     var hints by remember { mutableIntStateOf(save.hints) }
 
+    /** Opens the current level; a level not opened before costs a few coins. */
+    fun open() {
+        if (save.started != level) {
+            save.started = level
+            coins = afterStart(coins); save.coins = coins
+        }
+        screen = "game"
+    }
+
     fun play() {
         if (level >= levels.size) { // everything solved: start again, keeping the coins
             save.level = 0; level = 0; hints = 0
         }
-        screen = "game"
+        open()
     }
 
     fun rate() { save.rated = true; onRate() }
@@ -102,8 +112,7 @@ fun App(
                         val cost = if (hints == 0) HINT1_COST else HINT2_COST
                         popup = when {
                             hints >= 2 -> Popup.Oops("You have already taken hints. No more hints are available.")
-                            coins < cost && videoReady() -> Popup.Video
-                            coins < cost -> Popup.Oops("You don't have sufficient gold to take hint.")
+                            coins < cost -> Popup.Video
                             else -> Popup.Hint(cost)
                         }
                     },
@@ -114,13 +123,13 @@ fun App(
                         screen = "won"
                     })
             }
-            "won" -> WonScreen(stage, maxHeight,
+            "won" -> WonScreen(stage, maxHeight, nextCost = if (save.level < levels.size) START_COST else 0,
                 onHome = ::home,
                 onNext = {
                     fun next() {
                         level = save.level; hints = 0
                         if (level < levels.size) {
-                            screen = "game"
+                            open()
                             if (!save.rated && asksRating(level)) popup = Popup.Rate
                         } else { screen = "home"; popup = Popup.Finished }
                     }
@@ -141,7 +150,15 @@ fun App(
                             hints++; save.hints = hints
                         }
                         is Popup.Rate -> rate()
-                        is Popup.Video -> onVideo { hints++; save.hints = hints } // free hint
+                        is Popup.Video -> { // free hint
+                            popup = Popup.Loading
+                            findVideo { ready ->
+                                if (popup == Popup.Loading) { // not cancelled meanwhile
+                                    popup = if (ready) null else Popup.Oops("No video is available right now. Please try again later.")
+                                    if (ready) onVideo { hints++; save.hints = hints }
+                                }
+                            }
+                        }
                         else -> {}
                     }
                 })
@@ -209,7 +226,7 @@ private fun GameScreen(
 }
 
 @Composable
-private fun WonScreen(s: Stage, height: Dp, onHome: () -> Unit, onNext: () -> Unit) {
+private fun WonScreen(s: Stage, height: Dp, nextCost: Int, onHome: () -> Unit, onNext: () -> Unit) {
     // Keep the picture's own proportions (cut off at the bottom on wide screens), or stretch it on squarer ones.
     BoxWithConstraints(Modifier.fillMaxSize()) {
         val h = maxOf(height, maxWidth * (720f / 1280f))
@@ -219,6 +236,7 @@ private fun WonScreen(s: Stage, height: Dp, onHome: () -> Unit, onNext: () -> Un
     val y = maxOf(s.h * 0.885f, 0f)
     Pic(R.drawable.btn_home, "Home", s.at(512f, y, 120f, 120f), onHome)
     Pic(R.drawable.btn_next, "Next", s.at(768f, y, 120f, 120f), onNext)
+    if (nextCost > 0) Label("Next level: $nextCost gold", s.at(1010f, y, 320f, 60f), 32f, Color.Black, s)
 }
 
 @Composable
@@ -231,6 +249,7 @@ private fun PopupBox(s: Stage, p: Popup, promo: Boolean, onKidsQuiz: () -> Unit,
         is Popup.Quit -> "Quit ?" to "Do you really want to quit ?"
         is Popup.Hint -> "Hint ?" to "Do you want this hint for cost ${p.cost} gold."
         is Popup.Video -> "Free hint ?" to "Not enough gold. Watch a short video to get this hint free ?"
+        is Popup.Loading -> "Free hint" to "Getting your video…"
         is Popup.Oops -> "Oops !" to p.text
         is Popup.Rate -> "Rate us" to "Do you like this game ? Please rate it on Google Play."
         is Popup.Finished -> "Well done !" to "You have completed all the levels !"
@@ -251,6 +270,7 @@ private fun PopupBox(s: Stage, p: Popup, promo: Boolean, onKidsQuiz: () -> Unit,
             Pic(R.drawable.no_btn, "No", s.at(517f, y, 120f, 120f), onNo)
             Pic(R.drawable.yes_btn, "Yes", s.at(763f, y, 120f, 120f), onYes)
         }
+        is Popup.Loading -> Pic(R.drawable.no_btn, "Cancel", s.at(640f, y, 120f, 120f), onNo)
         else -> Pic(R.drawable.btn_okay, "Ok", s.at(640f, y, 120f, 120f), onNo)
     }
 }

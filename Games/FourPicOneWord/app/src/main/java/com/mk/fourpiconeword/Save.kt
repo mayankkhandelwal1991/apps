@@ -19,6 +19,11 @@ class Save(context: Context, levels: List<Level>) {
         get() = p.getInt("hints", 0)
         set(v) = p.edit { putInt("hints", v) }
 
+    /** The last level whose start was paid for, so leaving and coming back costs nothing. */
+    var started: Int
+        get() = p.getInt("started", 0)
+        set(v) = p.edit { putInt("started", v) }
+
     /** The player has tapped "rate": never ask again. */
     var rated: Boolean
         get() = p.getBoolean("rated", false)
@@ -35,5 +40,6 @@ class Save(context: Context, levels: List<Level>) {
             level = migratedIndex(levels, oldInt("THEME_1_LEVEL_NUMBER").coerceAtLeast(1))
             coins = oldInt("gold_coin_value").coerceAtLeast(0)
         }
+        if (!p.contains("started")) started = level // the first level, or the one being played before version 40, is free
     }
 }

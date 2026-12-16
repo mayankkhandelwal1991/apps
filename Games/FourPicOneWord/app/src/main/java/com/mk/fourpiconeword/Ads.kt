@@ -73,17 +73,26 @@ class Ads(private val activity: Activity) {
         if (rewarded != null || loadingR || activity.isDestroyed) return
         loadingR = true
         RewardedAd.load(activity, BuildConfig.AD_REWARDED, AdRequest.Builder().build(), object : RewardedAdLoadCallback() {
-            override fun onAdLoaded(a: RewardedAd) { rewarded = a; loadingR = false; failsR = 0 }
+            override fun onAdLoaded(a: RewardedAd) { rewarded = a; loadingR = false; failsR = 0; answer(true) }
             override fun onAdFailedToLoad(e: LoadAdError) {
                 loadingR = false
                 Log.w("FourPicAds", "Video not loaded: ${e.code} ${e.message}")
+                answer(false)
                 if (++failsR <= 4) handler.postDelayed(::loadRewarded, 15_000L shl failsR)
             }
         })
     }
 
-    /** True when a video is ready to play. */
-    fun videoReady(): Boolean = (rewarded != null).also { if (!it) loadRewarded() }
+    private var waiting: ((Boolean) -> Unit)? = null
+
+    private fun answer(ready: Boolean) { waiting?.also { waiting = null }?.invoke(ready) }
+
+    /** Calls [then] with true once a video is ready to play, or with false if none can be had now. */
+    fun findVideo(then: (Boolean) -> Unit) {
+        if (rewarded != null) return then(true)
+        waiting = then
+        loadRewarded()
+    }
 
     /** Plays the video; [onReward] runs only if the player watched it to the end. */
     fun showVideo(onReward: () -> Unit) {

@@ -19,8 +19,8 @@ android {
         applicationId = "com.mk.fourpiconeword" // must never change: this is the app on Google Play
         minSdk = 24
         targetSdk = 36
-        versionCode = 38 // Play already has 37
-        versionName = "38.0"
+        versionCode = 39 // Play already has 38
+        versionName = "39.0"
     }
 
     signingConfigs {

@@ -55,7 +55,6 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
-import androidx.compose.ui.viewinterop.AndroidView
 import kotlinx.coroutines.delay
 import kotlin.math.roundToInt
 
@@ -141,14 +140,11 @@ fun App(save: Save, sounds: Sounds, ads: Ads, visible: Boolean, onRate: () -> Un
                 if (screen == Screen.OVER) GameOver(s, g.score, save.best(g.theme),
                     canRevive = !g.revived && ads.videoReady(),
                     onRevive = tap { ads.showVideo { g.revive(); screen = Screen.READY } },
-                    onContinue = tap { ready(g.theme); ads.show() },
+                    onContinue = tap { ads.between { ready(g.theme) } },
                     onRate = tap(onRate),
-                    onHome = tap { screen = Screen.HOME; ads.show() })
+                    onHome = tap { screen = Screen.HOME })
             }
         }
-
-        if (screen == Screen.HOME || screen == Screen.THEMES)
-            AndroidView(factory = { ads.banner() }, modifier = Modifier.align(Alignment.BottomCenter))
 
         ask?.let { a ->
             Card(s) {

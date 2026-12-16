@@ -18,7 +18,7 @@ class MainActivity : ComponentActivity() {
         val levels = parseLevels(assets.open("levels.txt").bufferedReader().use { it.readText() })
         val save = Save(this, levels)
         val ads = Ads(this).apply { start() }
-        setContent { App(levels, save, onAd = ads::show, videoReady = ads::videoReady, onVideo = ads::showVideo, onRate = { store("com.mk.fourpiconeword") }, onKidsQuiz = { store("com.mk.kidsquiz") }, onMore = ::moreGames, onExit = ::finish) }
+        setContent { App(levels, save, onAd = ads::between, videoReady = ads::videoReady, onVideo = ads::showVideo, onRate = { store("com.mk.fourpiconeword") }, onKidsQuiz = { store("com.mk.kidsquiz") }, onMore = ::moreGames, onExit = ::finish) }
     }
 
     override fun onWindowFocusChanged(hasFocus: Boolean) {

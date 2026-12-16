@@ -65,7 +65,7 @@ private sealed interface Popup {
 
 @Composable
 fun App(
-    levels: List<Level>, save: Save, onAd: () -> Unit, videoReady: () -> Boolean, onVideo: (onReward: () -> Unit) -> Unit, onRate: () -> Unit, onKidsQuiz: () -> Unit, onMore: () -> Unit, onExit: () -> Unit) {
+    levels: List<Level>, save: Save, onAd: (next: () -> Unit) -> Unit, videoReady: () -> Boolean, onVideo: (onReward: () -> Unit) -> Unit, onRate: () -> Unit, onKidsQuiz: () -> Unit, onMore: () -> Unit, onExit: () -> Unit) {
     var screen by rememberSaveable { mutableStateOf("home") }
     var popup by remember { mutableStateOf<Popup?>(null) }
     var level by remember { mutableIntStateOf(save.level) }
@@ -80,7 +80,7 @@ fun App(
     }
 
     fun rate() { save.rated = true; onRate() }
-    fun home() { level = save.level; hints = 0; screen = "home"; onAd() }
+    fun home() { level = save.level; hints = 0; screen = "home" }
 
     BackHandler {
         when {
@@ -112,17 +112,19 @@ fun App(
                         coins += WIN_COINS; save.coins = coins
                         save.level = level + 1 // also clears this level's hints
                         screen = "won"
-                        if ((level + 1) % AD_EVERY == 0) onAd()
                     })
             }
             "won" -> WonScreen(stage, maxHeight,
                 onHome = ::home,
                 onNext = {
-                    level = save.level; hints = 0
-                    if (level < levels.size) {
-                        screen = "game"
-                        if (!save.rated && asksRating(level)) popup = Popup.Rate
-                    } else { screen = "home"; popup = Popup.Finished }
+                    fun next() {
+                        level = save.level; hints = 0
+                        if (level < levels.size) {
+                            screen = "game"
+                            if (!save.rated && asksRating(level)) popup = Popup.Rate
+                        } else { screen = "home"; popup = Popup.Finished }
+                    }
+                    if (save.level % AD_EVERY == 0) onAd(::next) else next()
                 })
             else -> HomeScreen(stage, onStart = ::play, onRate = ::rate, onKidsQuiz = onKidsQuiz, onMore = onMore)
         }
@@ -133,14 +135,13 @@ fun App(
                 onYes = {
                     popup = null
                     when (p) {
-                        is Popup.Quit -> if (screen == "game") { screen = "home"; onAd() } else onExit()
+                        is Popup.Quit -> if (screen == "game") screen = "home" else onExit()
                         is Popup.Hint -> {
                             coins -= p.cost; save.coins = coins
                             hints++; save.hints = hints
-                            onAd()
                         }
                         is Popup.Rate -> rate()
-                        is Popup.Video -> onVideo { hints++; save.hints = hints } // free hint, no extra full-screen ad
+                        is Popup.Video -> onVideo { hints++; save.hints = hints } // free hint
                         else -> {}
                     }
                 })

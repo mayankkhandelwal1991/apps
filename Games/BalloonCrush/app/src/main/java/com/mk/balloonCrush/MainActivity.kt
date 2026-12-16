@@ -26,9 +26,9 @@ class MainActivity : ComponentActivity() {
         setContent { App(save, sounds, ads, visible.value, onRate = ::rate, onExit = ::finish) }
     }
 
-    override fun onResume() { super.onResume(); visible.value = true; sounds.visible(true); ads.resume() }
-    override fun onPause() { ads.pause(); sounds.visible(false); visible.value = false; super.onPause() }
-    override fun onDestroy() { ads.destroy(); sounds.release(); super.onDestroy() }
+    override fun onResume() { super.onResume(); visible.value = true; sounds.visible(true) }
+    override fun onPause() { sounds.visible(false); visible.value = false; super.onPause() }
+    override fun onDestroy() { sounds.release(); super.onDestroy() }
 
     override fun onWindowFocusChanged(hasFocus: Boolean) {
         super.onWindowFocusChanged(hasFocus)

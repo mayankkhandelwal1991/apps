@@ -15,18 +15,19 @@ import com.google.android.gms.ads.interstitial.InterstitialAdLoadCallback
 import com.google.android.gms.ads.rewarded.RewardedAd
 import com.google.android.gms.ads.rewarded.RewardedAdLoadCallback
 
-private const val GAP_MS = 30_000L // never two ads closer together than this
+private const val GAP_MS = 120_000L // never two ads closer together than this
 
 /**
- * Full-screen ad after every fifth level, after taking a hint, and when leaving a level.
- * Not when leaving the app: Google's ad rules forbid that. Without a network the game simply carries on.
+ * A full-screen ad only between two levels: after every fifth one, when "Next" is tapped. Never after a hint,
+ * on Home or Back, or when leaving the app: AdMob's rules forbid ads that surprise or interfere. Without a network the game simply carries on.
  * A rewarded video is offered only when the player has too little gold for a hint, and is always optional.
  */
 class Ads(private val activity: Activity) {
     private var ad: InterstitialAd? = null
     private var loading = false
     private var fails = 0
-    private var lastShown = -GAP_MS
+    private var showing = false
+    private var lastShown = SystemClock.elapsedRealtime()
     private val handler = Handler(Looper.getMainLooper())
 
     fun start() {
@@ -50,14 +51,16 @@ class Ads(private val activity: Activity) {
         })
     }
 
-    fun show() {
-        if (SystemClock.elapsedRealtime() - lastShown < GAP_MS) return
-        val a = ad ?: return load()
+    /** Between two levels; at most one every two minutes, none in the first two. [next] runs once the ad is closed, or at once if none is due. */
+    fun between(next: () -> Unit) {
+        if (showing) return // a second quick tap
+        val a = ad
+        if (a == null || SystemClock.elapsedRealtime() - lastShown < GAP_MS) { load(); return next() }
         ad = null
-        lastShown = SystemClock.elapsedRealtime()
+        showing = true
         a.fullScreenContentCallback = object : FullScreenContentCallback() {
-            override fun onAdDismissedFullScreenContent() = load()
-            override fun onAdFailedToShowFullScreenContent(e: AdError) = load()
+            override fun onAdDismissedFullScreenContent() { showing = false; lastShown = SystemClock.elapsedRealtime(); load(); next() }
+            override fun onAdFailedToShowFullScreenContent(e: AdError) { showing = false; load(); next() }
         }
         a.show(activity)
     }

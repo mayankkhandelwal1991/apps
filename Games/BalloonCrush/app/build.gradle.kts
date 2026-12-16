@@ -19,8 +19,8 @@ android {
         applicationId = "com.mk.balloonCrush" // must never change: this is the app on Google Play
         minSdk = 24
         targetSdk = 36
-        versionCode = 8 // Play already has 7
-        versionName = "8.0"
+        versionCode = 9 // Play already has 8
+        versionName = "9.0"
     }
 
     signingConfigs {
@@ -40,7 +40,6 @@ android {
             // Google's official test IDs: never use the real ones while testing.
             manifestPlaceholders["admobAppId"] = "ca-app-pub-3940256099942544~3347511713"
             buildConfigField("String", "AD_INTERSTITIAL", "\"ca-app-pub-3940256099942544/1033173712\"")
-            buildConfigField("String", "AD_BANNER", "\"ca-app-pub-3940256099942544/9214589741\"")
             buildConfigField("String", "AD_REWARDED", "\"ca-app-pub-3940256099942544/5224354917\"")
         }
         release {
@@ -51,7 +50,6 @@ android {
             // AdMob app Balloon Pop; "new_banner", "new_Interstitial", "new_Rewarded" units (v8).
             manifestPlaceholders["admobAppId"] = "ca-app-pub-6850862418034067~6851124518"
             buildConfigField("String", "AD_INTERSTITIAL", "\"ca-app-pub-6850862418034067/8932359729\"")
-            buildConfigField("String", "AD_BANNER", "\"ca-app-pub-6850862418034067/2558523068\"")
             buildConfigField("String", "AD_REWARDED", "\"ca-app-pub-6850862418034067/1819981458\"")
         }
     }

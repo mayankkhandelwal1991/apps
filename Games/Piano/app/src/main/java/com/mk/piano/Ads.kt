@@ -2,14 +2,11 @@ package com.mk.piano
 
 import android.app.Activity
 import android.os.SystemClock
-import android.view.ViewGroup
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import com.google.android.gms.ads.AdError
 import com.google.android.gms.ads.AdRequest
-import com.google.android.gms.ads.AdSize
-import com.google.android.gms.ads.AdView
 import com.google.android.gms.ads.FullScreenContentCallback
 import com.google.android.gms.ads.LoadAdError
 import com.google.android.gms.ads.MobileAds
@@ -20,19 +17,19 @@ import com.google.android.gms.ads.rewarded.RewardedAd
 import com.google.android.gms.ads.rewarded.RewardedAdLoadCallback
 
 /**
- * A banner on the Home and Songs screens only, never next to the keys, and a full-screen ad only
- * after a finished song or when leaving Free Play. The coin video plays only when its own button on
- * the Key colors screen is tapped; nothing ever asks for it. Children use this app too, so every request asks
- * for child-directed, G-rated ads. Without a network the piano simply carries on.
+ * No banners: AdMob stopped ads in version 5 for "ads interfering with content or user interactions".
+ * A full-screen ad only between two songs, when "Next song" is tapped; never on Back, on leaving a
+ * screen or while playing. The coin video plays only when its own labelled button on the Key colors
+ * screen is tapped. Children use this app too, so every request asks for child-directed, G-rated ads.
+ * Without a network the piano simply carries on.
  */
 class Ads(private val activity: Activity) {
     private var ad: InterstitialAd? = null
     private var loading = false
+    private var showing = false
     var ready by mutableStateOf(false)
         private set
-    private var bannerLoaded = false
     private var lastShown = SystemClock.elapsedRealtime()
-    private var view: AdView? = null
 
     fun start() {
         MobileAds.setRequestConfiguration(RequestConfiguration.Builder()
@@ -40,32 +37,12 @@ class Ads(private val activity: Activity) {
             .setMaxAdContentRating(RequestConfiguration.MAX_AD_CONTENT_RATING_G).build())
         Thread {
             MobileAds.initialize(activity.applicationContext) {}
-            activity.runOnUiThread { if (!activity.isDestroyed) { ready = true; load(); loadBanner() } }
+            activity.runOnUiThread { if (!activity.isDestroyed) { ready = true; load() } }
         }.start()
     }
 
-    /** The one banner, reused by every menu. */
-    fun banner(): AdView {
-        val v = view ?: AdView(activity).also {
-            it.adUnitId = BuildConfig.AD_BANNER
-            val m = activity.resources.displayMetrics
-            it.setAdSize(AdSize.getCurrentOrientationAnchoredAdaptiveBannerAdSize(activity, (m.widthPixels / m.density).toInt()))
-            view = it
-        }
-        (v.parent as? ViewGroup)?.removeView(v)
-        loadBanner()
-        return v
-    }
-
-    private fun loadBanner() {
-        val v = view ?: return
-        if (!ready || bannerLoaded) return
-        bannerLoaded = true
-        v.loadAd(AdRequest.Builder().build())
-    }
-
     private fun load() {
-        if (ad != null || loading || activity.isDestroyed) return
+        if (!ready || ad != null || loading || activity.isDestroyed) return
         loading = true
         InterstitialAd.load(activity, BuildConfig.AD_INTERSTITIAL, AdRequest.Builder().build(), object : InterstitialAdLoadCallback() {
             override fun onAdLoaded(a: InterstitialAd) { ad = a; loading = false }
@@ -73,15 +50,16 @@ class Ads(private val activity: Activity) {
         })
     }
 
-    /** At a natural break; at most one a minute, and none in the first minute. */
-    fun show() {
-        if (!ready || SystemClock.elapsedRealtime() - lastShown < 60_000) return
-        val a = ad ?: return load()
+    /** Between two songs; at most one every two minutes, none in the first two. [next] opens the next song once the ad is closed. */
+    fun betweenSongs(next: () -> Unit) {
+        if (showing) return // a second quick tap
+        val a = ad
+        if (a == null || SystemClock.elapsedRealtime() - lastShown < 120_000) { load(); return next() }
         ad = null
-        lastShown = SystemClock.elapsedRealtime()
+        showing = true
         a.fullScreenContentCallback = object : FullScreenContentCallback() {
-            override fun onAdDismissedFullScreenContent() = load()
-            override fun onAdFailedToShowFullScreenContent(e: AdError) = load()
+            override fun onAdDismissedFullScreenContent() { showing = false; lastShown = SystemClock.elapsedRealtime(); load(); next() }
+            override fun onAdFailedToShowFullScreenContent(e: AdError) { showing = false; load(); next() }
         }
         a.show(activity)
     }
@@ -104,14 +82,10 @@ class Ads(private val activity: Activity) {
         val a = video ?: return loadVideo()
         video = null
         a.fullScreenContentCallback = object : FullScreenContentCallback() {
-            // Counts as a full-screen ad, so no other one follows it within a minute.
+            // Counts as a full-screen ad, so no other one follows it within two minutes.
             override fun onAdDismissedFullScreenContent() { lastShown = SystemClock.elapsedRealtime(); loadVideo() }
             override fun onAdFailedToShowFullScreenContent(e: AdError) = loadVideo()
         }
         a.show(activity) { onReward() }
     }
-
-    fun resume() { view?.resume() }
-    fun pause() { view?.pause() }
-    fun destroy() { view?.destroy(); view = null }
 }

@@ -18,8 +18,8 @@ android {
         applicationId = "com.mk.piano" // must never change: this is the app on Google Play
         minSdk = 24
         targetSdk = 36
-        versionCode = 5 // Play already has 4
-        versionName = "5.0"
+        versionCode = 6 // Play already has 5
+        versionName = "6.0"
     }
 
     signingConfigs {
@@ -38,7 +38,6 @@ android {
             applicationIdSuffix = ".debug"
             // Google's official test IDs: never use the real ones while testing.
             manifestPlaceholders["admobAppId"] = "ca-app-pub-3940256099942544~3347511713"
-            buildConfigField("String", "AD_BANNER", "\"ca-app-pub-3940256099942544/9214589741\"")
             buildConfigField("String", "AD_INTERSTITIAL", "\"ca-app-pub-3940256099942544/1033173712\"")
             buildConfigField("String", "AD_REWARDED", "\"ca-app-pub-3940256099942544/5224354917\"")
         }
@@ -49,7 +48,6 @@ android {
             signingConfig = signingConfigs.findByName("release")
             // AdMob app "Piano Play"
             manifestPlaceholders["admobAppId"] = "ca-app-pub-6850862418034067~4107291633"
-            buildConfigField("String", "AD_BANNER", "\"ca-app-pub-6850862418034067/8285408431\"")
             buildConfigField("String", "AD_INTERSTITIAL", "\"ca-app-pub-6850862418034067/8118688838\"")
             buildConfigField("String", "AD_REWARDED", "\"ca-app-pub-6850862418034067/9699993984\"") // "new_Rewarded"
         }

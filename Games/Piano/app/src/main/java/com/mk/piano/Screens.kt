@@ -60,7 +60,6 @@ import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.viewinterop.AndroidView
 import kotlinx.coroutines.delay
 
 private val Night = Brush.verticalGradient(listOf(Color(0xFF0A3450), Color(0xFF03121F)))
@@ -88,7 +87,6 @@ fun App(save: Save, sounds: Sounds, ads: Ads, onStore: (String) -> Unit, onMore:
     LaunchedEffect(names) { save.names = names }
 
     BackHandler(screen != Screen.HOME) {
-        if (screen == Screen.PLAY) ads.show() // a break: leaving Free Play
         screen = if (screen == Screen.LESSON) Screen.SONGS else Screen.HOME
     }
 
@@ -97,12 +95,12 @@ fun App(save: Save, sounds: Sounds, ads: Ads, onStore: (String) -> Unit, onMore:
         val nextInstrument = { instrument = Instrument.entries[(instrument.ordinal + 1) % Instrument.entries.size] }
         val nextNames = { names = Names.entries[(names.ordinal + 1) % Names.entries.size] }
         when (screen) {
-            Screen.HOME -> Home(ui, ads, wallet.coins, colors, onColors = { screen = Screen.COLORS }, onPlay = { screen = Screen.PLAY }, onSongs = { screen = Screen.SONGS },
+            Screen.HOME -> Home(ui, wallet.coins, colors, onColors = { screen = Screen.COLORS }, onPlay = { screen = Screen.PLAY }, onSongs = { screen = Screen.SONGS },
                 onRate = { onStore("com.mk.piano") }, onKidsQuiz = { onStore("com.mk.kidsquiz") }, onMore = onMore)
-            Screen.PLAY -> FreePlay(ui, save, sounds, colors, instrument, names, nextInstrument, nextNames) { ads.show(); screen = Screen.HOME }
-            Screen.SONGS -> SongList(ui, save, ads, onBack = { screen = Screen.HOME }) { song = it; screen = Screen.LESSON }
+            Screen.PLAY -> FreePlay(ui, save, sounds, colors, instrument, names, nextInstrument, nextNames) { screen = Screen.HOME }
+            Screen.SONGS -> SongList(ui, save, onBack = { screen = Screen.HOME }) { song = it; screen = Screen.LESSON }
             Screen.LESSON -> LessonScreen(ui, save, sounds, colors, SONGS[song], instrument, names, nextInstrument, nextNames,
-                onNext = { song = (song + 1) % SONGS.size }, onBack = { screen = Screen.SONGS }, onSongOver = ads::show, onEarn = { wallet(wallet.earn(it)) })
+                onNext = { ads.betweenSongs { song = (song + 1) % SONGS.size } }, onBack = { screen = Screen.SONGS }, onEarn = { wallet(wallet.earn(it)) })
             Screen.COLORS -> ColorShop(ui, save, ads, wallet, colors, onBack = { screen = Screen.HOME },
                 onPick = { c ->
                     if (wallet.canBuy(c)) wallet(wallet.buy(c))
@@ -114,7 +112,7 @@ fun App(save: Save, sounds: Sounds, ads: Ads, onStore: (String) -> Unit, onMore:
 }
 
 @Composable
-private fun Home(ui: Ui, ads: Ads, coins: Int, colors: KeyColors, onColors: () -> Unit, onPlay: () -> Unit, onSongs: () -> Unit, onRate: () -> Unit, onKidsQuiz: () -> Unit, onMore: () -> Unit) {
+private fun Home(ui: Ui, coins: Int, colors: KeyColors, onColors: () -> Unit, onPlay: () -> Unit, onSongs: () -> Unit, onRate: () -> Unit, onKidsQuiz: () -> Unit, onMore: () -> Unit) {
     val keys = remember { keysFrom(7) }
     Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally) {
         Spacer(Modifier.height(ui.u * 9))
@@ -142,15 +140,10 @@ private fun Home(ui: Ui, ads: Ads, coins: Int, colors: KeyColors, onColors: () -
             val tall = size.height * 1.5f
             for (k in keys) drawKey(k, tall, Color(if (isBlack(k.note)) colors.black else colors.white))
         }
-        AdBanner(ads)
     }
 }
 
-/** The menu banner; takes no room while no ad is loaded. */
-@Composable
-private fun AdBanner(ads: Ads) = AndroidView(factory = { ads.banner() }, modifier = Modifier.fillMaxWidth())
-
-/** Colours for the keys, bought with coins. The video is a plain, labelled choice; there is no banner here. */
+/** Colours for the keys, bought with coins. The video is a plain, labelled choice. */
 @Composable
 private fun ColorShop(
     ui: Ui, save: Save, ads: Ads, wallet: Wallet, colors: KeyColors,
@@ -274,7 +267,7 @@ private fun FreePlay(
 }
 
 @Composable
-private fun SongList(ui: Ui, save: Save, ads: Ads, onBack: () -> Unit, onPick: (Int) -> Unit) {
+private fun SongList(ui: Ui, save: Save, onBack: () -> Unit, onPick: (Int) -> Unit) {
     Column(Modifier.fillMaxSize().padding(horizontal = ui.u * 2)) {
         Row(Modifier.fillMaxWidth().height(ui.u * 20), verticalAlignment = Alignment.CenterVertically) {
             Bar("‹", ui, 13f, "Back", onClick = onBack)
@@ -294,14 +287,13 @@ private fun SongList(ui: Ui, save: Save, ads: Ads, onBack: () -> Unit, onPick: (
                 }
             }
         }
-        AdBanner(ads)
     }
 }
 
 @Composable
 private fun LessonScreen(
     ui: Ui, save: Save, sounds: Sounds, colors: KeyColors, song: Song, instrument: Instrument, names: Names,
-    nextInstrument: () -> Unit, nextNames: () -> Unit, onNext: () -> Unit, onBack: () -> Unit, onSongOver: () -> Unit, onEarn: (Int) -> Unit,
+    nextInstrument: () -> Unit, nextNames: () -> Unit, onNext: () -> Unit, onBack: () -> Unit, onEarn: (Int) -> Unit,
 ) {
     var attempt by remember(song) { mutableIntStateOf(0) }
     val lesson = remember(song, attempt) { Lesson(song) }
@@ -361,10 +353,10 @@ private fun LessonScreen(
                 Words("+${lesson.stars * COINS_PER_STAR} coins", ui, 5f, Amber)
                 Spacer(Modifier.height(ui.u * 6))
                 Row(horizontalArrangement = Arrangement.spacedBy(ui.u * 4)) {
-                    // A finished song is a natural break for a full-screen ad (at most one a minute).
-                    Pill("Songs", ui, Color(0xFF0A2A3F), Color.White, 5f, Modifier.width(ui.u * 28).height(ui.u * 13)) { onSongOver(); onBack() }
-                    Pill("Again", ui, Teal, Color.White, 5f, Modifier.width(ui.u * 28).height(ui.u * 13)) { onSongOver(); attempt++ }
-                    Pill("Next song", ui, Amber, Color.Black, 5f, Modifier.width(ui.u * 32).height(ui.u * 13)) { onSongOver(); onNext() }
+                    // Only "Next song" may show a full-screen ad, before the next song opens (see Ads).
+                    Pill("Songs", ui, Color(0xFF0A2A3F), Color.White, 5f, Modifier.width(ui.u * 28).height(ui.u * 13)) { onBack() }
+                    Pill("Again", ui, Teal, Color.White, 5f, Modifier.width(ui.u * 28).height(ui.u * 13)) { attempt++ }
+                    Pill("Next song", ui, Amber, Color.Black, 5f, Modifier.width(ui.u * 32).height(ui.u * 13)) { onNext() }
                 }
             }
         }

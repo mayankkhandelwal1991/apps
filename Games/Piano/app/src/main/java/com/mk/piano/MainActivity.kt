@@ -26,9 +26,9 @@ class MainActivity : ComponentActivity() {
         setContent { App(save, sounds, ads, ::store, onMore = { open("https://play.google.com/store/apps/developer?id=Mayank+Logic") }) }
     }
 
-    override fun onResume() { super.onResume(); sounds.resume(); ads.resume() }
-    override fun onPause() { sounds.pause(); ads.pause(); super.onPause() }
-    override fun onDestroy() { sounds.close(); ads.destroy(); super.onDestroy() }
+    override fun onResume() { super.onResume(); sounds.resume() }
+    override fun onPause() { sounds.pause(); super.onPause() }
+    override fun onDestroy() { sounds.close(); super.onDestroy() }
 
     override fun onWindowFocusChanged(hasFocus: Boolean) {
         super.onWindowFocusChanged(hasFocus)

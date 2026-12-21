@@ -134,7 +134,6 @@ private fun Studio(onBook: () -> Unit, onDoodle: () -> Unit, onBack: () -> Unit)
                     }
                 }
             }
-            kit.ads.Banner()
         }
     }
 }
@@ -181,7 +180,6 @@ private fun Book(onPick: (Int) -> Unit, onBack: () -> Unit) {
                     }
                 }
             }
-            kit.ads.Banner()
         }
     }
 }
@@ -252,7 +250,7 @@ private fun Colouring(index: Int, onBack: () -> Unit) {
         Text("Your picture is saved in the book.", style = Kid.copy(fontSize = 15.sp, color = Color(0xFF6B6580)))
         BigButton("Keep colouring", p.secondary, Modifier.fillMaxWidth(), emoji = "🖍️", height = 54.dp, fontSize = 19, tag = "done_more") { done = false }
         BigButton("Colouring book", p.primary, Modifier.fillMaxWidth(), emoji = "📖", height = 52.dp, fontSize = 18, tag = "done_book") {
-            kit.ads.levelBreak(kit.activity) { onBack() }
+            onBack()
         }
     }
 }

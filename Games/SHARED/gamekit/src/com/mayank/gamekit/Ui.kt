@@ -218,3 +218,28 @@ fun ToggleRow(emoji: String, label: String, on: Boolean, color: Color, tag: Stri
         ) { Box(Modifier.padding(4.dp).size(26.dp).clip(CircleShape).background(Color.White)) }
     }
 }
+
+/** Small "AD" label: goes on everything that is an advert, including links to our own other games. */
+@Composable
+fun AdTag(modifier: Modifier = Modifier, text: String = "AD") {
+    Text(
+        text, style = Kid.copy(color = Color(0xFF3C3C3C), fontSize = 12.sp),
+        modifier = modifier.clip(RoundedCornerShape(4.dp)).background(Color(0xFFFFD54F)).padding(horizontal = 6.dp, vertical = 2.dp),
+    )
+}
+
+/** Offer to watch a video ad. Flat grey box with an AD label, so a child cannot mistake it for a game button. */
+@Composable
+fun AdOffer(reward: String, tag: String, onClick: () -> Unit) {
+    Row(
+        Modifier.fillMaxWidth().testTag(tag).clip(RoundedCornerShape(8.dp)).background(Color(0xFFF1F1F1))
+            .clickable(role = Role.Button, onClick = onClick).padding(12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        AdTag()
+        Column(Modifier.padding(start = 10.dp)) {
+            Text("Watch a video advert", style = Kid.copy(color = Color(0xFF3C3C3C), fontSize = 15.sp))
+            Text("You get $reward. You can skip this.", style = Kid.copy(color = Color(0xFF5F5F5F), fontSize = 13.sp))
+        }
+    }
+}

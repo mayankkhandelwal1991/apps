@@ -14,15 +14,12 @@ val home = System.getProperty("user.home")
 val signingPropsFile = File(System.getenv("DOTTODOTPICTURES_SIGNING_PROPS") ?: "$home/keystores/$appKey/keystore.properties")
 val signingProps = Properties().apply { if (signingPropsFile.exists()) signingPropsFile.inputStream().use { load(it) } }
 
-// AdMob: real IDs live OUTSIDE the repository (~/keystores/dottodotpictures/admob.properties, see admob/README.md).
-// Without that file every build uses Google's official test IDs, which never earn and are safe to click.
-val admobProps = Properties().apply {
-    val f = File("$home/keystores/$appKey/admob.properties")
-    // One AdMob app shared by all the games; a per-game file, if present, wins.
-    val shared = File("$home/keystores/games/admob.properties")
-    (if (f.exists()) f else shared).takeIf { it.exists() }?.inputStream()?.use { load(it) }
-}
-fun ad(key: String, test: String) = admobProps.getProperty(key) ?: test
+// AdMob IDs of every game are in one file, Games/ads.json. The app ID is fixed at build time (AdMob reads it from the
+// manifest); the ad unit IDs built in here are only the starting values: the game downloads the same file and uses it.
+@Suppress("UNCHECKED_CAST")
+val adIds = ((groovy.json.JsonSlurper().parse(rootDir.resolve("../ads.json")) as Map<String, Any>)["games"]
+    as Map<String, Map<String, Any>>).getValue("com.mayank.dottodotpictures")
+fun ad(key: String) = adIds.getValue(key) as String
 
 android {
     namespace = "com.mayank.dottodotpictures"
@@ -35,11 +32,11 @@ android {
         versionCode = 1
         versionName = "1.0.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-        manifestPlaceholders["admobAppId"] = ad("appId", "ca-app-pub-3940256099942544~3347511713")
-        buildConfigField("String", "AD_BANNER", "\"${ad("banner", "ca-app-pub-3940256099942544/9214589741")}\"")
-        buildConfigField("String", "AD_INTERSTITIAL", "\"${ad("interstitial", "ca-app-pub-3940256099942544/1033173712")}\"")
-        buildConfigField("String", "AD_REWARDED", "\"${ad("rewarded", "ca-app-pub-3940256099942544/5224354917")}\"")
-        buildConfigField("boolean", "ADS_LIVE", "${admobProps.getProperty("appId") != null}")
+        manifestPlaceholders["admobAppId"] = ad("appId")
+        buildConfigField("String", "AD_BANNER", "\"\"")
+        buildConfigField("String", "AD_INTERSTITIAL", "\"${ad("interstitial")}\"")
+        buildConfigField("String", "AD_REWARDED", "\"${ad("rewarded")}\"")
+        buildConfigField("boolean", "ADS_LIVE", "true")
     }
 
     signingConfigs {
@@ -57,7 +54,7 @@ android {
         debug {
             applicationIdSuffix = ".debug"
             versionNameSuffix = "-debug"
-            // Debug builds always show test ads, even when the real IDs file exists.
+            // Debug builds always show test ads and never read ads.json.
             manifestPlaceholders["admobAppId"] = "ca-app-pub-3940256099942544~3347511713"
             buildConfigField("String", "AD_BANNER", "\"ca-app-pub-3940256099942544/9214589741\"")
             buildConfigField("String", "AD_INTERSTITIAL", "\"ca-app-pub-3940256099942544/1033173712\"")

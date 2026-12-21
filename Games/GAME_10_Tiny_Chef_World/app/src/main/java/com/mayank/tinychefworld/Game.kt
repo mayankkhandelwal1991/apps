@@ -266,7 +266,7 @@ private fun Shift(levelNo: Int, onLevels: () -> Unit, onNext: (Int) -> Unit) {
         if (levelNo != Kitchen.DAILY && levelNo < Kitchen.COUNT)
             BigButton("Next day", p.secondary, Modifier.fillMaxWidth(), emoji = "▶️", height = 56.dp, fontSize = 21, tag = "result_next") { kit.ads.levelBreak(kit.activity) { onNext(levelNo + 1) } }
         BigButton(if (levelNo == Kitchen.DAILY) "Back" else "All days", p.primary, Modifier.fillMaxWidth(), emoji = "📅", height = 52.dp, fontSize = 18, tag = "result_levels") {
-            kit.ads.levelBreak(kit.activity) { onLevels() }
+            onLevels()
         }
     }
 }

@@ -79,5 +79,5 @@ Live status: `RELEASE_TRACKER/*.csv`. Plan and rules: `MASTER_PROJECT_PLAN.md`.
 ## Every game has
 `app/` (code), `scripts/` (art, store kit, screenshots, upload key), `play/` (listing, graphics, screenshots,
 data-safety), `admob/README.md`, `docs/` (design, testing, release), `web/privacy.html` (GitHub Pages).
-No sign-up, no in-app purchases, progress stays on the phone. Signing keys and AdMob IDs live in
-`~/keystores/<game>/`, never in git.
+No sign-up, no in-app purchases, progress stays on the phone. Signing keys live in
+`~/keystores/<game>/`, never in git. The AdMob IDs of all games are in `ads.json`, which the games also read online.

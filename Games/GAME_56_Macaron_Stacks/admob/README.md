@@ -1,39 +1,38 @@
 # AdMob for Macaron Stacks
 
 ## Status
-Integrated (Google Mobile Ads SDK `play-services-ads` 25.5.0). **Every build uses Google's test ads** until the
-real IDs file exists. Debug builds always use test ads.
+Integrated (Google Mobile Ads SDK `play-services-ads` 25.5.0). A release build uses the IDs in
+`Games/ads.json`. Debug builds always use test ads.
 
 ## Families compliance (Google Play, verified 2026-12-08)
 - Google AdMob (`play-services-ads`) is on the Families self-certified ads SDK list, "19.0.0 or later"
   (https://support.google.com/googleplay/android-developer/answer/9283445).
-- Every request is child-directed (`TAG_FOR_CHILD_DIRECTED_TREATMENT_TRUE`) with `MAX_AD_CONTENT_RATING_G`,
+- Every request is child-directed (`setAgeRestrictedTreatment(CHILD)`) with `MAX_AD_CONTENT_RATING_G`,
   set before `MobileAds.initialize` (`SHARED/gamekit/.../Ads.kt`). AdMob docs: child-directed requests
   get no personalised ads and no advertising ID.
 - `com.google.android.gms.permission.AD_ID` is removed in the manifest.
 - In AdMob, also mark the app as **designed for children / child-directed** (App settings) and set the
   maximum ad content rating to **G** (Blocking controls → Content rating).
-- The newer `setAgeRestrictedTreatment(CHILD)` API replaces the tag in recent SDK docs; switch to it
-  when updating the SDK.
+- AdMob limits ads to Families-approved ones by itself only if the AdMob app is linked to this game's Play listing and
+  Play Console > Target audience has **only child age groups** (https://support.google.com/admob/answer/6223431).
 
-## Real IDs (never in git)
-All the games share **one AdMob app**: put its IDs in `~/keystores/games/admob.properties` and every game uses them.
-(A per-game file `~/keystores/macaronstacks/admob.properties`, if created later, overrides the shared one for this game.)
-Format:
-```
-appId=ca-app-pub-XXXXXXXXXXXXXXXX~YYYYYYYYYY
-banner=ca-app-pub-XXXXXXXXXXXXXXXX/1111111111
-interstitial=ca-app-pub-XXXXXXXXXXXXXXXX/2222222222
-rewarded=ca-app-pub-XXXXXXXXXXXXXXXX/3333333333
-```
-Then `./gradlew :app:bundleRelease`. `BuildConfig.ADS_LIVE` is true only when this file was used.
+## Real IDs: `Games/ads.json`
+One file holds the IDs of every game, one line per package name. The game downloads it from GitHub Pages at each start,
+so a pushed change reaches players without a new release (GitHub Pages caches it for about 10 minutes).
+- `interstitial`, `rewarded`: ad unit IDs. Changeable at any time. Only units of our own AdMob account are accepted.
+- `ads`: `false` switches this game's ads off.
+- `appId`: AdMob reads it from the manifest, so a changed app ID needs a **new release**.
+
+For now, games without their own AdMob app share the IDs of Animal Rescue Puzzle. Give each game its own AdMob app, linked to its Play listing.
+Offline or if the download fails, the last downloaded IDs are used, else the ones built into the app.
 
 ## Placements
 | Format | Where | Limits |
 |---|---|---|
-| Adaptive banner | Main menu, level map | Not on the puzzle screen, away from game buttons |
-| Interstitial | After a level, when the player taps Next or Levels | Every 3rd level, ≥ 2 min apart, none in the first 2 min |
+| Interstitial | After a level, only on the "Next" button | Every 3rd level, ≥ 2 min apart, none in the first 2 min |
 | Rewarded | Not used | (kit supports it; never required to progress) |
+
+Every ad offer and every link to our other games carries an "AD" label (`AdTag`, `AdOffer` in the shared kit).
 
 ## Testing ads
 - Debug build: Google test ads ("Test Ad" label). Safe to tap.

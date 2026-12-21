@@ -131,7 +131,6 @@ fun SubjectSelect(onPick: (Subject) -> Unit, onBack: () -> Unit) {
                 verticalArrangement = Arrangement.spacedBy(14.dp)) {
                 items(Subject.entries) { s -> SubjectCard(s) { kit.sound.play("tap"); onPick(s) } }
             }
-            kit.ads.Banner()
         }
     }
 }
@@ -421,7 +420,7 @@ fun ResultPanel(stars: Int, line: String, hasNext: Boolean, onAgain: () -> Unit,
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             BigButton("Again", p.primary, Modifier.weight(1f), height = 52.dp, fontSize = 18, tag = "win_again") { onAgain() }
             BigButton("Lessons", p.accent.darker(0.15f), Modifier.weight(1f), height = 52.dp, fontSize = 18, tag = "win_lessons") {
-                kit.ads.levelBreak(kit.activity) { onQuit() }
+                onQuit()
             }
         }
     }

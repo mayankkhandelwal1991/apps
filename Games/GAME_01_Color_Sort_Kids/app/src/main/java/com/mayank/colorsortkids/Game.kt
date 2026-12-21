@@ -128,7 +128,6 @@ private fun LevelSelect(onBack: () -> Unit, onPick: (Int) -> Unit) {
             ) {
                 items((1..Levels.COUNT).toList()) { n -> LevelBubble(n, kit.prefs.unlocked(n), kit.prefs.stars(n), n == first) { onPick(n) } }
             }
-            kit.ads.Banner()
         }
     }
 }
@@ -343,7 +342,7 @@ private fun Puzzle(levelNo: Int, onLevels: () -> Unit, onNext: (Int) -> Unit) {
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             BigButton("Replay", p.primary, Modifier.weight(1f), height = 52.dp, fontSize = 18, tag = "win_replay") { won = false; restart() }
             BigButton(if (levelNo == DAILY) "Menu" else "Levels", p.accent.darker(0.15f), Modifier.weight(1f), height = 52.dp, fontSize = 18, tag = "win_levels") {
-                kit.ads.levelBreak(kit.activity) { onLevels() }
+                onLevels()
             }
         }
     }

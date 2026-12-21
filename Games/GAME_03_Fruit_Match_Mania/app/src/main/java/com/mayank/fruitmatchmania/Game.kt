@@ -57,6 +57,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.mayank.gamekit.AdOffer
 import com.mayank.gamekit.BigButton
 import com.mayank.gamekit.Confetti
 import com.mayank.gamekit.GameBackground
@@ -243,10 +244,10 @@ private fun Match(levelNo: Int, onLevels: () -> Unit, onNext: (Int) -> Unit) {
         Title("Out of moves!")
         Text("So close! Try again?", style = Kid.copy(fontSize = 18.sp, color = Color(0xFF6B6580)))
         BigButton("Try again", p.secondary, Modifier.fillMaxWidth(), emoji = "🔄", height = 56.dp, fontSize = 21, tag = "lose_retry") { round++ }
-        if (kit.ads.rewardedReady) BigButton("+5 moves (watch a video)", p.accent.darker(0.1f), Modifier.fillMaxWidth(), height = 52.dp, fontSize = 16, tag = "lose_more") {
+        BigButton(if (levelNo == DAILY) "Menu" else "Levels", p.primary, Modifier.fillMaxWidth(), emoji = "🏠", height = 50.dp, fontSize = 18, tag = "lose_levels") { onLevels() }
+        if (kit.ads.rewardedReady) AdOffer("5 more moves", tag = "lose_more") {
             kit.ads.showRewarded(kit.activity, onReward = { moves += 5; outOfMoves = false }, onUnavailable = {})
         }
-        BigButton(if (levelNo == DAILY) "Menu" else "Levels", p.primary, Modifier.fillMaxWidth(), emoji = "🏠", height = 50.dp, fontSize = 18, tag = "lose_levels") { onLevels() }
     }
     if (won) {
         LaunchedEffect(Unit) { repeat(stars) { delay(380); kit.sound.play("star", 1f + it * .12f) } }
@@ -260,7 +261,7 @@ private fun Match(levelNo: Int, onLevels: () -> Unit, onNext: (Int) -> Unit) {
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 BigButton("Replay", p.primary, Modifier.weight(1f), height = 52.dp, fontSize = 18, tag = "win_replay") { round++ }
                 BigButton(if (levelNo == DAILY) "Menu" else "Levels", p.accent.darker(0.15f), Modifier.weight(1f), height = 52.dp, fontSize = 18, tag = "win_levels") {
-                    kit.ads.levelBreak(kit.activity) { onLevels() }
+                    onLevels()
                 }
             }
         }

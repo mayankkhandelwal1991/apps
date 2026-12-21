@@ -208,7 +208,7 @@ private fun Meadow(levelNo: Int, onLevels: () -> Unit, onNext: (Int) -> Unit) {
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 BigButton("Replay", p.primary, Modifier.weight(1f), height = 52.dp, fontSize = 18, tag = "win_replay") { round++ }
                 BigButton(if (levelNo == DAILY) "Menu" else "Levels", p.accent.darker(0.15f), Modifier.weight(1f), height = 52.dp, fontSize = 18, tag = "win_levels") {
-                    kit.ads.levelBreak(kit.activity) { onLevels() }
+                    onLevels()
                 }
             }
         }

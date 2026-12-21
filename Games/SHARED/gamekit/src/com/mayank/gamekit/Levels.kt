@@ -63,7 +63,6 @@ fun LevelSelect(count: Int, onBack: () -> Unit, onPick: (Int) -> Unit) {
             ) {
                 items((1..count).toList()) { n -> LevelBubble(n, kit.prefs.unlocked(n), kit.prefs.stars(n), n == first) { onPick(n) } }
             }
-            kit.ads.Banner()
         }
     }
 }

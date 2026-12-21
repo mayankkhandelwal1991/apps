@@ -62,12 +62,13 @@ Data types (collected **and** shared, by AdMob; not linked to an identity; proce
 | App info and performance → Crash logs, Diagnostics | Analytics; Fraud prevention |
 | Device or other IDs | Advertising or marketing; Fraud prevention (the advertising ID itself is not available: AD_ID removed, child-directed) |
 
-The developer collects nothing: no analytics, no crash reporting, no server.
+The developer collects nothing: no analytics, no crash reporting. The game downloads one public file
+(`Games/ads.json` on GitHub Pages) with its ad unit IDs and sends nothing about the player.
 
 ## Permissions (what the reviewer sees)
 | Permission | Why |
 |---|---|
-| `INTERNET`, `ACCESS_NETWORK_STATE` | Loading ads (AdMob). The game itself works fully offline. |
+| `INTERNET`, `ACCESS_NETWORK_STATE` | Loading ads (AdMob) and the public ad settings file. The game itself works fully offline. |
 {vib}
 `com.google.android.gms.permission.AD_ID` is **removed** (`tools:node="remove"`).
 
@@ -122,7 +123,7 @@ This means:</p>
 <ul>
 <li>no personalised or interest-based ads and no remarketing;</li>
 <li>the Android advertising ID is not used (the game removes access to it);</li>
-<li>ads appear only on menu screens and between levels, never in the middle of play.</li>
+<li>full-screen ads appear only between levels, never in the middle of play; video ads are always optional.</li>
 </ul>
 <p>To show and measure ads and to prevent fraud, the AdMob SDK may process limited technical information such as the
 IP address (used for approximate location), device and app information, and how ads are interacted with.
@@ -137,7 +138,7 @@ The developer does not knowingly collect personal information from anyone, inclu
 
 <h2>Permissions</h2>
 <ul>
-<li><strong>Internet / network state</strong>: only to load ads. The game itself works offline.</li>
+<li><strong>Internet / network state</strong>: only to load ads and a small settings file that says which ads to use (a plain download from GitHub Pages; the game sends no information about the player). The game itself works offline.</li>
 {"<li><strong>Vibrate</strong>: a short buzz during play; can be turned off in Settings.</li>" if s.get("vibrate", True) else ""}
 </ul>
 
@@ -157,10 +158,8 @@ The developer does not knowingly collect personal information from anyone, inclu
 
 Package `{s['pkg']}` · version {v} · everything to paste is in `play/`.
 
-1. **AdMob** (once per game): create the app in AdMob and three ad units (banner, interstitial, rewarded),
-   mark the app as **designed for children** in AdMob, then write the IDs to
-   `~/keystores/{s['pkg'].split('.')[-1]}/admob.properties` (see `admob/README.md`) and rebuild.
-   Without that file the build uses Google's test ads.
+1. **AdMob** (once per game): create the app in AdMob with an interstitial and a rewarded ad unit, link it to the
+   Play listing, then put its IDs in this game's line of `Games/ads.json` (see `admob/README.md`).
 2. **Build**: `./gradlew :app:bundleRelease` → `app/build/outputs/bundle/release/app-release.aab`.
 3. **Play Console → Create app**: name `{s['title']}`, default language English (US), **Game**, **Free**.
 4. Add the app to the service account `play-publisher@udhaaros-mk.iam.gserviceaccount.com`

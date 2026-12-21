@@ -169,7 +169,6 @@ private fun Picker(tab: Int, onTab: (Int) -> Unit, onPick: (Int) -> Unit, onBack
                     }
                 }
             }
-            kit.ads.Banner()
         }
     }
 }
@@ -341,8 +340,8 @@ private fun TraceScreen(n: Int, daily: Boolean, say: (String) -> Unit, onBack: (
         Text(caption(n), style = Kid.copy(fontSize = 16.sp, color = Color(0xFF6B6580)), modifier = Modifier.testTag("result"))
         if (!daily && n < Alphabet.COUNT)
             BigButton("Next: ${Alphabet.glyph(n + 1).char}", p.secondary, Modifier.fillMaxWidth(), emoji = "▶️", height = 56.dp, fontSize = 21, tag = "result_next") { kit.ads.levelBreak(kit.activity) { onGo(n + 1) } }
-        BigButton("Trace again", p.accent, Modifier.fillMaxWidth(), emoji = "🔁", height = 52.dp, fontSize = 18, tag = "result_again") { kit.ads.levelBreak(kit.activity) { onGo(n) } }
-        BigButton(if (daily) "Back" else "All letters", p.primary, Modifier.fillMaxWidth(), emoji = "🔤", height = 52.dp, fontSize = 18, tag = "result_levels") { kit.ads.levelBreak(kit.activity) { onBack() } }
+        BigButton("Trace again", p.accent, Modifier.fillMaxWidth(), emoji = "🔁", height = 52.dp, fontSize = 18, tag = "result_again") { onGo(n) }
+        BigButton(if (daily) "Back" else "All letters", p.primary, Modifier.fillMaxWidth(), emoji = "🔤", height = 52.dp, fontSize = 18, tag = "result_levels") { onBack() }
     }
 }
 

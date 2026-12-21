@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Creates one AdMob app + banner / interstitial / rewarded ad units for every game in APPS/Games,
-then writes ~/keystores/<pkg>/admob.properties so the next release build uses the real IDs.
+then writes the IDs to Games/ads.json (the games read it online; a new app ID also needs a new release).
 
 Uses the AdMob API v1beta (accounts.apps.create is "limited access": Google may answer 403, then create
 the apps by hand in apps.admob.com with the exact names this script prints and run it again; it will
@@ -15,7 +15,7 @@ One-time setup (Google Cloud console, the project of your choice):
 
 Run:
   python3 Games/SHARED/tools/admob_setup.py            # dry run: shows what exists and what would be created
-  python3 Games/SHARED/tools/admob_setup.py --apply    # creates what is missing, writes the properties files
+  python3 Games/SHARED/tools/admob_setup.py --apply    # creates what is missing, writes Games/ads.json
 
 Standard library only (Python 3.8+). Nothing secret is printed; the refresh token is kept in
 ~/keystores/games/admob-token.json (mode 600).
@@ -198,8 +198,11 @@ def main():
             if u:
                 ids[key] = u["adUnitId"]
         if apply and len(ids) == 4:
-            path = os.path.join(KEYS, g["key"], "admob.properties")
-            private_write(path, "".join("%s=%s\n" % (k, ids[k]) for k in ("appId", "banner", "interstitial", "rewarded")))
+            path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "ads.json")
+            games = json.load(open(path))["games"]
+            games[g["pkg"]].update((k, ids[k]) for k in ("appId", "interstitial", "rewarded"))
+            with open(path, "w") as f:   # one line per game
+                f.write('{\n  "games": {\n' + ",\n".join("    %s: %s" % (json.dumps(k), json.dumps(v)) for k, v in games.items()) + "\n  }\n}\n")
             print("   wrote %s" % path)
         print("   in the AdMob website still: App settings -> mark as designed for children; Blocking controls -> max rating G")
 

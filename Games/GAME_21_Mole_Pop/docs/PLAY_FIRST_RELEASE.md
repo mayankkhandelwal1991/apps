@@ -2,10 +2,8 @@
 
 Package `com.mayank.molepop` · version 1.0.0 · everything to paste is in `play/`.
 
-1. **AdMob** (once per game): create the app in AdMob and three ad units (banner, interstitial, rewarded),
-   mark the app as **designed for children** in AdMob, then write the IDs to
-   `~/keystores/molepop/admob.properties` (see `admob/README.md`) and rebuild.
-   Without that file the build uses Google's test ads.
+1. **AdMob** (once per game): create the app in AdMob with an interstitial and a rewarded ad unit, link it to the
+   Play listing, then put its IDs in this game's line of `Games/ads.json` (see `admob/README.md`).
 2. **Build**: `./gradlew :app:bundleRelease` → `app/build/outputs/bundle/release/app-release.aab`.
 3. **Play Console → Create app**: name `Mole Pop: Tap Game for Kids`, default language English (US), **Game**, **Free**.
 4. Add the app to the service account `play-publisher@udhaaros-mk.iam.gserviceaccount.com`

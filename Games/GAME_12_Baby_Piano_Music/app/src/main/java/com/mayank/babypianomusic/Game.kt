@@ -113,7 +113,6 @@ private fun Home(onFree: (Int) -> Unit, onSongs: () -> Unit, onBack: () -> Unit)
                 listOf(Color(0xFFFF8FB1), Color(0xFFFFB25C), Color(0xFF7FC8FF))[i], "home_instr_$i", { onFree(i) }) { m -> Canvas(m) { instrumentIcon(i) } }
             Card("Song book", "Play 10 songs by following the lights", Color(0xFF8E6CFF), "home_songs", onSongs) { m -> Canvas(m) { drawNote(center, size.minDimension * .4f, Color(0xFF8E6CFF)) } }
             Spacer(Modifier.weight(1f))
-            kit.ads.Banner()
         }
     }
 }
@@ -237,7 +236,6 @@ private fun SongBook(onPick: (Int) -> Unit, onBack: () -> Unit) {
                     }
                 }
             }
-            kit.ads.Banner()
         }
     }
 }
@@ -322,8 +320,8 @@ private fun SongPlay(index: Int, daily: Boolean, onBook: () -> Unit, onNext: (In
         Text("You played ${song.name}!", style = Kid.copy(fontSize = 16.sp, color = Color(0xFF6B6580)), modifier = Modifier.testTag("result"))
         if (!daily && index < Songs.all.size - 1)
             BigButton("Next song", p.secondary, Modifier.fillMaxWidth(), emoji = "▶️", height = 56.dp, fontSize = 21, tag = "result_next") { kit.ads.levelBreak(kit.activity) { onNext(index + 1) } }
-        BigButton("Play again", p.accent, Modifier.fillMaxWidth(), emoji = "🔁", height = 52.dp, fontSize = 18, tag = "result_again") { kit.ads.levelBreak(kit.activity) { onNext(index) } }
-        BigButton(if (daily) "Back" else "Song book", p.primary, Modifier.fillMaxWidth(), emoji = "🎵", height = 52.dp, fontSize = 18, tag = "result_levels") { kit.ads.levelBreak(kit.activity) { onBook() } }
+        BigButton("Play again", p.accent, Modifier.fillMaxWidth(), emoji = "🔁", height = 52.dp, fontSize = 18, tag = "result_again") { onNext(index) }
+        BigButton(if (daily) "Back" else "Song book", p.primary, Modifier.fillMaxWidth(), emoji = "🎵", height = 52.dp, fontSize = 18, tag = "result_levels") { onBook() }
     }
 }
 

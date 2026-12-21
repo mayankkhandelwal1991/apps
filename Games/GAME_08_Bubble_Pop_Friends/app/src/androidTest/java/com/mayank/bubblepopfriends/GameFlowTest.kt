@@ -3,6 +3,9 @@ package com.mayank.bubblepopfriends
 import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.junit4.createEmptyComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
 import androidx.test.espresso.Espresso
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
@@ -72,6 +75,17 @@ class GameFlowTest {
             d.tap("gate_1"); d.tap("gate_✔"); d.wait("gate_answer")
             Espresso.pressBack(); d.gone("gate_answer")
             Espresso.pressBack(); d.tap("exit_stay"); d.wait("menu_play")
+        }
+    }
+
+    /** Families policy: links to our other games are marked as adverts and sit behind the parental gate. */
+    @Test fun moreGamesIsLabelledAndGated() {
+        launchGame().use {
+            d.tap("menu_more")
+            rule.onNodeWithText("ADVERT").assertExists()
+            assertTrue(rule.onAllNodesWithText("AD").fetchSemanticsNodes().isNotEmpty())
+            rule.onNodeWithText("Color Sort Kids").performClick()
+            d.wait("gate_answer")
         }
     }
 }

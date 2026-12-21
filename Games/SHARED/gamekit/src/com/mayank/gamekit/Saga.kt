@@ -93,8 +93,8 @@ fun SagaHost(worlds: List<World>, perWorld: Int, daily: Boolean, exit: () -> Uni
             Title(if (stars == 0) "So close!" else listOf("Well done!", "Great work!", "Perfect!")[stars - 1])
             if (stars > 0) Stars(stars)
             Text(if (won > 0) "💰 +$won coins" else if (stars == 0) "Have another go" else " ", style = Kid.copy(fontSize = 18.sp), modifier = Modifier.testTag(if (stars > 0) "result" else "result_fail"))
-            fun go(f: () -> Unit) { result = null; kit.ads.levelBreak(kit.activity, f) }
-            if (stars > 0 && level in 1 until total) BigButton("Next", kit.p.secondary, Modifier.fillMaxWidth(), emoji = "▶️", height = 56.dp, fontSize = 22, tag = "result_next") { go { attempt++; level++ } }
+            fun go(f: () -> Unit) { result = null; f() }
+            if (stars > 0 && level in 1 until total) BigButton("Next", kit.p.secondary, Modifier.fillMaxWidth(), emoji = "▶️", height = 56.dp, fontSize = 22, tag = "result_next") { kit.ads.levelBreak(kit.activity) { go { attempt++; level++ } } }
             BigButton(if (stars == 0) "Try again" else "Play again", kit.p.accent.darker(.1f), Modifier.fillMaxWidth(), emoji = "🔁", height = 52.dp, fontSize = 19, tag = "result_again") { go { attempt++ } }
             BigButton(if (level == 0) "Menu" else "Map", kit.p.primary, Modifier.fillMaxWidth(), emoji = "🗺️", height = 52.dp, fontSize = 19, tag = "result_map") { go { leave() } }
         }
@@ -131,7 +131,6 @@ private fun SagaMap(worlds: List<World>, per: Int, exit: () -> Unit, pick: (Int)
                     items(per) { i -> val n = w * per + i + 1; LevelBubble(n, n == 1 || stars[n - 1] > 0, stars[n], n == first) { kit.sound.play("click"); pick(n) } }
                 }
             }
-            kit.ads.Banner()
         }
     }
     if (panel) PopupPanel({ panel = false }) {

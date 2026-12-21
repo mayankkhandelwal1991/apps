@@ -96,7 +96,7 @@ fun HiveGame(exit: () -> Unit) {
         "queen" -> PopupPanel({ panel = null }) {
             val q = h.newQueens(); Text("👑", fontSize = 48.sp); Title("New queen", size = 24)
             Text(if (q > 0) "Start a fresh hive and take $q queen${if (q > 1) "s" else ""} with you. Every queen adds 10% honey for good!" else "Make ${Hive.show(1e8)} honey in this hive to welcome a queen. So far: ${Hive.show(h.total)}", style = Kid.copy(fontSize = 16.sp))
-            if (q > 0) BigButton("Start a fresh hive", kit.p.secondary, Modifier.fillMaxWidth(), height = 52.dp, fontSize = 18, tag = "queen_yes") { if (h.swarm()) { kit.sound.play("win"); save() }; panel = null; kit.ads.levelBreak(kit.activity) {} }
+            if (q > 0) BigButton("Start a fresh hive", kit.p.secondary, Modifier.fillMaxWidth(), height = 52.dp, fontSize = 18, tag = "queen_yes") { if (h.swarm()) { kit.sound.play("win"); save() }; panel = null }
             BigButton("Keep going", kit.p.primary, Modifier.fillMaxWidth(), height = 50.dp, fontSize = 18, tag = "queen_no") { panel = null }
         }
     }

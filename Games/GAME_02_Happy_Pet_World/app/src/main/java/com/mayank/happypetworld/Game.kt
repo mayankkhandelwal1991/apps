@@ -93,7 +93,7 @@ fun PetGame(daily: Boolean, exit: () -> Unit) {
     var pet by remember { mutableStateOf(Pet.decode(kit.prefs.string("pet"))?.passTime(now())) }
     val current = pet
     if (current == null) Adopt(onBack = exit) { kind, name -> pet = Pet(kind, name, updated = now()).also { kit.prefs.putString("pet", it.encode()) } }
-    else Room(current, giftAtStart = daily, onChange = { pet = it.copy(updated = now()); kit.prefs.putString("pet", pet!!.encode()) }, onBack = { kit.ads.levelBreak(kit.activity) { exit() } })
+    else Room(current, giftAtStart = daily, onChange = { pet = it.copy(updated = now()); kit.prefs.putString("pet", pet!!.encode()) }, onBack = { exit() })
 }
 
 // ---------------------------------------------------------------- adopt

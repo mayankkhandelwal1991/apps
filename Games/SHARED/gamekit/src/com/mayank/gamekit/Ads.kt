@@ -2,15 +2,8 @@ package com.mayank.gamekit
 
 import android.app.Activity
 import android.os.SystemClock
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalConfiguration
-import androidx.compose.ui.viewinterop.AndroidView
-import com.google.android.gms.ads.AdListener
 import com.google.android.gms.ads.AdRequest
-import com.google.android.gms.ads.AdSize
-import com.google.android.gms.ads.AdView
+import com.google.android.gms.ads.AgeRestrictedTreatment
 import com.google.android.gms.ads.FullScreenContentCallback
 import com.google.android.gms.ads.LoadAdError
 import com.google.android.gms.ads.MobileAds
@@ -25,13 +18,14 @@ import java.util.concurrent.atomic.AtomicBoolean
  * Google AdMob, set up for an app made for children (Google Play Families policy):
  *  - every request is child-directed (no personalised ads, no advertising ID) with max ad rating G;
  *  - the AD_ID permission is removed in the manifest;
- *  - banners only on menu screens, never next to game controls;
- *  - interstitials only at a natural break (after a level), at most one every [minGapMs] and every [everyN] breaks;
- *  - rewarded ads are always optional.
+ *  - ad unit IDs come from Games/ads.json (see [AdConfig]), which can also switch one game's ads off;
+ *  - no banners (they sit too close to buttons children tap);
+ *  - interstitials only on "Next" after a finished level, at most one every [minGapMs] and every [everyN] breaks;
+ *  - rewarded ads are always optional and offered with [AdOffer], which is labelled "AD" and never looks like a game button.
  * AdMob (play-services-ads 19.0.0+) is on Google's Families self-certified ads SDK list.
  * No network = no ads; the game never waits for an ad.
  */
-class Ads(private val ids: AdIds, private val everyN: Int = 3, private val minGapMs: Long = 120_000) {
+class Ads(private var ids: AdIds, private val everyN: Int = 3, private val minGapMs: Long = 120_000) {
     data class AdIds(val banner: String, val interstitial: String, val rewarded: String)
 
     private val started = AtomicBoolean(false)
@@ -48,17 +42,16 @@ class Ads(private val ids: AdIds, private val everyN: Int = 3, private val minGa
     }
 
     fun start(activity: Activity) {
-        if (!enabled || !started.compareAndSet(false, true)) return
-        @Suppress("DEPRECATION")
+        if (!enabled || ids.interstitial.isBlank() || !started.compareAndSet(false, true)) return
         MobileAds.setRequestConfiguration(
             RequestConfiguration.Builder()
-                .setTagForChildDirectedTreatment(RequestConfiguration.TAG_FOR_CHILD_DIRECTED_TREATMENT_TRUE)
-                .setTagForUnderAgeOfConsent(RequestConfiguration.TAG_FOR_UNDER_AGE_OF_CONSENT_UNSPECIFIED)
+                .setAgeRestrictedTreatment(AgeRestrictedTreatment.CHILD)
                 .setMaxAdContentRating(RequestConfiguration.MAX_AD_CONTENT_RATING_G)
                 .build()
         )
         val app = activity.applicationContext
         Thread {
+            ids = AdConfig.resolve(app, ids) ?: return@Thread   // ads switched off for this game
             MobileAds.initialize(app) {}
             activity.runOnUiThread { loadInterstitial(activity); loadRewarded(activity) }
         }.start()
@@ -84,7 +77,7 @@ class Ads(private val ids: AdIds, private val everyN: Int = 3, private val minGa
         })
     }
 
-    /** Call at a natural break (level finished). Shows an interstitial only if the caps allow; then runs [after]. */
+    /** Call only from a "Next" button after a finished level. Shows an interstitial only if the caps allow; then runs [after]. */
     fun levelBreak(activity: Activity, after: () -> Unit) {
         breaks++
         val ad = interstitial
@@ -109,24 +102,5 @@ class Ads(private val ids: AdIds, private val everyN: Int = 3, private val minGa
             override fun onAdFailedToShowFullScreenContent(e: com.google.android.gms.ads.AdError) { loadRewarded(activity); onUnavailable() }
         }
         ad.show(activity) { onReward() }
-    }
-
-    /** Anchored adaptive banner; collapses to nothing while no ad is loaded. Use on menu screens only. */
-    @Composable
-    fun Banner(modifier: Modifier = Modifier) {
-        if (!started.get()) return
-        val width = LocalConfiguration.current.screenWidthDp
-        AndroidView(
-            modifier = modifier.fillMaxWidth(),
-            factory = { ctx ->
-                AdView(ctx).apply {
-                    setAdSize(AdSize.getCurrentOrientationAnchoredAdaptiveBannerAdSize(ctx, width))
-                    adUnitId = ids.banner
-                    adListener = object : AdListener() {}
-                    loadAd(request())
-                }
-            },
-            onRelease = { it.destroy() },
-        )
     }
 }

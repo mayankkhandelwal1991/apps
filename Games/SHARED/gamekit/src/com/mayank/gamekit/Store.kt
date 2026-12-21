@@ -11,9 +11,12 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -36,16 +39,21 @@ data class CatalogGame(val pkg: String, val title: String, val emoji: String, va
 /** All games of the series. Set released = true once a game is live on Google Play. */
 object Catalog {
     val games = listOf(
-        CatalogGame("com.mayank.colorsortkids", "Color Sort Kids", "🎨", "Sort the colourful balls", Color(0xFF7C4DFF), false),
-        CatalogGame("com.mayank.happypetworld", "Happy Pet World", "🐶", "Feed, wash and play", Color(0xFFFF8A65), false),
-        CatalogGame("com.mayank.fruitmatchmania", "Fruit Match Mania", "🍓", "Match three fruits", Color(0xFFEF5350), false),
+        CatalogGame("com.mayank.colorsortkids", "Color Sort Kids", "🎨", "Sort the colourful balls", Color(0xFF7C4DFF), true),
+        CatalogGame("com.mayank.happypetworld", "Happy Pet World", "🐶", "Feed, wash and play", Color(0xFFFF8A65), true),
+        CatalogGame("com.mayank.fruitmatchmania", "Fruit Match Mania", "🍓", "Match three fruits", Color(0xFFEF5350), true),
         CatalogGame("com.mayank.brainykidsacademy", "Brainy Kids Academy", "🧠", "Maths and memory games", Color(0xFF26A69A), false),
         CatalogGame("com.mayank.littlecarracing", "Little Car Racing", "🏎️", "One-finger racing", Color(0xFF42A5F5), false),
-        CatalogGame("com.mayank.magicdrawingkids", "Magic Drawing Kids", "🎨", "Colour and draw", Color(0xFFEC407A), false),
-        CatalogGame("com.mayank.animalrescuepuzzle", "Animal Rescue Puzzle", "🐰", "Lead animals to safety", Color(0xFF66BB6A), false),
+        CatalogGame("com.mayank.magicdrawingkids", "Magic Drawing Kids", "🎨", "Colour and draw", Color(0xFFEC407A), true),
+        CatalogGame("com.mayank.animalrescuepuzzle", "Animal Rescue Puzzle", "🐰", "Lead animals to safety", Color(0xFF66BB6A), true),
         CatalogGame("com.mayank.bubblepopfriends", "Bubble Pop Friends", "🔵", "Aim and pop bubbles", Color(0xFF29B6F6), false),
-        CatalogGame("com.mayank.sweetcandysort", "Sweet Candy Sort", "🍬", "Candy jar puzzles", Color(0xFFFF7043), false),
-        CatalogGame("com.mayank.tinychefworld", "Tiny Chef World", "🍕", "Cook pizzas and cakes", Color(0xFFFFA726), false),
+        CatalogGame("com.mayank.sweetcandysort", "Sweet Candy Sort", "🍬", "Candy jar puzzles", Color(0xFFFF7043), true),
+        CatalogGame("com.mayank.tinychefworld", "Tiny Chef World", "🍕", "Cook pizzas and cakes", Color(0xFFFFA726), true),
+        CatalogGame("com.mayank.jigsawpuzzlekids", "Jigsaw Puzzle Kids", "🧩", "Put the picture together", Color(0xFF5C6BC0), true),
+        CatalogGame("com.mayank.babypianomusic", "Baby Piano Music", "🎹", "Play songs and sounds", Color(0xFFAB47BC), true),
+        CatalogGame("com.mayank.abctracing", "ABC Tracing", "🔤", "Learn to write letters", Color(0xFF26A69A), true),
+        CatalogGame("com.mayank.dottodotpictures", "Dot to Dot Pictures", "✏️", "Join the dots", Color(0xFF8D6E63), true),
+        CatalogGame("com.mayank.hiddenobjectsfun", "Hidden Objects Fun", "🔎", "Find the hidden things", Color(0xFF78909C), true),
     )
 }
 
@@ -111,14 +119,14 @@ fun ParentalGate(p: Palette, onPass: () -> Unit, onCancel: () -> Unit) {
 @Composable
 fun MoreGamesList(selfPkg: String, onOpen: (CatalogGame) -> Unit) {
     val others = Catalog.games.filter { it.released && it.pkg != selfPkg.removeSuffix(".debug") }
-    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+    Column(Modifier.fillMaxWidth().heightIn(max = 360.dp).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         if (others.isEmpty()) {
             Text("🚀", fontSize = 48.sp, modifier = Modifier.align(Alignment.CenterHorizontally))
             Text("More fun games are coming soon!", style = Kid.copy(fontSize = 19.sp, textAlign = TextAlign.Center), modifier = Modifier.fillMaxWidth())
         }
         others.forEach { g ->
             Row(
-                Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(g.color.lighter(0.8f)).clickable { onOpen(g) }.padding(12.dp),
+                Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp)).background(Color(0xFFF1F1F1)).clickable { onOpen(g) }.padding(12.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Box(Modifier.size(52.dp).clip(RoundedCornerShape(14.dp)).background(g.color), contentAlignment = Alignment.Center) { Text(g.emoji, fontSize = 28.sp) }
@@ -126,7 +134,10 @@ fun MoreGamesList(selfPkg: String, onOpen: (CatalogGame) -> Unit) {
                     Text(g.title, style = Kid.copy(fontSize = 18.sp))
                     Text(g.tagline, style = Kid.copy(fontSize = 14.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Medium, color = Color(0xFF6B6380)))
                 }
-                Text("▶", style = Kid.copy(fontSize = 20.sp, color = g.color))
+                Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    AdTag()
+                    Text("Google Play ↗", style = Kid.copy(fontSize = 11.sp, color = Color(0xFF5F5F5F)))
+                }
             }
         }
     }

@@ -245,8 +245,8 @@ private fun Puzzle(level: Int, daily: Boolean, onLevels: () -> Unit, onGo: (Int)
         Text("It's a ${pic.name.lowercase()}!", style = Kid.copy(fontSize = 16.sp, color = Color(0xFF6B6580)), modifier = Modifier.testTag("result"))
         if (!daily && level < Pictures.COUNT)
             BigButton("Next picture", p.secondary, Modifier.fillMaxWidth(), emoji = "▶️", height = 56.dp, fontSize = 21, tag = "result_next") { kit.ads.levelBreak(kit.activity) { onGo(level + 1) } }
-        BigButton("Play again", p.accent, Modifier.fillMaxWidth(), emoji = "🔁", height = 52.dp, fontSize = 18, tag = "result_again") { kit.ads.levelBreak(kit.activity) { onGo(level) } }
-        BigButton(if (daily) "Back" else "Pictures", p.primary, Modifier.fillMaxWidth(), emoji = "🖼️", height = 52.dp, fontSize = 18, tag = "result_levels") { kit.ads.levelBreak(kit.activity) { onLevels() } }
+        BigButton("Play again", p.accent, Modifier.fillMaxWidth(), emoji = "🔁", height = 52.dp, fontSize = 18, tag = "result_again") { onGo(level) }
+        BigButton(if (daily) "Back" else "Pictures", p.primary, Modifier.fillMaxWidth(), emoji = "🖼️", height = 52.dp, fontSize = 18, tag = "result_levels") { onLevels() }
     }
 }
 

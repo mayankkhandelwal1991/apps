@@ -22,12 +22,13 @@ Data types (collected **and** shared, by AdMob; not linked to an identity; proce
 | App info and performance → Crash logs, Diagnostics | Analytics; Fraud prevention |
 | Device or other IDs | Advertising or marketing; Fraud prevention (the advertising ID itself is not available: AD_ID removed, child-directed) |
 
-The developer collects nothing: no analytics, no crash reporting, no server.
+The developer collects nothing: no analytics, no crash reporting. The game downloads one public file
+(`Games/ads.json` on GitHub Pages) with its ad unit IDs and sends nothing about the player.
 
 ## Permissions (what the reviewer sees)
 | Permission | Why |
 |---|---|
-| `INTERNET`, `ACCESS_NETWORK_STATE` | Loading ads (AdMob). The game itself works fully offline. |
+| `INTERNET`, `ACCESS_NETWORK_STATE` | Loading ads (AdMob) and the public ad settings file. The game itself works fully offline. |
 | `VIBRATE` | Short buzz when a level event happens; can be switched off in Settings |
 
 `com.google.android.gms.permission.AD_ID` is **removed** (`tools:node="remove"`).
@@ -39,7 +40,7 @@ The developer collects nothing: no analytics, no crash reporting, no server.
 | App access | All functionality is available without special access (no login) |
 | Ads | **Yes, my app contains ads** |
 | Content rating | IARC questionnaire: category **Game**; no violence, fear, sexuality, language, drugs, gambling or user interaction / chat / sharing of location → expected **Everyone / PEGI 3** |
-| Target audience | Ages 6-8 and 9-12. Because children are included, the **Families policy** applies |
+| Target audience | **Only child ages**: 5 and under, 6-8 and/or 9-12 as fits the game. Do not tick 13+ : AdMob's automatic Families ad filter needs child-only ages. The **Families policy** applies |
 | Appeal to children | Yes (bright, simple game) |
 | Families: ads | AdMob only (self-certified), child-directed treatment + max rating G on every request, no personalised ads, interstitials only between levels and capped, no rewarded ad needed to progress |
 | Families: external links | Rate us, Share, More games and the privacy policy link are behind a parental gate (multiplication on a keypad) |

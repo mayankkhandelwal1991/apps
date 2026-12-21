@@ -163,6 +163,10 @@ private fun Shell(game: GameActivity) {
         }
         "more" -> PopupPanel({ panel = null }) {
             Title("More games")
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                AdTag(text = "ADVERT")
+                Text("Our other games on Google Play", style = Kid.copy(fontSize = 13.sp, color = Color(0xFF5F5F5F)), modifier = Modifier.padding(start = 8.dp))
+            }
             MoreGamesList(kit.activity.packageName) { g -> gateAction = { Store.open(kit.activity, g.pkg) } }
             BigButton("Close", p.primary, Modifier.fillMaxWidth(), height = 54.dp, fontSize = 20) { panel = null }
         }
@@ -229,13 +233,12 @@ private fun Menu(onPlay: () -> Unit, onDaily: () -> Unit, onPanel: (String) -> U
                 val b = 54.dp
                 RoundButton("⚙️", p.primary, size = b, label = "Settings", tag = "menu_settings") { onPanel("settings") }
                 RoundButton("❓", p.primary, size = b, label = "Help", tag = "menu_help") { onPanel("help") }
-                RoundButton("🎮", p.primary, size = b, label = "More", tag = "menu_more") { onPanel("more") }
+                RoundButton("🎮", p.primary, size = b, label = "More games", tag = "menu_more") { onPanel("more") }
                 RoundButton("⭐", p.accent.darker(0.15f), size = b, label = "Rate us", tag = "menu_rate") { kit.gated { Store.open(kit.activity, kit.activity.packageName.removeSuffix(".debug")) } }
                 RoundButton("📤", p.accent.darker(0.15f), size = b, label = "Share", tag = "menu_share") { kit.gated { Store.share(kit.activity, "Share ${kit.info.name}", kit.info.shareText) } }
             }
             Spacer(Modifier.height(16.dp))
         }
-        kit.ads.Banner()
         }
     }
 }

@@ -19,7 +19,7 @@ Integrated (Google Mobile Ads SDK `play-services-ads` 25.5.0). A release build u
 ## Real IDs: `Games/ads.json`
 One file holds the IDs of every game, one line per package name. The game downloads it from GitHub Pages at each start,
 so a pushed change reaches players without a new release (GitHub Pages caches it for about 10 minutes).
-- `interstitial`, `rewarded`: ad unit IDs. Changeable at any time. Only units of our own AdMob account are accepted.
+- `banner`, `interstitial`, `rewarded`: ad unit IDs. Changeable at any time. Only units of our own AdMob account are accepted.
 - `ads`: `false` switches this game's ads off.
 - `appId`: AdMob reads it from the manifest, so a changed app ID needs a **new release**.
 
@@ -29,6 +29,7 @@ Offline or if the download fails, the last downloaded IDs are used, else the one
 ## Placements
 | Format | Where | Limits |
 |---|---|---|
+| Banner | One strip at the bottom of the home, level and game screens (`Ads.BannerStrip`) | Marked "Advert", own strip, height reserved; `"banner": "off"` in `ads.json` hides it |
 | Interstitial | After a level, only on the "Next" button | Every 3rd level, ≥ 2 min apart, none in the first 2 min |
 | Rewarded | Not used in this game | (kit supports it; never required to progress) |
 

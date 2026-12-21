@@ -65,6 +65,7 @@ import com.mayank.gamekit.Kid
 import com.mayank.gamekit.LevelSelect
 import com.mayank.gamekit.LocalKit
 import com.mayank.gamekit.PopupPanel
+import com.mayank.gamekit.ResultPanel
 import com.mayank.gamekit.RoundButton
 import com.mayank.gamekit.Stars
 import com.mayank.gamekit.Title
@@ -240,7 +241,7 @@ private fun Match(levelNo: Int, onLevels: () -> Unit, onNext: (Int) -> Unit) {
         BigButton("Restart", p.primary, Modifier.fillMaxWidth(), emoji = "🔄", height = 52.dp, fontSize = 19, tag = "pause_restart") { paused = false; round++ }
         BigButton(if (levelNo == DAILY) "Menu" else "Levels", p.accent.darker(0.15f), Modifier.fillMaxWidth(), emoji = "🏠", height = 52.dp, fontSize = 19, tag = "pause_levels") { paused = false; onLevels() }
     }
-    if (outOfMoves) PopupPanel({}, dismissible = false) {
+    if (outOfMoves) ResultPanel(won = false) {
         Title("Out of moves!")
         Text("So close! Try again?", style = Kid.copy(fontSize = 18.sp, color = Color(0xFF6B6580)))
         BigButton("Try again", p.secondary, Modifier.fillMaxWidth(), emoji = "🔄", height = 56.dp, fontSize = 21, tag = "lose_retry") { round++ }
@@ -251,7 +252,7 @@ private fun Match(levelNo: Int, onLevels: () -> Unit, onNext: (Int) -> Unit) {
     }
     if (won) {
         LaunchedEffect(Unit) { repeat(stars) { delay(380); kit.sound.play("star", 1f + it * .12f) } }
-        PopupPanel({}, dismissible = false) {
+        ResultPanel(won = true) {
             Title(when (stars) { 3 -> "Fruitastic!"; 2 -> "Juicy win!"; else -> "You did it!" })
             Stars(stars)
             Text("$moves moves left", style = Kid.copy(fontSize = 16.sp, color = Color(0xFF6B6580)))

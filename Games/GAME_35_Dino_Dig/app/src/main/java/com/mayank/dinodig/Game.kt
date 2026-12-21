@@ -65,7 +65,7 @@ import com.mayank.gamekit.Confetti
 import com.mayank.gamekit.Kid
 import com.mayank.gamekit.LevelSelect
 import com.mayank.gamekit.LocalKit
-import com.mayank.gamekit.PopupPanel
+import com.mayank.gamekit.ResultPanel
 import com.mayank.gamekit.RoundButton
 import com.mayank.gamekit.Stars
 import com.mayank.gamekit.Title
@@ -277,7 +277,7 @@ private fun Play(n: Int, onLevels: () -> Unit, onGo: (Int) -> Unit) {
         }
         if (dig.done && alive.value > .9f) Confetti(Party)
     }
-    if (panel) PopupPanel({}, dismissible = false) {
+    if (panel) ResultPanel(won = true) {
         Title(listOf("Good digging!", "Great builder!", "Dino expert!")[dig.stars - 1])
         Stars(dig.stars)
         Canvas(Modifier.size(180.dp, 112.dp)) { dino(lv.dino, dinoBox(size.width, size.height), Bone.entries.toSet(), 1f, t, 0f, false, breathe) }

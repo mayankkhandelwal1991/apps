@@ -64,6 +64,7 @@ import com.mayank.gamekit.Kid
 import com.mayank.gamekit.LevelSelect
 import com.mayank.gamekit.LocalKit
 import com.mayank.gamekit.PopupPanel
+import com.mayank.gamekit.ResultPanel
 import com.mayank.gamekit.RoundButton
 import com.mayank.gamekit.Stars
 import com.mayank.gamekit.Title
@@ -197,7 +198,7 @@ private fun Meadow(levelNo: Int, onLevels: () -> Unit, onNext: (Int) -> Unit) {
     }
     if (won) {
         LaunchedEffect(Unit) { repeat(stars) { delay(380); kit.sound.play("star", 1f + it * .12f) } }
-        PopupPanel({}, dismissible = false) {
+        ResultPanel(won = true) {
             Canvas(Modifier.size(80.dp)) { drawAnimal(level.animal, center, size.minDimension * .42f, happy = true) }
             Title("${Animals.names[level.animal]} is home!")
             Stars(stars)

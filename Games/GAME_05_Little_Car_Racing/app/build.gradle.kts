@@ -33,7 +33,7 @@ android {
         versionName = "1.0.1"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         manifestPlaceholders["admobAppId"] = ad("appId")
-        buildConfigField("String", "AD_BANNER", "\"\"")
+        buildConfigField("String", "AD_BANNER", "\"${ad("banner")}\"")
         buildConfigField("String", "AD_INTERSTITIAL", "\"${ad("interstitial")}\"")
         buildConfigField("String", "AD_REWARDED", "\"${ad("rewarded")}\"")
         buildConfigField("boolean", "ADS_LIVE", "true")

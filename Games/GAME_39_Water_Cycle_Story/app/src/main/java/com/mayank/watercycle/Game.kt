@@ -65,7 +65,7 @@ import com.mayank.gamekit.Confetti
 import com.mayank.gamekit.Kid
 import com.mayank.gamekit.LevelSelect
 import com.mayank.gamekit.LocalKit
-import com.mayank.gamekit.PopupPanel
+import com.mayank.gamekit.ResultPanel
 import com.mayank.gamekit.RoundButton
 import com.mayank.gamekit.Stars
 import com.mayank.gamekit.Title
@@ -295,7 +295,7 @@ private fun Play(n: Int, onLevels: () -> Unit, onGo: (Int) -> Unit) {
         }
         if (cy.done) Confetti(Party)
     }
-    if (panel) PopupPanel({}, dismissible = false) {
+    if (panel) ResultPanel(won = true) {
         Title(listOf("Good work!", "Great weather maker!", "Water cycle expert!")[cy.stars - 1])
         Stars(cy.stars)
         Text("♨️ → ☁️ → 🌧️ → 🏞️", fontSize = 24.sp)

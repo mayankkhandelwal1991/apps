@@ -59,7 +59,7 @@ import com.mayank.gamekit.GameBackground
 import com.mayank.gamekit.Kid
 import com.mayank.gamekit.LevelSelect
 import com.mayank.gamekit.LocalKit
-import com.mayank.gamekit.PopupPanel
+import com.mayank.gamekit.ResultPanel
 import com.mayank.gamekit.RoundButton
 import com.mayank.gamekit.Stars
 import com.mayank.gamekit.Title
@@ -197,7 +197,7 @@ private fun Play(n: Int, onLevels: () -> Unit, onGo: (Int) -> Unit) {
         }
         if (done) Confetti(Party)
     }
-    if (panel) PopupPanel({}, dismissible = false) {
+    if (panel) ResultPanel(won = true) {
         Title(if (golf.strokes == 1) "Hole in one!" else listOf("In the hole!", "Nice putting!", "Golf star!")[golf.stars - 1])
         Stars(golf.stars)
         Text("${golf.strokes} putts · par ${c.par}", style = Kid.copy(fontSize = 16.sp, color = Color(0xFF6B6580)), modifier = Modifier.testTag("result"))

@@ -123,7 +123,7 @@ This means:</p>
 <ul>
 <li>no personalised or interest-based ads and no remarketing;</li>
 <li>the Android advertising ID is not used (the game removes access to it);</li>
-<li>full-screen ads appear only between levels, never in the middle of play; video ads are always optional.</li>
+<li>a small banner marked “Advert” is shown at the bottom of the screen; full-screen ads appear only between levels, never in the middle of play; video ads are always optional.</li>
 </ul>
 <p>To show and measure ads and to prevent fraud, the AdMob SDK may process limited technical information such as the
 IP address (used for approximate location), device and app information, and how ads are interacted with.

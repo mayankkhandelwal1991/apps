@@ -68,7 +68,7 @@ import com.mayank.gamekit.Confetti
 import com.mayank.gamekit.GameBackground
 import com.mayank.gamekit.Kid
 import com.mayank.gamekit.LocalKit
-import com.mayank.gamekit.PopupPanel
+import com.mayank.gamekit.ResultPanel
 import com.mayank.gamekit.RoundButton
 import com.mayank.gamekit.Stars
 import com.mayank.gamekit.Title
@@ -103,7 +103,7 @@ fun PianoGame(daily: Boolean, exit: () -> Unit) {
 private fun Home(onFree: (Int) -> Unit, onSongs: () -> Unit, onBack: () -> Unit) {
     val kit = LocalKit.current
     BackHandler(onBack = onBack)
-    GameBackground(kit.p) {
+    GameBackground(kit.p, vivid = true) {
         Column(Modifier.fillMaxSize().safeDrawingPadding().padding(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 RoundButton("◀️", kit.p.primary, size = 50.dp, tag = "home_back", onClick = onBack)
@@ -213,7 +213,7 @@ private fun Instrument(instrument: Int, glow: Int?, enabled: Boolean, modifier: 
 private fun SongBook(onPick: (Int) -> Unit, onBack: () -> Unit) {
     val kit = LocalKit.current
     BackHandler(onBack = onBack)
-    GameBackground(kit.p) {
+    GameBackground(kit.p, vivid = true) {
         Column(Modifier.fillMaxSize().safeDrawingPadding()) {
             Row(Modifier.fillMaxWidth().padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
                 RoundButton("◀️", kit.p.primary, size = 48.dp, tag = "book_back", onClick = onBack)
@@ -314,7 +314,7 @@ private fun SongPlay(index: Int, daily: Boolean, onBook: () -> Unit, onNext: (In
         }
         if (done) Confetti(KeyColors)
     }
-    if (done) PopupPanel({}, dismissible = false) {
+    if (done) ResultPanel(won = true) {
         Title(listOf("Nice music!", "Great playing!", "Super star!")[follow.stars - 1])
         Stars(follow.stars)
         Text("You played ${song.name}!", style = Kid.copy(fontSize = 16.sp, color = Color(0xFF6B6580)), modifier = Modifier.testTag("result"))

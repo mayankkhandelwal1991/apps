@@ -65,7 +65,7 @@ import com.mayank.gamekit.GameBackground
 import com.mayank.gamekit.Kid
 import com.mayank.gamekit.LevelSelect
 import com.mayank.gamekit.LocalKit
-import com.mayank.gamekit.PopupPanel
+import com.mayank.gamekit.ResultPanel
 import com.mayank.gamekit.RoundButton
 import com.mayank.gamekit.Stars
 import com.mayank.gamekit.Title
@@ -259,7 +259,7 @@ private fun Shift(levelNo: Int, onLevels: () -> Unit, onNext: (Int) -> Unit) {
         }
         if (finished) Confetti(listOf(Color(0xFFFF6B6B), Color(0xFFFFC233), Color(0xFF4CC255), Color.White))
     }
-    if (finished) PopupPanel({}, dismissible = false) {
+    if (finished) ResultPanel(won = true) {
         Title(listOf("Yummy work!", "Super chef!", "Delicious!")[shift.stars - 1])
         Stars(shift.stars)
         Text("${shift.orders.size} happy customers · ${shift.coins} coins", style = Kid.copy(fontSize = 16.sp, color = Color(0xFF6B6580)), modifier = Modifier.testTag("result"))

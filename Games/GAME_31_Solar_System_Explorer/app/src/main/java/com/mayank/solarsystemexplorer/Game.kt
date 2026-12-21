@@ -69,7 +69,7 @@ import com.mayank.gamekit.Confetti
 import com.mayank.gamekit.Kid
 import com.mayank.gamekit.LevelSelect
 import com.mayank.gamekit.LocalKit
-import com.mayank.gamekit.PopupPanel
+import com.mayank.gamekit.ResultPanel
 import com.mayank.gamekit.RoundButton
 import com.mayank.gamekit.Stars
 import com.mayank.gamekit.Title
@@ -343,7 +343,7 @@ private fun Play(n: Int, onLevels: () -> Unit, onGo: (Int) -> Unit) {
         }
         if (m.phase == Phase.DONE) Confetti(Party)
     }
-    if (panel) PopupPanel({}, dismissible = false) {
+    if (panel) ResultPanel(won = true) {
         Title(listOf("Good flying!", "Great explorer!", "Space star!")[m.stars - 1])
         Stars(m.stars)
         Row { for (pl in lv.toPlace.take(5)) Canvas(Modifier.size(34.dp)) { planet(pl, center, size.minDimension * (if (pl == Planet.SATURN) .2f else .34f), 0f) } }

@@ -10,33 +10,16 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.RepeatMode
-import androidx.compose.animation.core.animateFloat
-import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.navigationBarsPadding
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.layout.*
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -48,13 +31,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.draw.scale
-import androidx.compose.ui.draw.shadow
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -78,6 +56,10 @@ data class GameInfo(
 
 class Kit(val activity: Activity, val info: GameInfo, val prefs: Prefs, val sound: Sound, val ads: Ads) {
     val p get() = info.palette
+    val look = Looks.of(activity.packageName)
+    /** Text of the ribbon that flies by when a level starts; null = none. */
+    val intro = mutableStateOf<String?>(null)
+    init { ads.onNext = { intro.value = "Next level!" } }
     /** Runs [action] only after the parental gate (set by the shell). */
     var gated: (action: () -> Unit) -> Unit = { it() }
 }
@@ -122,16 +104,29 @@ private fun Shell(game: GameActivity) {
     var gateAction by remember { mutableStateOf<(() -> Unit)?>(null) }
     kit.gated = { gateAction = it }
 
-    AnimatedContent(screen, transitionSpec = { fadeIn(tween(300)) togetherWith fadeOut(tween(300)) }, label = "screen") { s ->
-        when (s) {
-            Screen.SPLASH -> Splash { screen = Screen.MENU; if (!kit.prefs.helpSeen.value) panel = "help" }
-            Screen.MENU -> Menu(
-                onPlay = { kit.sound.play("click"); screen = Screen.PLAY },
-                onDaily = { kit.sound.play("click"); screen = Screen.DAILY },
-                onPanel = { kit.sound.play("click"); panel = it },
-            )
-            Screen.PLAY, Screen.DAILY -> game.Play(daily = s == Screen.DAILY) { screen = Screen.MENU }
+    Column(Modifier.fillMaxSize().background(p.skyBottom.darker(.35f))) {
+        // While the banner strip is there it takes the navigation-bar space, so the screens above must not add it again.
+        val strip = screen != Screen.SPLASH && kit.ads.bannerUnit != null
+        Box(Modifier.weight(1f).let { if (strip) it.consumeWindowInsets(WindowInsets.navigationBars) else it }) {
+            AnimatedContent(screen, transitionSpec = {
+                (fadeIn(tween(350)) + scaleIn(tween(350), initialScale = .86f)) togetherWith (fadeOut(tween(250)) + scaleOut(tween(250), targetScale = 1.12f))
+            }, label = "screen") { s ->
+                when (s) {
+                    Screen.SPLASH -> Splash { screen = Screen.MENU; if (!kit.prefs.helpSeen.value) panel = "help" }
+                    Screen.MENU -> HomeScreen(
+                        onPlay = { kit.sound.play("click"); screen = Screen.PLAY },
+                        onDaily = { kit.sound.play("click"); screen = Screen.DAILY },
+                        onPanel = { kit.sound.play("click"); panel = it },
+                        onRate = { kit.gated { Store.open(kit.activity, kit.activity.packageName.removeSuffix(".debug")) } },
+                        onShare = { kit.gated { Store.share(kit.activity, "Share ${kit.info.name}", kit.info.shareText) } },
+                        onKidsQuiz = { kit.gated { Store.open(kit.activity, Store.KIDS_QUIZ) } },
+                    )
+                    Screen.PLAY, Screen.DAILY -> game.Play(daily = s == Screen.DAILY) { screen = Screen.MENU }
+                }
+            }
+            kit.intro.value?.let { text -> LevelIntro(text) { kit.intro.value = null } }
         }
+        if (strip) kit.ads.BannerStrip()
     }
     if (screen == Screen.MENU) BackHandler { panel = "exit" }
 
@@ -183,62 +178,15 @@ private fun Shell(game: GameActivity) {
 }
 
 @Composable
-private fun Logo(size: Int) {
-    val kit = LocalKit.current
-    val t = rememberInfiniteTransition(label = "logo")
-    val wob by t.animateFloat(-6f, 6f, infiniteRepeatable(tween(1400), RepeatMode.Reverse), label = "wob")
-    Box(
-        Modifier.size(size.dp).rotate(wob).shadow(18.dp, CircleShape).clip(CircleShape)
-            .background(Brush.radialGradient(listOf(Color.White, kit.p.accent.lighter(0.5f)))),
-        contentAlignment = Alignment.Center,
-    ) { kit.info.logoArt?.invoke(Modifier.fillMaxSize().padding((size * 0.2f).dp)) ?: Text(kit.info.logo, fontSize = (size * 0.5f).sp) }
-}
-
-@Composable
 private fun Splash(done: () -> Unit) {
     val kit = LocalKit.current
     val s = remember { Animatable(0.2f) }
     LaunchedEffect(Unit) { s.animateTo(1f, spring(0.45f, 300f)); kotlinx.coroutines.delay(900); done() }
-    GameBackground(kit.p) {
+    GameBackground(kit.p, vivid = true) {
         Column(Modifier.align(Alignment.Center).scale(s.value), horizontalAlignment = Alignment.CenterHorizontally) {
             Logo(170)
             Spacer(Modifier.height(20.dp))
-            Title(kit.info.name, Color.White, 36)
-        }
-    }
-}
-
-@Composable
-private fun Menu(onPlay: () -> Unit, onDaily: () -> Unit, onPanel: (String) -> Unit) {
-    val kit = LocalKit.current
-    val p = kit.p
-    GameBackground(p) {
-        Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding()) {
-        Column(
-            Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()),
-            horizontalAlignment = Alignment.CenterHorizontally,
-        ) {
-            Spacer(Modifier.height(28.dp))
-            Logo(140)
-            Spacer(Modifier.height(16.dp))
-            Title(kit.info.name, Color.White, 38)
-            Text(kit.info.tagline, style = Kid.copy(color = Color.White.copy(alpha = 0.9f), fontSize = 18.sp, textAlign = TextAlign.Center), modifier = Modifier.padding(horizontal = 24.dp))
-            Spacer(Modifier.height(28.dp))
-            Column(Modifier.widthIn(max = 360.dp).padding(horizontal = 32.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-                BigButton("PLAY", p.secondary, Modifier.fillMaxWidth(), emoji = "▶️", height = 76.dp, fontSize = 30, tag = "menu_play", onClick = onPlay)
-                kit.info.dailyLabel?.let { BigButton(it, p.accent.darker(0.1f), Modifier.fillMaxWidth(), emoji = "📅", fontSize = 21, tag = "menu_daily", onClick = onDaily) }
-            }
-            Spacer(Modifier.height(28.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                val b = 54.dp
-                RoundButton("⚙️", p.primary, size = b, label = "Settings", tag = "menu_settings") { onPanel("settings") }
-                RoundButton("❓", p.primary, size = b, label = "Help", tag = "menu_help") { onPanel("help") }
-                RoundButton("🎮", p.primary, size = b, label = "More games", tag = "menu_more") { onPanel("more") }
-                RoundButton("⭐", p.accent.darker(0.15f), size = b, label = "Rate us", tag = "menu_rate") { kit.gated { Store.open(kit.activity, kit.activity.packageName.removeSuffix(".debug")) } }
-                RoundButton("📤", p.accent.darker(0.15f), size = b, label = "Share", tag = "menu_share") { kit.gated { Store.share(kit.activity, "Share ${kit.info.name}", kit.info.shareText) } }
-            }
-            Spacer(Modifier.height(16.dp))
-        }
+            WaveTitle(kit.info.name)
         }
     }
 }

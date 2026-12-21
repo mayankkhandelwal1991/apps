@@ -29,11 +29,11 @@ android {
         applicationId = "com.mayank.jigsawpuzzlekids"
         minSdk = 26
         targetSdk = 36
-        versionCode = 1
-        versionName = "1.0.0"
+        versionCode = 2
+        versionName = "1.0.1"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         manifestPlaceholders["admobAppId"] = ad("appId")
-        buildConfigField("String", "AD_BANNER", "\"\"")
+        buildConfigField("String", "AD_BANNER", "\"${ad("banner")}\"")
         buildConfigField("String", "AD_INTERSTITIAL", "\"${ad("interstitial")}\"")
         buildConfigField("String", "AD_REWARDED", "\"${ad("rewarded")}\"")
         buildConfigField("boolean", "ADS_LIVE", "true")

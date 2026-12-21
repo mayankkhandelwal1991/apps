@@ -64,7 +64,7 @@ import com.mayank.gamekit.Confetti
 import com.mayank.gamekit.Kid
 import com.mayank.gamekit.LevelSelect
 import com.mayank.gamekit.LocalKit
-import com.mayank.gamekit.PopupPanel
+import com.mayank.gamekit.ResultPanel
 import com.mayank.gamekit.RoundButton
 import com.mayank.gamekit.Stars
 import com.mayank.gamekit.Title
@@ -247,7 +247,7 @@ private fun Play(n: Int, onLevels: () -> Unit, onGo: (Int) -> Unit) {
         }
         if (tl.done && travel == null) Confetti(Party)
     }
-    if (panel) PopupPanel({}, dismissible = false) {
+    if (panel) ResultPanel(won = true) {
         Title(listOf("Good trip!", "Great time traveller!", "History expert!")[tl.stars - 1])
         Stars(tl.stars)
         Text(tl.placed.joinToString(" ") { it.emoji }, fontSize = 24.sp)

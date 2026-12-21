@@ -76,7 +76,7 @@ import com.mayank.gamekit.Confetti
 import com.mayank.gamekit.GameBackground
 import com.mayank.gamekit.Kid
 import com.mayank.gamekit.LocalKit
-import com.mayank.gamekit.PopupPanel
+import com.mayank.gamekit.ResultPanel
 import com.mayank.gamekit.RoundButton
 import com.mayank.gamekit.Stars
 import com.mayank.gamekit.Title
@@ -142,7 +142,7 @@ private fun Picker(tab: Int, onTab: (Int) -> Unit, onPick: (Int) -> Unit, onBack
     val kit = LocalKit.current
     BackHandler(onBack = onBack)
     val range = listOf(1..26, 27..52, 53..62)[tab]
-    GameBackground(kit.p) {
+    GameBackground(kit.p, vivid = true) {
         Column(Modifier.fillMaxSize().safeDrawingPadding()) {
             Row(Modifier.fillMaxWidth().padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
                 RoundButton("◀️", kit.p.primary, size = 48.dp, tag = "pick_back", onClick = onBack)
@@ -334,7 +334,7 @@ private fun TraceScreen(n: Int, daily: Boolean, say: (String) -> Unit, onBack: (
         }
         if (finished) Confetti(Rainbow)
     }
-    if (result) PopupPanel({}, dismissible = false) {
+    if (result) ResultPanel(won = true) {
         Title(listOf("Good try!", "Great tracing!", "Perfect!")[tracer.stars - 1])
         Stars(tracer.stars)
         Text(caption(n), style = Kid.copy(fontSize = 16.sp, color = Color(0xFF6B6580)), modifier = Modifier.testTag("result"))

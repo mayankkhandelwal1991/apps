@@ -88,8 +88,7 @@ fun SagaHost(worlds: List<World>, perWorld: Int, daily: Boolean, exit: () -> Uni
         play(run)
     }
     result?.let { (stars, won) ->
-        if (stars > 0) Confetti(listOf(kit.p.primary, kit.p.secondary, kit.p.accent, Color.White))
-        PopupPanel({}, dismissible = false) {
+        ResultPanel(won = stars > 0) {
             Title(if (stars == 0) "So close!" else listOf("Well done!", "Great work!", "Perfect!")[stars - 1])
             if (stars > 0) Stars(stars)
             Text(if (won > 0) "💰 +$won coins" else if (stars == 0) "Have another go" else " ", style = Kid.copy(fontSize = 18.sp), modifier = Modifier.testTag(if (stars > 0) "result" else "result_fail"))
@@ -106,33 +105,12 @@ private fun SagaMap(worlds: List<World>, per: Int, exit: () -> Unit, pick: (Int)
     val kit = LocalKit.current; val p = kit.p
     val total = worlds.size * per
     val stars = remember { IntArray(total + 1) { if (it == 0) 0 else kit.prefs.stars(it) } }
-    val first = (1..total).firstOrNull { stars[it] == 0 } ?: total
     var panel by remember { mutableStateOf(false) }
-    val grid = rememberLazyGridState(initialFirstVisibleItemIndex = ((first - 1) + (first - 1) / per - 5).coerceAtLeast(0))
-    BackHandler(onBack = exit)
-    GameBackground(p) {
-        Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding()) {
-            Row(Modifier.fillMaxWidth().padding(14.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                RoundButton("◀️", p.primary, size = 48.dp, tag = "levels_back", onClick = exit)
-                Text("⭐ ${stars.sum()}   💰 ${Wallet.coins(kit)}", style = Kid.copy(color = Color.White, fontSize = 20.sp, textAlign = TextAlign.Center), modifier = Modifier.weight(1f))
-                RoundButton("🏆", p.secondary, size = 48.dp, tag = "trophies") { kit.sound.play("click"); panel = true }
-            }
-            LazyVerticalGrid(GridCells.Fixed(5), state = grid, modifier = Modifier.weight(1f).testTag("levels"), contentPadding = PaddingValues(14.dp),
-                verticalArrangement = Arrangement.spacedBy(10.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                worlds.forEachIndexed { w, world ->
-                    item(span = { GridItemSpan(5) }) {
-                        val range = w * per + 1..(w + 1) * per
-                        Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(world.bottom).padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
-                            Text(world.emoji, fontSize = 30.sp)
-                            Text(world.name, style = Kid.copy(color = Color.White, fontSize = 20.sp), modifier = Modifier.weight(1f).padding(start = 10.dp))
-                            Text("${range.sumOf { stars[it] }}/${per * 3} ★", style = Kid.copy(color = Color.White, fontSize = 15.sp))
-                        }
-                    }
-                    items(per) { i -> val n = w * per + i + 1; LevelBubble(n, n == 1 || stars[n - 1] > 0, stars[n], n == first) { kit.sound.play("click"); pick(n) } }
-                }
-            }
-        }
-    }
+    val chapters = remember { worlds.mapIndexed { w, world -> Chapter(world.name, world.emoji, w * per + 1..(w + 1) * per, world.bottom) } }
+    LevelMap(chapters, stars, exit, { kit.sound.play("click"); pick(it) }, bar = {
+        Text("⭐ ${stars.sum()}   💰 ${Wallet.coins(kit)}", style = Kid.copy(color = Color.White, fontSize = 20.sp, textAlign = TextAlign.Center, shadow = TitleShadow), modifier = Modifier.weight(1f))
+        RoundButton("🏆", p.secondary, size = 48.dp, tag = "trophies") { kit.sound.play("click"); panel = true }
+    })
     if (panel) PopupPanel({ panel = false }) {
         Title("Trophies", size = 24)
         trophies(kit, total).forEach { t ->

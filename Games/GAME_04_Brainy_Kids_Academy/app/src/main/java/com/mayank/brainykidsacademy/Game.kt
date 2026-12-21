@@ -61,6 +61,7 @@ import com.mayank.gamekit.GameBackground
 import com.mayank.gamekit.Kid
 import com.mayank.gamekit.LocalKit
 import com.mayank.gamekit.PopupPanel
+import com.mayank.gamekit.ResultPanel
 import com.mayank.gamekit.RoundButton
 import com.mayank.gamekit.Stars
 import com.mayank.gamekit.Title
@@ -119,7 +120,7 @@ fun BrainyGame(daily: Boolean, exit: () -> Unit) {
 fun SubjectSelect(onPick: (Subject) -> Unit, onBack: () -> Unit) {
     val kit = LocalKit.current
     BackHandler(onBack = onBack)
-    GameBackground(kit.p) {
+    GameBackground(kit.p, vivid = true) {
         Column(Modifier.fillMaxSize().safeDrawingPadding()) {
             Row(Modifier.fillMaxWidth().padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
                 RoundButton("◀️", kit.p.primary, size = 50.dp, tag = "subjects_back", onClick = onBack)
@@ -409,7 +410,7 @@ fun ResultPanel(stars: Int, line: String, hasNext: Boolean, onAgain: () -> Unit,
     val kit = LocalKit.current
     val p = kit.p
     LaunchedEffect(Unit) { repeat(stars) { delay(380); kit.sound.play("star", 1f + it * .12f) } }
-    PopupPanel({}, dismissible = false) {
+    ResultPanel(won = true) {
         Owl(Mood.CHEER, 1, Modifier.size(90.dp))
         Title(when (stars) { 3 -> "Superstar!"; 2 -> "Great work!"; else -> "Well done!" })
         Stars(stars)

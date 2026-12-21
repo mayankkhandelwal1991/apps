@@ -38,6 +38,7 @@ internal object AdConfig {
         fun id(key: String, old: String) =
             e.optString(key).trim().takeIf { it.startsWith(ACCOUNT) && it.length > ACCOUNT.length } ?: old
         return builtIn.copy(
+            banner = if (e.optString("banner").trim() == "off") "" else id("banner", builtIn.banner),
             interstitial = id("interstitial", builtIn.interstitial),
             rewarded = id("rewarded", builtIn.rewarded),
         )

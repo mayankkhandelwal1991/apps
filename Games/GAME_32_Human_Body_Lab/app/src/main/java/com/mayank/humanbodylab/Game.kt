@@ -61,7 +61,7 @@ import com.mayank.gamekit.GameBackground
 import com.mayank.gamekit.Kid
 import com.mayank.gamekit.LevelSelect
 import com.mayank.gamekit.LocalKit
-import com.mayank.gamekit.PopupPanel
+import com.mayank.gamekit.ResultPanel
 import com.mayank.gamekit.RoundButton
 import com.mayank.gamekit.Stars
 import com.mayank.gamekit.Title
@@ -245,7 +245,7 @@ private fun Play(n: Int, onLevels: () -> Unit, onGo: (Int) -> Unit) {
         }
         if (scan.done) Confetti(Party)
     }
-    if (panel) PopupPanel({}, dismissible = false) {
+    if (panel) ResultPanel(won = true) {
         Title(listOf("Good looking!", "Great doctor!", "Body expert!")[scan.stars - 1])
         Stars(scan.stars)
         Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) { for (pt in lv.targets) Canvas(Modifier.size(44.dp).clip(RoundedCornerShape(12.dp))) { zoom(pt, 0f) } }

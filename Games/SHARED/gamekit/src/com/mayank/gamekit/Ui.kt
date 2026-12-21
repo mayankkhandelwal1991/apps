@@ -43,10 +43,12 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
@@ -54,9 +56,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
-import kotlin.math.cos
 import kotlin.math.sin
-import kotlin.random.Random
 
 /** Colours of one game. Every game picks its own palette so the games look distinct. */
 data class Palette(
@@ -70,17 +70,22 @@ val Kid = TextStyle(fontWeight = FontWeight.ExtraBold, color = Color(0xFF2B2140)
 fun Color.darker(f: Float = 0.25f) = lerp(this, Color.Black, f)
 fun Color.lighter(f: Float = 0.35f) = lerp(this, Color.White, f)
 
-/** Soft gradient sky with slow floating bubbles. */
+/** The game's animated scene (see [Look]). [vivid] = full strength for menus; behind the gameplay it stays soft. */
 @Composable
-fun GameBackground(p: Palette, modifier: Modifier = Modifier, content: @Composable BoxScope.() -> Unit) {
+fun GameBackground(p: Palette, modifier: Modifier = Modifier, vivid: Boolean = false, content: @Composable BoxScope.() -> Unit) {
+    val look = LocalKit.current.look
     val t = rememberInfiniteTransition(label = "bg")
-    val phase by t.animateFloat(0f, 1f, infiniteRepeatable(tween(16000, easing = LinearEasing)), label = "phase")
-    val dots = remember { List(14) { Triple(Random.nextFloat(), Random.nextFloat(), 12f + Random.nextFloat() * 34f) } }
+    val phase = t.animateFloat(0f, 1f, infiniteRepeatable(tween(28000, easing = LinearEasing)), label = "phase")
+    val decor = rememberDecor(look.decor, 26)
     Box(modifier.fillMaxSize().background(Brush.verticalGradient(listOf(p.skyTop, p.skyBottom)))) {
         Canvas(Modifier.fillMaxSize()) {
-            dots.forEachIndexed { i, (x, y, r) ->
-                val yy = ((y - phase * (0.3f + (i % 3) * 0.15f)) % 1f + 1f) % 1f
-                drawCircle(Color.White.copy(alpha = 0.13f), r.dp.toPx(), Offset(x * size.width, yy * size.height))
+            val f = phase.value
+            drawScene(look.scene, p, f, if (vivid) 1f else .38f)
+            if (vivid) for (i in 0 until 7) {   // the game's own little things drifting about
+                val l = decor[i % decor.size]
+                val x = size.width * ((i * .37f + .08f) % 1f) + sin((f * 2 + i * .21f) * 6.2832f) * 14.dp.toPx()
+                val y = size.height * (1.08f - (i / 7f + f) % 1f * 1.2f)
+                drawText(l, topLeft = Offset(x, y), alpha = .5f)
             }
         }
         content()
@@ -146,7 +151,7 @@ fun RoundButton(
 @Composable
 fun Panel(modifier: Modifier = Modifier, shape: Shape = RoundedCornerShape(32.dp), content: @Composable ColumnScope.() -> Unit) {
     Column(
-        modifier.widthIn(max = 420.dp).shadow(16.dp, shape).clip(shape).background(Color.White).padding(24.dp),
+        modifier.widthIn(max = 420.dp).shadow(16.dp, shape).clip(shape).background(LocalKit.current.p.accent).padding(5.dp).clip(RoundedCornerShape(27.dp)).background(Color.White).padding(20.dp),
         horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(14.dp), content = content,
     )
 }
@@ -182,25 +187,15 @@ fun Stars(count: Int, size: Dp = 52.dp, animate: Boolean = true) {
     }
 }
 
-/** Confetti burst over the whole screen, plays once. */
+/** Celebration over the whole screen in the game's own style (see [WinStyle]); fades out after a few seconds. */
 @Composable
-fun Confetti(colors: List<Color>, modifier: Modifier = Modifier) {
-    val parts = remember { List(90) { Particle(Random.nextFloat(), -0.1f - Random.nextFloat() * 0.4f, colors[it % colors.size], Random.nextFloat() * 360f, 0.5f + Random.nextFloat()) } }
+fun Confetti(@Suppress("UNUSED_PARAMETER") colors: List<Color>, modifier: Modifier = Modifier) {
+    val kit = LocalKit.current
     val t = remember { Animatable(0f) }
-    LaunchedEffect(Unit) { t.animateTo(1f, tween(2600, easing = LinearEasing)) }
-    Canvas(modifier.fillMaxSize()) {
-        parts.forEach { p ->
-            val y = (p.y + t.value * 1.4f * p.speed) * size.height
-            val x = (p.x + sin((t.value * 6f + p.spin) * 1.3f) * 0.03f) * size.width
-            val a = p.spin + t.value * 720f
-            val w = 9.dp.toPx(); val h = 5.dp.toPx()
-            val dx = cos(Math.toRadians(a.toDouble())).toFloat() * w; val dy = sin(Math.toRadians(a.toDouble())).toFloat() * h
-            drawLine(p.color, Offset(x - dx, y - dy), Offset(x + dx, y + dy), strokeWidth = h)
-        }
-    }
+    LaunchedEffect(Unit) { t.animateTo(1f, tween(3200, easing = LinearEasing)) }
+    val decor = rememberDecor(kit.look.decor, 30)
+    Canvas(modifier.fillMaxSize().graphicsLayer { alpha = ((1f - t.value) * 4f).coerceIn(0f, 1f) }) { if (t.value < 1f) celebrate(kit.look.win, kit.p, t.value * .55f, decor) }
 }
-
-private data class Particle(val x: Float, val y: Float, val color: Color, val spin: Float, val speed: Float)
 
 /** Toggle row for Settings. */
 @Composable

@@ -58,6 +58,9 @@ object Catalog {
 }
 
 object Store {
+    /** Our quiz app for children, linked from the home screen of every game. */
+    const val KIDS_QUIZ = "com.mk.kidsquiz"
+
     fun web(pkg: String) = "https://play.google.com/store/apps/details?id=$pkg"
 
     fun open(context: Context, pkg: String) {

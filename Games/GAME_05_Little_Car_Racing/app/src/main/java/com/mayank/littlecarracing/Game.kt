@@ -69,6 +69,7 @@ import com.mayank.gamekit.Kid
 import com.mayank.gamekit.LevelSelect
 import com.mayank.gamekit.LocalKit
 import com.mayank.gamekit.PopupPanel
+import com.mayank.gamekit.ResultPanel
 import com.mayank.gamekit.RoundButton
 import com.mayank.gamekit.Stars
 import com.mayank.gamekit.Title
@@ -245,7 +246,7 @@ private fun RaceScreen(levelNo: Int, onLevels: () -> Unit, onNext: (Int) -> Unit
         Text("Tap or swipe left and right to change lanes. Grab the coins, dodge the cones!", style = Kid.copy(fontSize = 15.sp, color = Color(0xFF6B6580)))
         BigButton("Go!", p.secondary, Modifier.fillMaxWidth(), emoji = "🏁", height = 60.dp, fontSize = 24, tag = "race_go") { phase = 1 }
     }
-    if (phase == 3) PopupPanel({}, dismissible = false) {
+    if (phase == 3) ResultPanel(won = true) {
         Title(listOf("Good driving!", "Great race!", "Super star racer!")[race.stars - 1])
         Stars(race.stars)
         Text("${race.coins} of ${race.track.coins} coins", style = Kid.copy(fontSize = 17.sp, color = Color(0xFF6B6580)), modifier = Modifier.testTag("result"))

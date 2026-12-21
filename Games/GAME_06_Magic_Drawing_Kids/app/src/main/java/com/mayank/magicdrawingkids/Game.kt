@@ -77,7 +77,7 @@ import com.mayank.gamekit.Confetti
 import com.mayank.gamekit.GameBackground
 import com.mayank.gamekit.Kid
 import com.mayank.gamekit.LocalKit
-import com.mayank.gamekit.PopupPanel
+import com.mayank.gamekit.ResultPanel
 import com.mayank.gamekit.RoundButton
 import com.mayank.gamekit.Title
 import com.mayank.gamekit.darker
@@ -115,7 +115,7 @@ fun DrawingGame(daily: Boolean, exit: () -> Unit) {
 private fun Studio(onBook: () -> Unit, onDoodle: () -> Unit, onBack: () -> Unit) {
     val kit = LocalKit.current
     BackHandler(onBack = onBack)
-    GameBackground(kit.p) {
+    GameBackground(kit.p, vivid = true) {
         Column(Modifier.fillMaxSize().safeDrawingPadding()) {
             Row(Modifier.fillMaxWidth().padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
                 RoundButton("◀️", kit.p.primary, size = 50.dp, tag = "studio_back", onClick = onBack)
@@ -159,7 +159,7 @@ private fun loadFills(kit: com.mayank.gamekit.Kit, i: Int) = Fills.decode(kit.pr
 private fun Book(onPick: (Int) -> Unit, onBack: () -> Unit) {
     val kit = LocalKit.current
     BackHandler(onBack = onBack)
-    GameBackground(kit.p) {
+    GameBackground(kit.p, vivid = true) {
         Column(Modifier.fillMaxSize().safeDrawingPadding()) {
             Row(Modifier.fillMaxWidth().padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
                 RoundButton("◀️", kit.p.primary, size = 50.dp, tag = "book_back", onClick = onBack)
@@ -244,7 +244,7 @@ private fun Colouring(index: Int, onBack: () -> Unit) {
         }
         if (done) Confetti(Rainbow)
     }
-    if (done) PopupPanel({}, dismissible = false) {
+    if (done) ResultPanel(won = true) {
         Canvas(Modifier.size(170.dp).clip(RoundedCornerShape(20.dp)).background(Color.White)) { drawPage(pg, fills.toIntArray(), phase) }
         Title(listOf("Beautiful!", "Amazing art!", "So colourful!")[index % 3])
         Text("Your picture is saved in the book.", style = Kid.copy(fontSize = 15.sp, color = Color(0xFF6B6580)))
@@ -435,7 +435,7 @@ private fun Doodle(onBack: () -> Unit) {
         }
         if (done) Confetti(Rainbow)
     }
-    if (done) PopupPanel({}, dismissible = false) {
+    if (done) ResultPanel(won = true) {
         Title("What a masterpiece!")
         BigButton("Keep drawing", p.secondary, Modifier.fillMaxWidth(), emoji = "✏️", height = 54.dp, fontSize = 19, tag = "done_more") { done = false }
         BigButton("New page", p.primary, Modifier.fillMaxWidth(), emoji = "📄", height = 52.dp, fontSize = 18, tag = "done_new") {

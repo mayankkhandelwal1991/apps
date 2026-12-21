@@ -106,7 +106,7 @@ private fun Adopt(onBack: () -> Unit, onDone: (Int, String) -> Unit) {
     val inf = rememberInfiniteTransition(label = "adopt")
     val bounce by inf.animateFloat(0f, 1f, infiniteRepeatable(tween(600), RepeatMode.Reverse), label = "b")
     BackHandler(onBack = onBack)
-    GameBackground(kit.p) {
+    GameBackground(kit.p, vivid = true) {
         Column(Modifier.fillMaxSize().safeDrawingPadding().padding(16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
             Title("Choose your pet!", color = Color.White, size = 30)
             Spacer(Modifier.height(10.dp))

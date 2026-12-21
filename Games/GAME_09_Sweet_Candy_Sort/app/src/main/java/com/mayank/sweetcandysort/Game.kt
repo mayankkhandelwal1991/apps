@@ -69,7 +69,7 @@ import com.mayank.gamekit.GameBackground
 import com.mayank.gamekit.Kid
 import com.mayank.gamekit.LevelSelect
 import com.mayank.gamekit.LocalKit
-import com.mayank.gamekit.PopupPanel
+import com.mayank.gamekit.ResultPanel
 import com.mayank.gamekit.RoundButton
 import com.mayank.gamekit.Stars
 import com.mayank.gamekit.Title
@@ -276,7 +276,7 @@ private fun Factory(levelNo: Int, onLevels: () -> Unit, onNext: (Int) -> Unit) {
         }
         if (finished) Confetti(CandyColors)
     }
-    if (finished) PopupPanel({}, dismissible = false) {
+    if (finished) ResultPanel(won = true) {
         Title(listOf("Sweet!", "Yummy sorting!", "Candy champion!")[belt.stars - 1])
         Stars(belt.stars)
         Text(if (belt.slips == 0) "Every candy in the right jar!" else "${belt.slips} little slips", style = Kid.copy(fontSize = 16.sp, color = Color(0xFF6B6580)), modifier = Modifier.testTag("result"))

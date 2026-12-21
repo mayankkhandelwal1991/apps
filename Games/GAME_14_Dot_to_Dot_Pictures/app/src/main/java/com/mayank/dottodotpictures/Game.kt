@@ -71,7 +71,7 @@ import com.mayank.gamekit.GameBackground
 import com.mayank.gamekit.Kid
 import com.mayank.gamekit.LevelSelect
 import com.mayank.gamekit.LocalKit
-import com.mayank.gamekit.PopupPanel
+import com.mayank.gamekit.ResultPanel
 import com.mayank.gamekit.RoundButton
 import com.mayank.gamekit.Stars
 import com.mayank.gamekit.Title
@@ -239,7 +239,7 @@ private fun Puzzle(level: Int, daily: Boolean, onLevels: () -> Unit, onGo: (Int)
         }
         if (finished) Confetti(LineCols)
     }
-    if (panel) PopupPanel({}, dismissible = false) {
+    if (panel) ResultPanel(won = true) {
         Title(listOf("Good job!", "Great!", "Perfect!")[join.stars - 1])
         Stars(join.stars)
         Text("It's a ${pic.name.lowercase()}!", style = Kid.copy(fontSize = 16.sp, color = Color(0xFF6B6580)), modifier = Modifier.testTag("result"))

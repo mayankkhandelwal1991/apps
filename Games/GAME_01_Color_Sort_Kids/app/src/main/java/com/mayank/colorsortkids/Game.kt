@@ -18,10 +18,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -31,11 +28,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.grid.GridCells
-import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
-import androidx.compose.foundation.lazy.grid.items
-import androidx.compose.foundation.lazy.grid.rememberLazyGridState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -77,8 +69,10 @@ import com.mayank.gamekit.BigButton
 import com.mayank.gamekit.Confetti
 import com.mayank.gamekit.GameBackground
 import com.mayank.gamekit.Kid
+import com.mayank.gamekit.LevelSelect
 import com.mayank.gamekit.LocalKit
 import com.mayank.gamekit.PopupPanel
+import com.mayank.gamekit.ResultPanel
 import com.mayank.gamekit.RoundButton
 import com.mayank.gamekit.Stars
 import com.mayank.gamekit.Title
@@ -97,7 +91,7 @@ fun ColorSortGame(daily: Boolean, exit: () -> Unit) {
     val kit = LocalKit.current
     var playing by remember { mutableStateOf<Int?>(if (daily) DAILY else null) }   // level number, DAILY, or null = level select
     when (val lv = playing) {
-        null -> LevelSelect(onBack = exit, onPick = { kit.sound.play("click"); playing = it })
+        null -> LevelSelect(Levels.COUNT, onBack = exit, onPick = { kit.sound.play("click"); playing = it })
         else -> Puzzle(lv, onLevels = { if (lv == DAILY) exit() else playing = null }, onNext = { playing = it })
     }
 }
@@ -105,57 +99,6 @@ fun ColorSortGame(daily: Boolean, exit: () -> Unit) {
 const val DAILY = -1
 
 private fun ballColor(c: Int) = Color(Levels.Palette.colors[c])
-
-@Composable
-private fun LevelSelect(onBack: () -> Unit, onPick: (Int) -> Unit) {
-    val kit = LocalKit.current
-    val p = kit.p
-    val first = (1..Levels.COUNT).firstOrNull { kit.prefs.stars(it) == 0 } ?: Levels.COUNT
-    val grid = rememberLazyGridState(initialFirstVisibleItemIndex = ((first - 1) / 5 * 5 - 10).coerceAtLeast(0))
-    BackHandler(onBack = onBack)
-    GameBackground(p) {
-        Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding()) {
-            Row(Modifier.fillMaxWidth().padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
-                RoundButton("◀️", p.primary, size = 50.dp, tag = "levels_back", onClick = onBack)
-                Text("Levels", style = Kid.copy(color = Color.White, fontSize = 30.sp, textAlign = TextAlign.Center), modifier = Modifier.weight(1f))
-                Box(Modifier.clip(RoundedCornerShape(20.dp)).background(Color.White.copy(alpha = 0.25f)).padding(horizontal = 14.dp, vertical = 8.dp)) {
-                    Text("⭐ ${kit.prefs.totalStars(Levels.COUNT)}", style = Kid.copy(color = Color.White, fontSize = 18.sp))
-                }
-            }
-            LazyVerticalGrid(
-                GridCells.Fixed(5), state = grid, modifier = Modifier.weight(1f).testTag("levels"),
-                contentPadding = PaddingValues(14.dp), verticalArrangement = Arrangement.spacedBy(12.dp), horizontalArrangement = Arrangement.spacedBy(10.dp),
-            ) {
-                items((1..Levels.COUNT).toList()) { n -> LevelBubble(n, kit.prefs.unlocked(n), kit.prefs.stars(n), n == first) { onPick(n) } }
-            }
-        }
-    }
-}
-
-@Composable
-private fun LevelBubble(n: Int, open: Boolean, stars: Int, current: Boolean, onClick: () -> Unit) {
-    val p = LocalKit.current.p
-    val t = rememberInfiniteTransition(label = "cur")
-    val pulse by t.animateFloat(1f, if (current) 1.08f else 1f, infiniteRepeatable(tween(700), RepeatMode.Reverse), label = "p")
-    Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.scale(pulse)) {
-        Box(
-            Modifier.fillMaxWidth().aspectRatio(1f).clip(CircleShape)
-                .background(
-                    when {
-                        !open -> Brush.verticalGradient(listOf(Color(0xFFBFB6D6), Color(0xFF9C92B8)))
-                        stars > 0 -> Brush.verticalGradient(listOf(p.secondary.lighter(0.3f), p.secondary))
-                        else -> Brush.verticalGradient(listOf(Color(0xFFFFE27A), p.accent))
-                    }
-                )
-                .testTag("level_$n")
-                .clickable(enabled = open, onClick = onClick),
-            contentAlignment = Alignment.Center,
-        ) {
-            if (open) Text("$n", style = Kid.copy(color = Color.White, fontSize = 22.sp)) else Text("🔒", fontSize = 20.sp)
-        }
-        Text(if (stars > 0) "★".repeat(stars) + "☆".repeat(3 - stars) else " ", style = Kid.copy(color = Color(0xFFFFE27A), fontSize = 13.sp))
-    }
-}
 
 private class Flying(val color: Int, val count: Int, val from: Int, val to: Int, val toSize: Int)
 
@@ -332,7 +275,7 @@ private fun Puzzle(levelNo: Int, onLevels: () -> Unit, onNext: (Int) -> Unit) {
         BigButton(if (levelNo == DAILY) "Menu" else "Levels", p.accent.darker(0.15f), Modifier.fillMaxWidth(), emoji = "🏠", height = 52.dp, fontSize = 19, tag = "pause_levels") { paused = false; onLevels() }
     }
 
-    if (won) PopupPanel({}, dismissible = false) {
+    if (won) ResultPanel(won = true) {
         Title(if (stars == 3) "Perfect!" else if (stars == 2) "Great job!" else "Well done!", size = 30)
         Stars(stars)
         Text("$moves moves" + if (hints > 0) " · $hints hint${if (hints > 1) "s" else ""}" else "", style = Kid.copy(fontSize = 17.sp, color = Color(0xFF6B6380)))

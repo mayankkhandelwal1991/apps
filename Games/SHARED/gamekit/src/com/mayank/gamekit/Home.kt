@@ -21,12 +21,14 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.*
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.rotate
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.text
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -168,7 +170,11 @@ internal fun HomeScreen(onPlay: () -> Unit, onDaily: () -> Unit, onPanel: (Strin
     LaunchedEffect(Unit) { rise.animateTo(1f, spring(.65f, 160f)) }
     val sheet = kit.look.home == HomeStyle.SHEET
     GameBackground(p, vivid = true) {
-        Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().verticalScroll(rememberScrollState()), horizontalAlignment = Alignment.CenterHorizontally) {
+        BoxWithConstraints(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding()) {
+        // Shrinks everything a little on short screens, so the links at the bottom are visible without scrolling.
+        val d = LocalDensity.current; val fit = (maxHeight / 735.dp).coerceIn(.74f, 1f)
+        CompositionLocalProvider(LocalDensity provides Density(d.density * fit, d.fontScale)) {
+        Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()), horizontalAlignment = Alignment.CenterHorizontally) {
             Spacer(Modifier.height(12.dp))
             Hero()
             Text(kit.info.tagline, style = Kid.copy(color = Color.White, fontSize = 17.sp, textAlign = TextAlign.Center, shadow = TitleShadow), modifier = Modifier.padding(horizontal = 24.dp, vertical = 6.dp))
@@ -192,6 +198,8 @@ internal fun HomeScreen(onPlay: () -> Unit, onDaily: () -> Unit, onPanel: (Strin
                 AppLink("🎓", "Kids Quiz", "Get it on Google Play ↗", "menu_kidsquiz", onKidsQuiz)
             }
             Spacer(Modifier.height(18.dp))
+        }
+        }
         }
     }
 }

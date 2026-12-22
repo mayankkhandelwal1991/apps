@@ -7,8 +7,8 @@
     <string name="welcome_point_2">देखें किसने दिया और किसका बाकी है, और रिमाइंडर पाएँ</string>
     <string name="welcome_point_3">बिजली, पानी या रिपेयर का खर्च जोड़ें और WhatsApp पर रसीद भेजें</string>
     <string name="welcome_point_4">बिना इंटरनेट चलता है। आपका डेटा आपके फ़ोन पर ही रहता है</string>
-    <string name="welcome_privacy">न अकाउंट, न विज्ञापन, न इंटरनेट।</string>
-    <string name="legal_last_updated">अंतिम अपडेट: 3 दिसंबर 2026</string>
+    <string name="welcome_privacy">न अकाउंट, न साइन-अप। मुफ़्त, विज्ञापन के साथ।</string>
+    <string name="legal_last_updated">अंतिम अपडेट: 22 दिसंबर 2026</string>
     <string name="tab_tenants">किरायेदार</string>
     <string name="tab_collections">वसूली</string>
     <string name="action_add_tenant">किरायेदार जोड़ें</string>

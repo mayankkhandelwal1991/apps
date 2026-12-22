@@ -11,6 +11,9 @@ import com.mayank.paisatrack.domain.TxnType
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 
+/** An item name typed before, for suggestions. */
+data class ItemName(val name: String, val category: Category?, val uses: Int)
+
 interface ExpenseRepository {
     fun observeRange(range: LongRange): Flow<List<Txn>>
     fun observeRecent(limit: Int): Flow<List<Txn>>
@@ -21,6 +24,10 @@ interface ExpenseRepository {
     suspend fun delete(id: Long)
     suspend fun setBudget(category: Category?, limitPaise: Long?)
     suspend fun renameMember(from: String, to: String)
+    /** Moves every entry of category [from] to [to] (used when a custom category is deleted). */
+    suspend fun recategorize(from: Category, to: Category)
+    /** Item names used before for [type], most used first. */
+    suspend fun itemNames(type: TxnType): List<ItemName>
     suspend fun snapshot(): Pair<List<Txn>, Budgets>
     suspend fun replaceAll(txns: List<Txn>, budgets: Budgets)
 }
@@ -38,6 +45,12 @@ class RoomExpenseRepository(private val dao: TxnDao) : ExpenseRepository {
         if (limitPaise == null || limitPaise <= 0) dao.removeBudget(key) else dao.putBudget(BudgetEntity(key, limitPaise))
     }
     override suspend fun renameMember(from: String, to: String) = dao.renameMember(from, to)
+    override suspend fun recategorize(from: Category, to: Category) {
+        dao.recategorize(from.code, to.code)
+        dao.removeBudget(from.code)
+    }
+    override suspend fun itemNames(type: TxnType) =
+        dao.itemNames(type.name).map { ItemName(it.note, Category.fromCode(it.category)?.takeIf { c -> c.type == type }, it.uses) }
     override suspend fun snapshot() = dao.all().mapNotNull { it.toDomain() } to dao.budgets().toBudgets()
     override suspend fun replaceAll(txns: List<Txn>, budgets: Budgets) {
         val b = buildList {
@@ -51,8 +64,9 @@ class RoomExpenseRepository(private val dao: TxnDao) : ExpenseRepository {
         const val TOTAL = "total"
 
         fun TxnEntity.toDomain(): Txn? {
-            val c = Category.fromCode(category) ?: return null
             val t = runCatching { TxnType.valueOf(type) }.getOrNull() ?: return null
+            // A category that no longer exists (for example a deleted custom one) shows as "Other".
+            val c = Category.fromCode(category)?.takeIf { it.type == t } ?: Category.other(t)
             val m = runCatching { PayMode.valueOf(mode) }.getOrDefault(PayMode.CASH)
             return Txn(id, t, amountPaise, c, note, dateMillis, m, member)
         }

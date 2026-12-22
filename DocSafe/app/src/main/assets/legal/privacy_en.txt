@@ -3,10 +3,10 @@ DocSafe Privacy Policy
 DocSafe is a document and renewal reminder app published on Google Play by an independent developer ("we"). This policy explains what happens to your information when you use DocSafe.
 
 1. Summary
-• DocSafe works fully offline. It has no internet permission and no account or sign-up.
+• DocSafe works offline, with no account or sign-up. The internet is used only to show ads and the list of our games.
 • Everything you enter stays on your phone. We never receive, see, sell or share your data.
 • DocSafe does not use your location, contacts or microphone. It has no camera permission: when you take a photo, your phone's camera app takes it and hands it to DocSafe. The optional app lock uses your phone's own fingerprint, face or screen lock; DocSafe never sees or stores your fingerprint, face or PIN.
-• There are no ads, no analytics and no tracking.
+• From version 1.1.0 DocSafe is free with ads from Google AdMob. Google collects some device information to show them, as described in section 5. Ads are not personalised, and nothing you enter is ever given to advertisers. Watching an optional video in Settings turns ads off for 24 hours.
 
 2. What DocSafe stores on your phone
 • The documents you add: name, type, whose document it is, an optional document or policy number, expiry date, how early to remind you and an optional note.
@@ -20,11 +20,19 @@ This data is stored in the app's private storage on your phone. Other apps canno
 • You can turn reminders off in DocSafe's Settings or block notifications in your phone's settings at any time.
 
 4. Backups you choose to make
+• "Back up to Drive" in Settings hands the same backup file to the Google Drive app on your phone, which saves it in your own Google Drive. DocSafe does not sign in to your Google account and we cannot see the file.
 • "Save backup" in Settings writes a CSV file to a place you pick (for example Google Drive or your phone's files). That file is under your control; anyone you share it with can read it.
 • Android's own device backup (your Google account backup or phone-to-phone transfer) may include DocSafe's data if you have turned it on. This backup is managed by Google and your phone, is encrypted, and is not accessible to us. You can turn it off in your phone's settings.
 
-5. Data we collect
-We collect no personal or financial data. DocSafe does not connect to the internet, so it cannot send anything to us or to third parties.
+5. Ads and the data Google collects
+We ourselves collect no personal or financial data and have no servers. To show and measure ads and to prevent fraud, the Google Mobile Ads software in DocSafe automatically collects and shares with Google:
+• Device or other IDs: identifiers for the app installation, such as the app set ID. DocSafe does not use the Android advertising ID.
+• Approximate location: estimated from your IP address. DocSafe does not ask for your location.
+• App interactions: for example opening the app and viewing or tapping an ad.
+• Crash logs and diagnostics: for example how the ad software performs.
+This information is encrypted while it is sent and is used for advertising, analytics and fraud prevention. What you enter in DocSafe (names, amounts, dates, notes) is never part of it. Google handles it under its own policy: https://policies.google.com/privacy and https://policies.google.com/technologies/partner-sites
+In the European Economic Area, the UK and Switzerland, no ad is requested until Google's consent check allows it. Where the law requires it, you can change your choice in Settings → Ad privacy choices.
+The list of our games is a public file downloaded from GitHub Pages; nothing about you is sent with it.
 
 6. Children
 DocSafe is meant for adults: adults (18 and over) keeping track of their own, their family's or their business's documents. It is not directed at children under 13.

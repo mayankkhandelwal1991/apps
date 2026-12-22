@@ -9,6 +9,7 @@ class PaisaApp : Application() {
 
     override fun onCreate() {
         super.onCreate()
+        com.mayank.appkit.AppKit.init("PaisaTrack", BuildConfig.APPKIT_ADS)
         container = AppContainer(this)
     }
 

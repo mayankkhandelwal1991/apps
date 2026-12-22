@@ -8,8 +8,8 @@
     <string name="welcome_point_2">See who has paid this month and who hasn\'t</string>
     <string name="welcome_point_3">Send fee reminders and attendance to parents on WhatsApp</string>
     <string name="welcome_point_4">Works offline. Your students stay on your phone</string>
-    <string name="welcome_privacy">No account, no ads, no internet access.</string>
-    <string name="legal_last_updated">Last updated: 7 December 2026</string>
+    <string name="welcome_privacy">No account or sign-up. Free, with ads.</string>
+    <string name="legal_last_updated">Last updated: 22 December 2026</string>
     <string name="tab_classes">Classes</string>
     <string name="tab_fees">Fees</string>
     <string name="tab_students">Students</string>

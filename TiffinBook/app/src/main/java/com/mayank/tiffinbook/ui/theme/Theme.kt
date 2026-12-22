@@ -105,7 +105,7 @@ fun AppTheme(darkTheme: Boolean = isSystemInDarkTheme(), content: @Composable ()
     CompositionLocalProvider(LocalMoneyColors provides if (darkTheme) DarkMoney else LightMoney) {
         MaterialTheme(
             colorScheme = if (darkTheme) DarkColors else LightColors,
-            typography = AppTypography, shapes = AppShapes, content = content,
+            typography = com.mayank.appkit.kitTypography(AppTypography, Brand.STYLE), shapes = com.mayank.appkit.kitShapes(Brand.STYLE), content = content,
         )
     }
 }

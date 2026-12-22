@@ -1,0 +1,7 @@
+What's new in PaisaTrack 1.1.0:
+• Add your own categories with an emoji (Settings or while adding)
+• Name each expense, like Milk or Petrol: names you used before are suggested and fill the category
+• New look
+• One-tap Google Drive backup
+• Free kids games from Mayank Logic (🎮 button)
+• The app is now free with ads. Watch a short video for 24 hours without ads

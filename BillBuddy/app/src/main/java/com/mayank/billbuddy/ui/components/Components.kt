@@ -203,7 +203,7 @@ fun TabScaffold(
     content: @Composable (androidx.compose.foundation.layout.PaddingValues) -> Unit,
 ) {
     androidx.compose.material3.Scaffold(
-        topBar = { androidx.compose.material3.TopAppBar(title = { Text(title, maxLines = 1, overflow = TextOverflow.Ellipsis) }, actions = actions) },
+        topBar = { com.mayank.appkit.KitTopBar(com.mayank.billbuddy.ui.theme.LOOK, title, "BillBuddy", "🧾", actions) },
         floatingActionButton = fab,
         snackbarHost = snackbar,
         contentWindowInsets = androidx.compose.foundation.layout.WindowInsets(0, 0, 0, 0),

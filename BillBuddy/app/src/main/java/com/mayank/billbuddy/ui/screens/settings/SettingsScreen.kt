@@ -52,7 +52,6 @@ import androidx.core.app.NotificationManagerCompat
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.mayank.billbuddy.BuildConfig
-import com.mayank.billbuddy.LocalAds
 import com.mayank.billbuddy.R
 import com.mayank.billbuddy.data.prefs.Prefs
 import com.mayank.billbuddy.ui.SettingsEvent
@@ -72,7 +71,6 @@ import java.time.LocalDate
 fun SettingsScreen(vm: SettingsViewModel, outer: PaddingValues, onLegal: (String) -> Unit) {
     val s by vm.state.collectAsStateWithLifecycle()
     val ctx = LocalContext.current
-    val ads = LocalAds.current
     val scope = rememberCoroutineScope()
     val snackbar = remember { SnackbarHostState() }
     var confirmRestore by remember { mutableStateOf<android.net.Uri?>(null) }
@@ -167,13 +165,20 @@ fun SettingsScreen(vm: SettingsViewModel, outer: PaddingValues, onLegal: (String
                     Text(stringResource(R.string.settings_import))
                 }
             }
+            com.mayank.appkit.KitDriveBackupCard(
+                hasData = s.billCount > 0,
+                makeBackup = { vm.exportCsv() },
+                onRestore = { importLauncher.launch(arrayOf("text/*", "application/octet-stream")) },
+            )
+            com.mayank.appkit.KitAdsCard()
+            com.mayank.appkit.KitGamesRow()
+            com.mayank.appkit.KitNativeCard()
 
             SectionTitle(stringResource(R.string.settings_about))
             CardBox {
                 Column {
                     TextButton(onClick = { onLegal("privacy") }) { Text(stringResource(R.string.settings_privacy)) }
                     TextButton(onClick = { onLegal("terms") }) { Text(stringResource(R.string.settings_terms)) }
-                    if (ads?.privacyChoices == true) TextButton(onClick = ads::showPrivacyChoices) { Text(stringResource(R.string.settings_ad_choices)) }
                     Text(
                         stringResource(R.string.settings_version, BuildConfig.VERSION_NAME),
                         style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,

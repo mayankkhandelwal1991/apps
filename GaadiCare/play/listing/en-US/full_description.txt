@@ -18,7 +18,10 @@ MADE FOR FAMILIES
 • The garage screen shows what is due in the next 30 days for all of them
 
 PRIVATE AND OFFLINE
-• No sign-up, no ads, no internet permission, no location access
+• No sign-up. No location access
+• One-tap Google Drive backup: send the backup file straight to your own Drive
+• Free, with ads. Watch a short video any time to use the app with no ads for 24 hours
+• Free games for kids from Mayank Logic, one tap away (🎮)
 • Your data stays on your phone. Save a backup file (CSV, opens in Excel or Google Sheets) and restore it on a new phone
 
 GaadiCare is a personal reminder and record app. It is not an official record and does not renew insurance or PUC, pay challans or connect to the RTO. Always check dates on your actual documents.

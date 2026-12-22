@@ -220,5 +220,15 @@
     <string name="delete_done">Your account and data have been deleted.</string>
 
     <!-- Legal -->
-    <string name="legal_last_updated">Last updated: 2 December 2026</string>
+    <string name="legal_last_updated">Last updated: 22 December 2026</string>
+    <string name="txn_tap_hint">Tap an entry to edit or delete it.</string>
+    <string name="txn_edit">Edit entry</string>
+    <string name="txn_delete">Delete entry</string>
+    <string name="txn_delete_title">Delete this entry?</string>
+    <string name="txn_delete_body">It will be removed and the balance corrected. For your safety a record is kept: tap “Show deleted and edited” to see it.</string>
+    <string name="ledger_show_hidden">Show deleted and edited (%1$d)</string>
+    <string name="ledger_hide_hidden">Hide deleted and edited</string>
+    <string name="entry_edit_title">Edit entry</string>
+    <string name="entry_edit_note">Saving replaces the old entry and corrects the balance.</string>
+    <string name="txn_edited_done">Entry updated</string>
 </resources>

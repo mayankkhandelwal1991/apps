@@ -23,7 +23,10 @@ PROGRESS
 • Recent study sessions
 
 PRIVATE AND OFFLINE
-• No sign-up, no ads, no internet permission, no chat or social features
+• No sign-up. No chat or social features
+• One-tap Google Drive backup: send the backup file straight to your own Drive
+• Free, with ads. Watch a short video any time to use the app with no ads for 24 hours
+• Free games for kids from Mayank Logic, one tap away (🎮)
 • Your data stays on your phone. Save a backup file (CSV, opens in Excel or Google Sheets) and restore it on a new phone
 
 PadhaiPlan is a personal planner. It does not provide study material and is not linked to any school, board or exam body.

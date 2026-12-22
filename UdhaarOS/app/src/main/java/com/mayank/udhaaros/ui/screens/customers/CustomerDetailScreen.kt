@@ -1,5 +1,6 @@
 package com.mayank.udhaaros.ui.screens.customers
 
+import androidx.compose.runtime.saveable.rememberSaveable
 import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.net.Uri
@@ -66,10 +67,13 @@ fun CustomerDetailScreen(
     snackbar: SnackbarHostState,
     onAddEntry: (TxnType) -> Unit,
     onRemind: () -> Unit,
+    onEditEntry: (LedgerTxn) -> Unit = {},
 ) {
     val state by vm.state.collectAsStateWithLifecycle()
     val context = LocalContext.current
     var reversing by remember { mutableStateOf<LedgerTxn?>(null) }
+    var acting by remember { mutableStateOf<LedgerTxn?>(null) }
+    var showHidden by rememberSaveable { mutableStateOf(false) }
     LaunchedEffect(Unit) { vm.messages.collect { snackbar.showSnackbar(context.getString(it)) } }
 
     when (val s = state) {
@@ -92,16 +96,29 @@ fun CustomerDetailScreen(
                         }
                     }
                 }
-                item { Text(stringResource(R.string.ledger_history), style = MaterialTheme.typography.titleMedium) }
-                if (s.txns.isEmpty()) item { EmptyState(Icons.Filled.List, stringResource(R.string.ledger_empty), "") }
+                // Deleted and edited entries (cancelled pairs) are hidden unless the user asks to see them.
+                val hidden = s.txns.count { it.isReversed || it.isReversal }
+                val shown = if (showHidden) s.txns else s.txns.filter { !it.isReversed && !it.isReversal }
+                item {
+                    Column {
+                        Text(stringResource(R.string.ledger_history), style = MaterialTheme.typography.titleMedium)
+                        if (shown.any { !it.isReversal && !it.isReversed }) Text(stringResource(R.string.txn_tap_hint), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                }
+                if (shown.isEmpty()) item { EmptyState(Icons.Filled.List, stringResource(R.string.ledger_empty), "") }
                 else item {
                     Surface(shape = MaterialTheme.shapes.medium, color = MaterialTheme.colorScheme.surface, tonalElevation = 1.dp, shadowElevation = 1.dp) {
                         Column {
-                            s.txns.forEachIndexed { i, t ->
+                            shown.forEachIndexed { i, t ->
                                 if (i > 0) HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = .5f))
-                                TxnRow(t, showCustomer = false, onClick = if (!t.isReversal && !t.isReversed) ({ reversing = t }) else null)
+                                TxnRow(t, showCustomer = false, onClick = if (!t.isReversal && !t.isReversed) ({ acting = t }) else null)
                             }
                         }
+                    }
+                }
+                if (hidden > 0) item {
+                    TextButton(onClick = { showHidden = !showHidden }, modifier = Modifier.testTag("toggle_hidden")) {
+                        Text(if (showHidden) stringResource(R.string.ledger_hide_hidden) else stringResource(R.string.ledger_show_hidden, hidden))
                     }
                 }
             }
@@ -123,8 +140,11 @@ fun CustomerDetailScreen(
         }
     }
 
+    acting?.let { t ->
+        EntryActionsDialog(t, onEdit = { acting = null; onEditEntry(t) }, onDelete = { acting = null; reversing = t }, onDismiss = { acting = null })
+    }
     reversing?.let { t ->
-        ReverseDialog(t, onConfirm = { reason -> reversing = null; vm.reverse(t, reason) }, onDismiss = { reversing = null })
+        ReverseDialog(t, onConfirm = { reason -> reversing = null; vm.reverse(t, reason.ifBlank { "Deleted" }) }, onDismiss = { reversing = null })
     }
 }
 
@@ -166,17 +186,39 @@ private fun ReverseDialog(t: LedgerTxn, onConfirm: (String) -> Unit, onDismiss: 
     var reason by remember { mutableStateOf("") }
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(stringResource(R.string.txn_reverse_title)) },
+        title = { Text(stringResource(R.string.txn_delete_title)) },
         text = {
             Column {
                 Text(stringResource(t.labelRes()) + " · " + Money.format(t.amountPaise) + " · " + Dates.dateTime(t.occurredAtMillis), style = MaterialTheme.typography.titleSmall)
                 Spacer(Modifier.height(8.dp))
-                Text(stringResource(R.string.txn_reverse_body, Money.format(t.amountPaise)))
+                Text(stringResource(R.string.txn_delete_body))
                 Spacer(Modifier.height(12.dp))
                 OutlinedTextField(reason, { reason = it.take(120) }, label = { Text(stringResource(R.string.txn_reverse_reason)) }, singleLine = true)
             }
         },
-        confirmButton = { TextButton(onClick = { onConfirm(reason) }, modifier = Modifier.testTag("reverse_confirm")) { Text(stringResource(R.string.txn_reverse)) } },
+        confirmButton = { TextButton(onClick = { onConfirm(reason) }, modifier = Modifier.testTag("reverse_confirm")) { Text(stringResource(R.string.txn_delete), color = MaterialTheme.colorScheme.error) } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) } },
+    )
+}
+
+/** Tapping an entry: edit it or delete it. */
+@Composable
+private fun EntryActionsDialog(t: LedgerTxn, onEdit: () -> Unit, onDelete: () -> Unit, onDismiss: () -> Unit) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(t.labelRes()) + " · " + Money.format(t.amountPaise)) },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(Dates.dateTime(t.occurredAtMillis) + if (t.note.isNotBlank()) " · " + t.note else "", style = MaterialTheme.typography.bodyMedium)
+                OutlinedButton(onClick = onEdit, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("entry_edit")) {
+                    Text("✏️  " + stringResource(R.string.txn_edit))
+                }
+                OutlinedButton(onClick = onDelete, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("entry_delete")) {
+                    Text("🗑️  " + stringResource(R.string.txn_delete), color = MaterialTheme.colorScheme.error)
+                }
+            }
+        },
+        confirmButton = {},
         dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) } },
     )
 }

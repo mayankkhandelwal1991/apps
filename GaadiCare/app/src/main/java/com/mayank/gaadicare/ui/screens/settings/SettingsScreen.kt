@@ -166,6 +166,15 @@ fun SettingsScreen(vm: SettingsViewModel, outer: PaddingValues, onLegal: (String
                     Text(stringResource(R.string.settings_import))
                 }
             }
+            com.mayank.appkit.KitDriveBackupCard(
+                hasData = s.recordCount > 0,
+                makeBackup = { vm.exportCsv() },
+                onRestore = { importLauncher.launch(arrayOf("text/*", "application/octet-stream")) },
+            )
+
+            com.mayank.appkit.KitAdsCard()
+            com.mayank.appkit.KitGamesRow()
+            com.mayank.appkit.KitNativeCard()
 
             SectionTitle(stringResource(R.string.settings_about))
             CardBox {

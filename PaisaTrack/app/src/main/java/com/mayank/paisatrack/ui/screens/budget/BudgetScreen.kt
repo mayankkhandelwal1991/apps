@@ -45,6 +45,7 @@ import com.mayank.paisatrack.ui.components.CategoryBadge
 import com.mayank.paisatrack.ui.components.HeroCard
 import com.mayank.paisatrack.ui.components.SectionTitle
 import com.mayank.paisatrack.ui.components.TabScaffold
+import com.mayank.paisatrack.ui.components.label
 import com.mayank.paisatrack.ui.components.labelRes
 import com.mayank.paisatrack.ui.theme.LocalMoneyColors
 import com.mayank.paisatrack.util.Dates
@@ -105,7 +106,7 @@ fun BudgetScreen(vm: BudgetViewModel, outer: PaddingValues) {
         var invalid by remember(e) { mutableStateOf(false) }
         AlertDialog(
             onDismissRequest = { editing = null },
-            title = { Text(if (e.category == null) stringResource(R.string.budget_monthly) else stringResource(e.category.labelRes())) },
+            title = { Text(if (e.category == null) stringResource(R.string.budget_monthly) else e.category.label()) },
             text = {
                 Column {
                     Text(stringResource(R.string.budget_dialog_hint), style = MaterialTheme.typography.bodyMedium)
@@ -148,7 +149,7 @@ private fun CategoryRow(row: CategoryBudgetRow, onClick: () -> Unit) {
             Spacer(Modifier.width(12.dp))
             Column(Modifier.weight(1f)) {
                 Row {
-                    Text(stringResource(row.category.labelRes()), style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
+                    Text(row.category.label(), style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
                     AmountText(row.spent, MaterialTheme.typography.titleSmall)
                 }
                 if (row.limit != null) {

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name" translatable="false">PaisaTrack</string>
-    <string name="legal_last_updated">Last updated: 2 December 2026</string>
+    <string name="legal_last_updated">Last updated: 22 December 2026</string>
 
     <string name="welcome_tagline">Know where your money goes</string>
     <string name="welcome_title">Your family\'s money, in one simple book</string>
@@ -9,7 +9,7 @@
     <string name="welcome_point_2">Set a monthly budget and see what you can spend each day</string>
     <string name="welcome_point_3">Track spending for each family member</string>
     <string name="welcome_point_4">No sign-up. Everything stays on your phone.</string>
-    <string name="welcome_privacy">PaisaTrack works offline and never uploads your data. Take a backup file from Settings when you change phones.</string>
+    <string name="welcome_privacy">PaisaTrack works offline and never uploads your data. Free, with ads. Take a backup file from Settings when you change phones.</string>
     <string name="welcome_start">Get started</string>
     <string name="language_label">भाषा / Language</string>
 
@@ -67,7 +67,7 @@
     <string name="entry_spent_by">Spent by</string>
     <string name="entry_earned_by">Earned by</string>
     <string name="entry_today">Today</string>
-    <string name="entry_note">Note (optional)</string>
+    <string name="entry_note">Item or expense name (optional)</string>
     <string name="entry_save_expense">Save expense</string>
     <string name="entry_save_income">Save income</string>
     <string name="entry_delete_title">Delete this entry?</string>
@@ -139,4 +139,20 @@
     <string name="cat_interest">Interest</string>
     <string name="cat_gift_in">Gift received</string>
     <string name="cat_other_income">Other income</string>
+    <string name="entry_note_hint">e.g. Milk, Petrol, Vegetables</string>
+    <string name="entry_income_name">Income from (optional)</string>
+    <string name="entry_income_hint">e.g. Salary, Shop sale, Rent</string>
+    <string name="entry_used_before">Used before: tap to fill</string>
+    <string name="cat_new">New category</string>
+    <string name="cat_name">Category name</string>
+    <string name="cat_icon">Pick an icon</string>
+    <string name="cat_error_name">Type a name (up to 24 letters, no | sign)</string>
+    <string name="cat_error_duplicate">You already have a category with this name</string>
+    <string name="cat_error_many">You can add up to 30 categories</string>
+    <string name="cat_edit">Edit category</string>
+    <string name="cat_delete_title">Delete this category?</string>
+    <string name="cat_delete_body">Entries in “%1$s” will move to Other. Nothing is lost.</string>
+    <string name="settings_my_categories">My categories</string>
+    <string name="settings_my_categories_hint">Your own categories. Tap one to rename it or change its icon. Deleting one moves its entries to Other.</string>
+    <string name="settings_no_categories">None yet. Tap + New category when you add an entry, or here.</string>
 </resources>

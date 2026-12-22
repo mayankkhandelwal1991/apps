@@ -1,0 +1,5 @@
+What's new in GymDesk 1.1.0:
+• New look
+• One-tap Google Drive backup
+• Free kids games from Mayank Logic (🎮 button)
+• The app is now free with ads. Watch a short video for 24 hours without ads

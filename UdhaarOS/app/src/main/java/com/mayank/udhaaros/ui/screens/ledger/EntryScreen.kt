@@ -82,9 +82,13 @@ fun EntryScreen(vm: EntryViewModel, onSaved: () -> Unit, onAddCustomer: () -> Un
     }
 
     Column(Modifier.fillMaxSize().imePadding().verticalScroll(rememberScrollState()).padding(20.dp)) {
+        if (s.isEdit) {
+            Text(stringResource(R.string.entry_edit_note), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary)
+            Spacer(Modifier.height(12.dp))
+        }
         Text(stringResource(R.string.entry_customer), style = MaterialTheme.typography.labelLarge)
         Spacer(Modifier.height(6.dp))
-        OutlinedButton(onClick = { pickCustomer = true }, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp).testTag("entry_customer")) {
+        OutlinedButton(onClick = { pickCustomer = true }, enabled = !s.isEdit, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp).testTag("entry_customer")) {
             Text(s.selected?.name ?: stringResource(R.string.entry_choose_customer), modifier = Modifier.weight(1f), style = MaterialTheme.typography.titleSmall)
             s.selected?.let { Text(Money.format(it.balancePaise), style = MaterialTheme.typography.bodyMedium) }
             Icon(Icons.Filled.ArrowDropDown, null)

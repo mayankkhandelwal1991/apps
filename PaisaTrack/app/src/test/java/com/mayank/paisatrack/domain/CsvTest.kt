@@ -70,4 +70,22 @@ class CsvTest {
         val p = Csv.parse("\uFEFF# PaisaTrack backup,1\r\ndate,type,amount,category,mode,member,note\r\n2026-12-01 10:00,EXPENSE,5,grocery,CASH,,milk\r\n", zone)
         assertEquals(listOf("milk"), p.txns.map { it.note })
     }
+
+    @Test fun ownCategoriesTravelWithTheBackup() {
+        val tea = Category("c_tea_abc12", TxnType.EXPENSE, "☕", 0xFF1E88E5, "Tea, snacks")
+        CustomCategories.list = listOf(tea)
+        try {
+            val txns = listOf(Txn(0, TxnType.EXPENSE, 2000, tea, "Chai", at("2026-12-01T10:00"), PayMode.CASH))
+            val text = Csv.write(txns, Budgets(null, mapOf(tea to 50000)), zone)
+            CustomCategories.list = emptyList()   // a new phone: the category is not known yet
+            val p = Csv.parse(text, zone)
+            assertEquals(listOf(tea), p.categories)
+            assertEquals("Tea, snacks", p.categories.single().customName)
+            assertEquals(tea, p.txns.single().category)
+            assertEquals(mapOf(tea to 50000L), p.budgets.perCategory)
+            assertEquals(0, p.skippedLines)
+        } finally {
+            CustomCategories.list = emptyList()
+        }
+    }
 }

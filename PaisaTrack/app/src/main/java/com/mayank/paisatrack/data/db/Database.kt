@@ -27,6 +27,9 @@ data class TxnEntity(
     val member: String,
 )
 
+/** A past item name (note) with how often it was used. */
+data class ItemNameUse(val note: String, val category: String, val uses: Int, val lastAt: Long)
+
 /** key = "total" or an expense category code. */
 @Entity(tableName = "budgets")
 data class BudgetEntity(@PrimaryKey val key: String, val limitPaise: Long)
@@ -53,6 +56,13 @@ interface TxnDao {
 
     @Query("DELETE FROM txns WHERE id = :id")
     suspend fun delete(id: Long)
+
+    @Query("UPDATE txns SET category = :to WHERE category = :from")
+    suspend fun recategorize(from: String, to: String)
+
+    /** Item names typed before, most used first; category = the one used most recently with that name. */
+    @Query("SELECT note, category, COUNT(*) AS uses, MAX(dateMillis) AS lastAt FROM txns WHERE note != '' AND type = :type GROUP BY note COLLATE NOCASE ORDER BY uses DESC, lastAt DESC LIMIT 300")
+    suspend fun itemNames(type: String): List<ItemNameUse>
 
     @Query("UPDATE txns SET member = :to WHERE member = :from")
     suspend fun renameMember(from: String, to: String)

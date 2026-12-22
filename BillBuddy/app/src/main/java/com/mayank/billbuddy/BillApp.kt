@@ -17,6 +17,7 @@ class BillApp : Application() {
 
     override fun onCreate() {
         super.onCreate()
+        com.mayank.appkit.AppKit.init("BillBuddy", BuildConfig.APPKIT_ADS)
         container = AppContainer(this)
         Notifier.createChannel(this)
         scope.launch {

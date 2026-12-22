@@ -85,7 +85,7 @@ object Routes {
     const val CUSTOMER_NEW = "customer/new"
     const val CUSTOMER = "customer/{id}"
     const val CUSTOMER_EDIT = "customer/{id}/edit"
-    const val ENTRY = "entry/{type}?customerId={customerId}"
+    const val ENTRY = "entry/{type}?customerId={customerId}&edit={edit}"
     const val REMIND = "remind/{id}"
     const val PROFILE_EDIT = "profile/edit"
     const val LEGAL = "legal/{kind}"
@@ -94,7 +94,8 @@ object Routes {
 
     fun customer(id: String) = "customer/$id"
     fun customerEdit(id: String) = "customer/$id/edit"
-    fun entry(type: TxnType, customerId: String? = null) = "entry/${type.name}" + (customerId?.let { "?customerId=$it" } ?: "")
+    fun entry(type: TxnType, customerId: String? = null, edit: String? = null) =
+        "entry/${type.name}" + (customerId?.let { "?customerId=$it" + (edit?.let { e -> "&edit=$e" } ?: "") } ?: "")
     fun remind(id: String) = "remind/$id"
     fun legal(kind: String) = "legal/$kind"
 
@@ -168,17 +169,20 @@ private fun MainApp(profile: ShopProfile) {
     val entry by nav.currentBackStackEntryAsState()
     val route = entry?.destination?.route
     val isTab = route in Routes.tabs
+    // Coming back to a tab from an add/edit screen is a natural break for a full-screen ad.
+    com.mayank.appkit.KitNavWatcher(route, isTab)
 
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(titleFor(route, entry?.arguments?.getString("type")), maxLines = 1) },
+                title = { Text(if (route == Routes.ENTRY && entry?.arguments?.getString("edit") != null) stringResource(R.string.entry_edit_title) else titleFor(route, entry?.arguments?.getString("type")), maxLines = 1) },
                 navigationIcon = {
                     if (!isTab) IconButton(onClick = { nav.popBackStack() }, modifier = Modifier.testTag("nav_back")) {
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.action_back))
                     }
                 },
                 actions = {
+                    if (isTab) com.mayank.appkit.KitGamesButton()
                     if (route == Routes.CUSTOMER) entry?.arguments?.getString("id")?.let { id ->
                         IconButton(onClick = { nav.navigate(Routes.customerEdit(id)) }, modifier = Modifier.testTag("detail_edit")) {
                             Icon(Icons.Filled.Edit, stringResource(R.string.action_edit))
@@ -188,7 +192,12 @@ private fun MainApp(profile: ShopProfile) {
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background),
             )
         },
-        bottomBar = { if (isTab) BottomBar(nav, route) },
+        bottomBar = {
+            if (isTab) Column {
+                com.mayank.appkit.KitBanner()
+                BottomBar(nav, route)
+            }
+        },
         snackbarHost = { SnackbarHost(snackbar) },
     ) { padding ->
         Column(Modifier.fillMaxSize().padding(padding)) {
@@ -232,7 +241,8 @@ private fun MainApp(profile: ShopProfile) {
                 composable(Routes.CUSTOMER, arguments = listOf(navArgument("id") { type = NavType.StringType })) { e ->
                     val id = e.arguments?.getString("id").orEmpty()
                     val vm: CustomerDetailViewModel = viewModel { CustomerDetailViewModel(c.ledgerRepository, id) }
-                    CustomerDetailScreen(vm, snackbar, onAddEntry = { nav.navigate(Routes.entry(it, id)) }, onRemind = { nav.navigate(Routes.remind(id)) })
+                    CustomerDetailScreen(vm, snackbar, onAddEntry = { nav.navigate(Routes.entry(it, id)) }, onRemind = { nav.navigate(Routes.remind(id)) },
+                        onEditEntry = { t -> nav.navigate(Routes.entry(t.type, id, t.id)) })
                 }
                 composable(Routes.CUSTOMER_EDIT, arguments = listOf(navArgument("id") { type = NavType.StringType })) { e ->
                     val id = e.arguments?.getString("id").orEmpty()
@@ -252,11 +262,13 @@ private fun MainApp(profile: ShopProfile) {
                     arguments = listOf(
                         navArgument("type") { type = NavType.StringType },
                         navArgument("customerId") { type = NavType.StringType; nullable = true; defaultValue = null },
+                        navArgument("edit") { type = NavType.StringType; nullable = true; defaultValue = null },
                     )
                 ) { e ->
                     val type = TxnType.valueOf(e.arguments?.getString("type") ?: TxnType.CREDIT.name)
                     val cid = e.arguments?.getString("customerId")
-                    val vm: EntryViewModel = viewModel { EntryViewModel(c.ledgerRepository, type, cid) }
+                    val editId = e.arguments?.getString("edit")
+                    val vm: EntryViewModel = viewModel { EntryViewModel(c.ledgerRepository, type, cid, editTxnId = editId) }
                     val savedMsg = stringResource(R.string.saved)
                     EntryScreen(
                         vm,

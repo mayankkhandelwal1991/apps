@@ -47,6 +47,14 @@ val signingProps = Properties().apply {
     if (signingPropsFile.exists()) signingPropsFile.inputStream().use { load(it) }
 }
 
+// AppKit (ads, our games, Google Drive backup, look) is shared by all utility apps: see ../AppKit.
+// This app's ad IDs are in AppKit/ads.json. The AdMob app ID is fixed at build time (AdMob reads it from the
+// manifest); the ad unit IDs built in here are only the starting values: the app downloads the same file.
+@Suppress("UNCHECKED_CAST")
+val appKitAds = ((groovy.json.JsonSlurper().parse(rootDir.resolve("../AppKit/ads.json")) as Map<String, Any>)["apps"]
+    as Map<String, Map<String, Any>>).getValue("com.mayank.udhaaros")
+fun kitQuoted(s: String) = "\"" + s.replace("\\", "\\\\").replace("\"", "\\\"") + "\""
+
 android {
     namespace = "com.mayank.udhaaros"
     compileSdk = 36
@@ -55,11 +63,13 @@ android {
         applicationId = "com.mayank.udhaaros"
         minSdk = 24
         targetSdk = 36
-        versionCode = 2
-        versionName = "1.0.1"
+        versionCode = 3
+        versionName = "1.1.0"
         buildConfigField("String", "GOOGLE_WEB_CLIENT_ID", "\"$googleWebClientId\"")
         buildConfigField("boolean", "PHONE_LOGIN_ENABLED", phoneLoginEnabled.toString())
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        manifestPlaceholders["admobAppId"] = appKitAds.getValue("appId") as String
+        buildConfigField("String", "APPKIT_ADS", kitQuoted(groovy.json.JsonOutput.toJson(appKitAds)))
         vectorDrawables { useSupportLibrary = true }
     }
 
@@ -88,6 +98,9 @@ android {
         debug {
             applicationIdSuffix = ".debug"
             versionNameSuffix = "-debug"
+            // Debug builds always show Google's test ads (every format) and never real ones.
+            manifestPlaceholders["admobAppId"] = "ca-app-pub-3940256099942544~3347511713"
+            buildConfigField("String", "APPKIT_ADS", kitQuoted("""{"banner":"ca-app-pub-3940256099942544/9214589741","interstitial":"ca-app-pub-3940256099942544/1033173712","rewarded":"ca-app-pub-3940256099942544/5224354917","rewardedInterstitial":"ca-app-pub-3940256099942544/5354046379","appOpen":"ca-app-pub-3940256099942544/9257395921","native":"ca-app-pub-3940256099942544/2247696110"}"""))
             buildConfigField("boolean", "USE_FIREBASE_EMULATOR", useEmulator.toString())
             buildConfigField("String", "FIREBASE_EMULATOR_HOST", "\"$emulatorHost\"")
         }
@@ -104,6 +117,10 @@ android {
             buildConfigField("String", "FIREBASE_EMULATOR_HOST", "\"\"")
         }
     }
+
+    // AppKit sources and its one resource (the Drive backup file share).
+    sourceSets["main"].java.srcDir("../../AppKit/src")
+    sourceSets["main"].res.srcDir("../../AppKit/res")
 
     compileOptions {
         // java.time (reports) on Android 7.x
@@ -155,6 +172,7 @@ tasks.matching { it.name in setOf("bundleRelease", "assembleRelease") }.configur
 dependencies {
     coreLibraryDesugaring(libs.desugar.jdk.libs)
     implementation(libs.androidx.core.ktx)
+    implementation("com.google.android.gms:play-services-ads:25.5.0")
     implementation(libs.androidx.appcompat)
     implementation(libs.androidx.lifecycle.runtime.compose)
     implementation(libs.androidx.lifecycle.viewmodel.compose)

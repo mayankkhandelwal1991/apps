@@ -1,5 +1,10 @@
 package com.mayank.paisatrack.ui
 
+import com.mayank.paisatrack.data.ItemName
+import com.mayank.paisatrack.domain.CustomCategories
+
+import com.mayank.paisatrack.data.CategoryStore
+
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.mayank.paisatrack.data.ExpenseRepository
@@ -153,13 +158,28 @@ data class EntryState(
     val error: EntryError? = null,
     val saved: Boolean = false,
     val deleted: Boolean = false,
+    /** Categories to pick from (built-in and the user's own) for [type]. */
+    val categories: List<Category> = Category.of(type),
+    /** Item names typed before for [type], most used first. */
+    val itemNames: List<ItemName> = emptyList(),
 ) {
     val isEdit get() = id != 0L
+
+    /** Up to 8 past item names that match what is typed (or the most used ones while the field is empty). */
+    val suggestions: List<ItemName>
+        get() {
+            val q = note.trim()
+            val pool = if (q.isEmpty() && category != null) itemNames.filter { it.category == category }.ifEmpty { itemNames } else itemNames
+            return pool.asSequence()
+                .filter { q.isEmpty() || (it.name.contains(q, ignoreCase = true) && !it.name.equals(q, ignoreCase = true)) }
+                .sortedByDescending { if (q.isNotEmpty() && it.name.startsWith(q, ignoreCase = true)) 1 else 0 }
+                .take(8).toList()
+        }
 }
 
 class EntryViewModel(
     private val repo: ExpenseRepository, private val prefs: PreferenceStore, private val clock: Clock,
-    private val editId: Long, startType: TxnType,
+    private val editId: Long, startType: TxnType, private val categoryStore: CategoryStore,
 ) : ViewModel() {
     private val _state = MutableStateFlow(EntryState(type = startType, date = LocalDate.now(clock), today = LocalDate.now(clock)))
     val state: StateFlow<EntryState> = _state.asStateFlow()
@@ -183,10 +203,40 @@ class EntryViewModel(
                     )
                 }
             }
+            loadNames()
+        }
+        viewModelScope.launch {
+            categoryStore.changes.collect { _state.update { s -> s.copy(categories = Category.of(s.type)) } }
         }
     }
 
-    fun setType(t: TxnType) = _state.update { if (it.type == t) it else it.copy(type = t, category = null, error = null) }
+    private suspend fun loadNames() {
+        val type = _state.value.type
+        val names = repo.itemNames(type)
+        _state.update { if (it.type == type) it.copy(itemNames = names) else it }
+    }
+
+    /** A past item name was tapped: use it, and its usual category when none is chosen yet. */
+    fun pickName(n: ItemName) = _state.update {
+        it.copy(
+            note = n.name.take(Validation.NOTE_MAX),
+            category = it.category ?: n.category?.takeIf { c -> c.type == it.type && c in it.categories },
+            error = if (it.error == EntryError.CATEGORY && n.category != null) null else it.error,
+        )
+    }
+
+    /** Adds the user's own category for the current type and selects it. Null = added; else the problem. */
+    fun addCategory(name: String, emoji: String): CategoryStore.Problem? {
+        val r = categoryStore.add(name, _state.value.type, emoji)
+        r.onSuccess { c -> _state.update { it.copy(categories = Category.of(it.type), category = c, error = null) } }
+        return (r.exceptionOrNull() as? CategoryStore.Failure)?.problem
+    }
+
+    fun setType(t: TxnType) {
+        if (_state.value.type == t) return
+        _state.update { it.copy(type = t, category = null, error = null, categories = Category.of(t), itemNames = emptyList()) }
+        viewModelScope.launch { loadNames() }
+    }
     fun setAmount(v: String) = _state.update { it.copy(amount = v.filter { c -> c.isDigit() || c == '.' || c == ',' }.take(13), error = null) }
     fun setCategory(c: Category) = _state.update { it.copy(category = c, error = if (it.error == EntryError.CATEGORY) null else it.error) }
     fun setMode(m: PayMode) = _state.update { it.copy(mode = m) }
@@ -309,14 +359,34 @@ sealed interface SettingsEvent {
     data object MemberInvalid : SettingsEvent
 }
 
-data class SettingsState(val members: List<String> = emptyList(), val entryCount: Int = 0, val event: SettingsEvent? = null)
+data class SettingsState(
+    val members: List<String> = emptyList(), val entryCount: Int = 0, val event: SettingsEvent? = null,
+    /** The user's own categories. */
+    val categories: List<Category> = emptyList(),
+)
 
-class SettingsViewModel(private val repo: ExpenseRepository, private val prefs: PreferenceStore, private val clock: Clock) : ViewModel() {
+class SettingsViewModel(
+    private val repo: ExpenseRepository, private val prefs: PreferenceStore, private val clock: Clock,
+    private val categoryStore: CategoryStore,
+) : ViewModel() {
     private val event = MutableStateFlow<SettingsEvent?>(null)
 
-    val state: StateFlow<SettingsState> = combine(prefs.prefs, repo.observeCount(), event) { p, c, e ->
-        SettingsState(p.members, c, e)
+    val state: StateFlow<SettingsState> = combine(prefs.prefs, repo.observeCount(), event, categoryStore.changes) { p, c, e, _ ->
+        SettingsState(p.members, c, e, categoryStore.list)
     }.stateIn(viewModelScope, WhileSubscribed, SettingsState())
+
+    fun addCategory(name: String, type: TxnType, emoji: String): CategoryStore.Problem? =
+        (categoryStore.add(name, type, emoji).exceptionOrNull() as? CategoryStore.Failure)?.problem
+
+    fun editCategory(c: Category, name: String, emoji: String): CategoryStore.Problem? =
+        if (categoryStore.edit(c, name, emoji)) null
+        else if (CustomCategories.cleanName(name) == null) CategoryStore.Problem.NAME else CategoryStore.Problem.DUPLICATE
+
+    /** Moves the category's entries to "Other", then removes it. */
+    fun deleteCategory(c: Category) = viewModelScope.launch {
+        repo.recategorize(c, Category.other(c.type))
+        categoryStore.remove(c)
+    }
 
     fun consumeEvent() { event.value = null }
 
@@ -353,6 +423,8 @@ class SettingsViewModel(private val repo: ExpenseRepository, private val prefs: 
     fun importCsv(text: String) = viewModelScope.launch {
         val parsed = runCatching { Csv.parse(text, clock.zone) }.getOrNull()
         if (parsed == null) { event.value = SettingsEvent.ImportFailed; return@launch }
+        // The backup's own categories first, so its entries keep them.
+        categoryStore.merge(parsed.categories)
         repo.replaceAll(parsed.txns, parsed.budgets)
         val found = parsed.txns.map { it.member }.filter { it.isNotEmpty() }.distinct()
         val merged = (prefs.prefs.first().members + found).distinctBy { it.lowercase() }.take(Validation.MEMBERS_MAX)

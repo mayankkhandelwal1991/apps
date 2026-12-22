@@ -38,6 +38,7 @@ import com.mayank.paisatrack.ui.HomeViewModel
 import com.mayank.paisatrack.ui.ReportsViewModel
 import com.mayank.paisatrack.ui.RootViewModel
 import com.mayank.paisatrack.ui.SettingsViewModel
+import com.mayank.paisatrack.ui.components.label
 import com.mayank.paisatrack.ui.components.labelRes
 import com.mayank.paisatrack.ui.screens.budget.BudgetScreen
 import com.mayank.paisatrack.ui.screens.entry.EntryScreen
@@ -92,18 +93,19 @@ private fun MainNav() {
         restoreState = true
     }
 
+    // Coming back to a tab from an add/edit screen is a natural break for a full-screen ad.
+    com.mayank.appkit.KitNavWatcher(current, showBar)
+
     Scaffold(
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
         bottomBar = {
-            if (showBar) NavigationBar {
-                Tab.entries.forEach { t ->
-                    NavigationBarItem(
-                        selected = current == t.route, onClick = { goTab(t) },
-                        icon = { Text(t.emoji, style = MaterialTheme.typography.titleMedium) },
-                        label = { Text(stringResource(t.label), maxLines = 1) },
-                        modifier = Modifier.testTag(t.tag),
-                    )
-                }
+            if (showBar) androidx.compose.foundation.layout.Column {
+                com.mayank.appkit.KitBanner()
+                com.mayank.appkit.KitNavBar(
+                    com.mayank.paisatrack.ui.theme.LOOK,
+                    Tab.entries.map { com.mayank.appkit.KitTab(stringResource(it.label), it.emoji, it.tag) },
+                    Tab.entries.indexOfFirst { it.route == current },
+                ) { goTab(Tab.entries[it]) }
             }
         },
     ) { pad ->
@@ -117,7 +119,7 @@ private fun MainNav() {
                     onBudget = { goTab(Tab.BUDGET) })
             }
             composable(Tab.HISTORY.route) {
-                val vm: HistoryViewModel = appViewModel { c -> HistoryViewModel(c.repository, c.preferences, c.clock) { cat -> ctx.getString(cat.labelRes()) } }
+                val vm: HistoryViewModel = appViewModel { c -> HistoryViewModel(c.repository, c.preferences, c.clock) { cat -> cat.label(ctx) } }
                 HistoryScreen(vm, pad, onOpen = { id -> nav.navigate(entryRoute(id)) }, onAdd = { nav.navigate(entryRoute()) })
             }
             composable(Tab.BUDGET.route) {
@@ -129,7 +131,7 @@ private fun MainNav() {
                 ReportsScreen(vm, pad)
             }
             composable(Tab.SETTINGS.route) {
-                val vm: SettingsViewModel = appViewModel { SettingsViewModel(it.repository, it.preferences, it.clock) }
+                val vm: SettingsViewModel = appViewModel { SettingsViewModel(it.repository, it.preferences, it.clock, it.categories) }
                 SettingsScreen(vm, pad, onLegal = { kind -> nav.navigate("legal/$kind") })
             }
             composable(
@@ -141,7 +143,7 @@ private fun MainNav() {
             ) { entry ->
                 val id = entry.arguments?.getLong("id") ?: 0L
                 val type = runCatching { TxnType.valueOf(entry.arguments?.getString("type").orEmpty()) }.getOrDefault(TxnType.EXPENSE)
-                val vm: EntryViewModel = appViewModel(key = "entry-$id-$type") { EntryViewModel(it.repository, it.preferences, it.clock, id, type) }
+                val vm: EntryViewModel = appViewModel(key = "entry-$id-$type") { EntryViewModel(it.repository, it.preferences, it.clock, id, type, it.categories) }
                 EntryScreen(vm, onDone = { nav.popBackStack() })
             }
             composable("legal/{kind}") { entry ->

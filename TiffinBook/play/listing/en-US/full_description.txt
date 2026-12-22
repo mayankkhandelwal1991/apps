@@ -19,7 +19,10 @@ DUES AND PAYMENTS
 • Daily reminder with today's count; dues reminder at the start of the month
 
 PRIVATE AND OFFLINE
-• No sign-up, no ads, no internet permission
+• No sign-up
+• One-tap Google Drive backup: send the backup file straight to your own Drive
+• Free, with ads. Watch a short video any time to use the app with no ads for 24 hours
+• Free games for kids from Mayank Logic, one tap away (🎮)
 • Your customers stay on your phone. Save a backup file (CSV, opens in Excel or Google Sheets) and restore it on a new phone
 
 TiffinBook is not affiliated with WhatsApp or Meta.

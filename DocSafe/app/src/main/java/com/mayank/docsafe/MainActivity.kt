@@ -19,7 +19,9 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContent {
             AppTheme {
-                Surface(color = MaterialTheme.colorScheme.background) { LockGate { AppRoot() } }
+                com.mayank.appkit.KitHost {
+                    Surface(color = MaterialTheme.colorScheme.background) { LockGate { AppRoot() } }
+                }
             }
         }
     }

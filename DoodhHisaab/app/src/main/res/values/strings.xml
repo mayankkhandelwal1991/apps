@@ -8,8 +8,8 @@
     <string name="welcome_point_2">The month\'s bill worked out for you, even when the price changes</string>
     <string name="welcome_point_3">Share the bill on WhatsApp and record payments</string>
     <string name="welcome_point_4">Works offline. Your hisaab stays on your phone</string>
-    <string name="welcome_privacy">No account, no ads, no internet access.</string>
-    <string name="legal_last_updated">Last updated: 7 December 2026</string>
+    <string name="welcome_privacy">No account or sign-up. Free, with ads.</string>
+    <string name="legal_last_updated">Last updated: 22 December 2026</string>
     <string name="tab_today">Daily</string>
     <string name="tab_bills">Bills</string>
     <string name="day_previous">Previous day</string>

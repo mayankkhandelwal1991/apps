@@ -7,8 +7,8 @@
     <string name="welcome_point_2">महीने का बिल अपने-आप, दाम बदले तब भी</string>
     <string name="welcome_point_3">बिल WhatsApp पर भेजें और भुगतान दर्ज करें</string>
     <string name="welcome_point_4">बिना इंटरनेट चलता है। आपका हिसाब आपके फ़ोन पर ही रहता है</string>
-    <string name="welcome_privacy">न अकाउंट, न विज्ञापन, न इंटरनेट।</string>
-    <string name="legal_last_updated">अंतिम अपडेट: 7 दिसंबर 2026</string>
+    <string name="welcome_privacy">न अकाउंट, न साइन-अप। मुफ़्त, विज्ञापन के साथ।</string>
+    <string name="legal_last_updated">अंतिम अपडेट: 22 दिसंबर 2026</string>
     <string name="tab_today">रोज़ाना</string>
     <string name="tab_bills">बिल</string>
     <string name="day_previous">पिछला दिन</string>

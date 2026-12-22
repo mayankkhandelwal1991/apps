@@ -68,6 +68,13 @@ fun SettingsScreen(
         )
         Row(Icons.Filled.ShoppingCart, stringResource(R.string.settings_currency), stringResource(R.string.settings_currency_value), null)
         HorizontalDivider()
+        Column(Modifier.padding(16.dp), verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(12.dp)) {
+            com.mayank.appkit.KitDriveBackupCard(hasData = true, makeBackup = { vm.exportCsv() }, onRestore = null)
+            com.mayank.appkit.KitAdsCard()
+            com.mayank.appkit.KitGamesRow()
+            com.mayank.appkit.KitNativeCard()
+        }
+        HorizontalDivider()
         Row(Icons.Filled.Lock, stringResource(R.string.settings_privacy), null, onPrivacy)
         Row(Icons.Filled.Menu, stringResource(R.string.settings_terms), null, onTerms)
         Row(Icons.Filled.Info, stringResource(R.string.settings_about), stringResource(R.string.settings_version, BuildConfig.VERSION_NAME), null)

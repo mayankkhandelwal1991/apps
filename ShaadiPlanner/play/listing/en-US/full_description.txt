@@ -24,7 +24,10 @@ DAILY REMINDER
 • One notification at the time you choose: to-dos due and vendor balances due soon
 
 PRIVATE AND OFFLINE
-• No sign-up, no ads, no internet permission
+• No sign-up
+• One-tap Google Drive backup: send the backup file straight to your own Drive
+• Free, with ads. Watch a short video any time to use the app with no ads for 24 hours
+• Free games for kids from Mayank Logic, one tap away (🎮)
 • Your plans stay on your phone. Save a backup file (CSV) and restore it on a new phone
 
 Not affiliated with WhatsApp or Meta.

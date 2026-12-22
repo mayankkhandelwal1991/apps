@@ -12,6 +12,7 @@ import java.time.format.DateTimeFormatter
  *     2026-12-01 10:30,EXPENSE,250.50,food,UPI,,"Lunch, office"
  *     #budget,total,15000
  *     #budget,food,4000
+ *     #category,c_tea_k3x9a,EXPENSE,☕,4280731957,Tea & snacks
  *
  * Dates are local time of the phone that wrote the file.
  */
@@ -20,16 +21,24 @@ object Csv {
     const val VERSION = 1
     private const val HEADER = "date,type,amount,category,mode,member,note"
     private const val BUDGET = "#budget"
+    private const val CATEGORY = "#category"
     private const val TOTAL = "total"
     private val DATE = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm")
 
-    data class Parsed(val txns: List<Txn>, val budgets: Budgets, val skippedLines: Int)
+    /** [categories] = the user's own categories found in the file (none in older backups). */
+    data class Parsed(val txns: List<Txn>, val budgets: Budgets, val skippedLines: Int, val categories: List<Category> = emptyList())
 
     class FormatException(message: String) : Exception(message)
 
     fun write(txns: List<Txn>, budgets: Budgets, zone: ZoneId): String = buildString {
         append(MAGIC).append(',').append(VERSION).append('\n')
         append(HEADER).append('\n')
+        // The user's own categories first, so a restore knows them before reading the entries.
+        // (Older app versions skip # lines, and the entries of these categories.)
+        val used = (txns.map { it.category } + budgets.perCategory.keys).filter { it.isCustom }
+        (CustomCategories.list + used).distinctBy { it.code }.forEach { c ->
+            append(listOf(CATEGORY, c.code, c.type.name, c.emoji, c.color.toString(), c.customName.orEmpty()).joinToString(",") { escape(it) }).append('\n')
+        }
         txns.sortedWith(compareBy<Txn> { it.dateMillis }.thenBy { it.id }).forEach { t ->
             val date = LocalDateTime.ofInstant(java.time.Instant.ofEpochMilli(t.dateMillis), zone).format(DATE)
             append(listOf(date, t.type.name, Money.toEditable(t.amountPaise), t.category.code, t.mode.name, t.member, t.note)
@@ -51,38 +60,45 @@ object Csv {
         val txns = ArrayList<Txn>()
         var total: Long? = null
         val per = LinkedHashMap<Category, Long>()
+        val custom = LinkedHashMap<String, Category>()
+        fun cat(code: String) = custom[code] ?: Category.fromCode(code)
         var skipped = 0
         for (row in rows.drop(1)) {
             if (row.all { it.isBlank() }) continue
             if (row[0] == HEADER.substringBefore(',')) continue
+            if (row[0] == CATEGORY) {
+                val c = CustomCategories.decode(row.drop(1).take(5).joinToString("|")).firstOrNull()
+                if (c == null) skipped++ else custom[c.code] = c
+                continue
+            }
             if (row[0] == BUDGET) {
                 val amount = row.getOrNull(2)?.let { Money.parseToPaise(it) }
                 val key = row.getOrNull(1)
                 when {
                     amount == null -> skipped++
                     key == TOTAL -> total = amount
-                    else -> Category.fromCode(key.orEmpty())?.takeIf { it.type == TxnType.EXPENSE }
+                    else -> cat(key.orEmpty())?.takeIf { it.type == TxnType.EXPENSE }
                         ?.let { per[it] = amount } ?: skipped++
                 }
                 continue
             }
             if (row[0].startsWith("#")) continue
-            val t = parseTxn(row, zone)
+            val t = parseTxn(row, zone, ::cat)
             if (t == null) skipped++ else txns += t
         }
-        return Parsed(txns, Budgets(total, per), skipped)
+        return Parsed(txns, Budgets(total, per), skipped, custom.values.toList())
     }
 
-    private fun parseTxn(r: List<String>, zone: ZoneId): Txn? {
+    private fun parseTxn(r: List<String>, zone: ZoneId, cat: (String) -> Category?): Txn? {
         if (r.size < 5) return null
         val date = runCatching { LocalDateTime.parse(r[0].trim(), DATE) }.getOrNull() ?: return null
         val type = runCatching { TxnType.valueOf(r[1].trim()) }.getOrNull() ?: return null
         val amount = Money.parseToPaise(r[2]) ?: return null
-        val cat = Category.fromCode(r[3].trim())?.takeIf { it.type == type } ?: return null
+        val category = cat(r[3].trim())?.takeIf { it.type == type } ?: return null
         val mode = runCatching { PayMode.valueOf(r[4].trim()) }.getOrDefault(PayMode.CASH)
         val member = r.getOrNull(5)?.let { Validation.cleanMember(it) }.orEmpty()
         val note = Validation.cleanNote(r.getOrNull(6).orEmpty())
-        return Txn(0, type, amount, cat, note, date.atZone(zone).toInstant().toEpochMilli(), mode, member)
+        return Txn(0, type, amount, category, note, date.atZone(zone).toInstant().toEpochMilli(), mode, member)
     }
 
     private fun escape(s: String): String {

@@ -19,6 +19,7 @@ class AppMain : Application() {
 
     override fun onCreate() {
         super.onCreate()
+        com.mayank.appkit.AppKit.init(Brand.NAME, BuildConfig.APPKIT_ADS)
         container = AppContainer(this)
         if (Brand.HAS_REMINDERS) {
             Notifier.createChannel(this)

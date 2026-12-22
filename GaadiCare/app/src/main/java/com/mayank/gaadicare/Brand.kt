@@ -13,5 +13,7 @@ object Brand {
     const val ACCENT = 0xFFFF8F1F
     const val DARK_PRIMARY = 0xFFADC6FF
     /** App has a daily reminder (Settings shows the reminder section). */
+    /** The app's look (AppKit): top bar, bottom bar, corners and title font. */
+    val STYLE = com.mayank.appkit.Style.BOLD
     const val HAS_REMINDERS = true
 }

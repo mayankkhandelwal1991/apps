@@ -47,7 +47,7 @@ class ViewModelsTest {
     // ------------------------------------------------------------ entry
 
     @Test fun newExpenseValidatesThenSavesWithCurrentTime() = runTest {
-        val vm = EntryViewModel(repo, prefs, clock, 0, TxnType.EXPENSE)
+        val vm = EntryViewModel(repo, prefs, clock, 0, TxnType.EXPENSE, cats())
         advanceUntilIdle()
         vm.save(); assertEquals(EntryError.AMOUNT, vm.state.value.error)
         vm.setAmount("1,250.5"); vm.save(); assertEquals(EntryError.CATEGORY, vm.state.value.error)
@@ -61,7 +61,7 @@ class ViewModelsTest {
     }
 
     @Test fun pastDateUsesNoonAndFutureDateIsRejected() = runTest {
-        val vm = EntryViewModel(repo, prefs, clock, 0, TxnType.INCOME)
+        val vm = EntryViewModel(repo, prefs, clock, 0, TxnType.INCOME, cats())
         advanceUntilIdle()
         vm.setAmount("500"); vm.setCategory(Category.SALARY)
         vm.setDate(LocalDate.of(2026, 12, 3)); vm.save()
@@ -71,7 +71,7 @@ class ViewModelsTest {
     }
 
     @Test fun switchingTypeClearsCategoryOfOtherType() = runTest {
-        val vm = EntryViewModel(repo, prefs, clock, 0, TxnType.EXPENSE)
+        val vm = EntryViewModel(repo, prefs, clock, 0, TxnType.EXPENSE, cats())
         advanceUntilIdle()
         vm.setCategory(Category.FOOD); vm.setType(TxnType.INCOME)
         assertNull(vm.state.value.category)
@@ -80,13 +80,13 @@ class ViewModelsTest {
     @Test fun editKeepsTimeAndDeleteRemoves() = runTest {
         seed()
         val id = repo.txns.value.first { it.note == "Dosa" }.id
-        val vm = EntryViewModel(repo, prefs, clock, id, TxnType.EXPENSE)
+        val vm = EntryViewModel(repo, prefs, clock, id, TxnType.EXPENSE, cats())
         advanceUntilIdle()
         assertEquals("300", vm.state.value.amount)
         vm.setAmount("320"); vm.save(); advanceUntilIdle()
         val t = repo.get(id)!!
         assertEquals(32000, t.amountPaise); assertEquals(at("2026-12-01T13:00"), t.dateMillis)
-        val vm2 = EntryViewModel(repo, prefs, clock, id, TxnType.EXPENSE)
+        val vm2 = EntryViewModel(repo, prefs, clock, id, TxnType.EXPENSE, cats())
         advanceUntilIdle(); vm2.delete(); advanceUntilIdle()
         assertNull(repo.get(id)); assertTrue(vm2.state.value.deleted)
     }
@@ -142,7 +142,7 @@ class ViewModelsTest {
 
     @Test fun membersAddRenameRemove() = runTest {
         seed()
-        val vm = SettingsViewModel(repo, prefs, clock)
+        val vm = SettingsViewModel(repo, prefs, clock, cats())
         backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { vm.state.collect {} }
         vm.addMember("Priya"); advanceUntilIdle()
         vm.addMember("priya"); advanceUntilIdle()
@@ -158,7 +158,7 @@ class ViewModelsTest {
 
     @Test fun exportThenImportRestoresEverything() = runTest {
         seed(); repo.budgets.value = Budgets(1500000, mapOf(Category.FOOD to 400000))
-        val vm = SettingsViewModel(repo, prefs, clock)
+        val vm = SettingsViewModel(repo, prefs, clock, cats())
         backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { vm.state.collect {} }
         val csv = vm.exportCsv()
         repo.replaceAll(emptyList(), Budgets())
@@ -171,7 +171,7 @@ class ViewModelsTest {
 
     @Test fun importOfOtherFileChangesNothing() = runTest {
         seed()
-        val vm = SettingsViewModel(repo, prefs, clock)
+        val vm = SettingsViewModel(repo, prefs, clock, cats())
         backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { vm.state.collect {} }
         vm.importCsv("hello,world"); advanceUntilIdle()
         assertEquals(SettingsEvent.ImportFailed, vm.state.value.event)
@@ -183,4 +183,44 @@ class ViewModelsTest {
         vm.finishOnboarding(); advanceUntilIdle()
         assertTrue(prefs.prefs.first().onboarded)
     }
+
+
+    // ------------------------------------------------------------ item names and own categories
+
+    @Test fun pastItemNamesAreSuggestedAndFillTheCategory() = runTest {
+        seed()
+        repo.save(Txn(0, TxnType.EXPENSE, 6000, Category.GROCERY, "Milk", at("2026-12-01T07:00"), PayMode.CASH))
+        repo.save(Txn(0, TxnType.EXPENSE, 6000, Category.GROCERY, "Milk", at("2026-11-30T07:00"), PayMode.CASH))
+        val vm = EntryViewModel(repo, prefs, clock, 0, TxnType.EXPENSE, cats())
+        advanceUntilIdle()
+        assertEquals(listOf("Milk", "Dosa"), vm.state.value.suggestions.map { it.name })
+        vm.setNote("mi")
+        val milk = vm.state.value.suggestions.single()
+        vm.pickName(milk)
+        assertEquals("Milk", vm.state.value.note)
+        assertEquals(Category.GROCERY, vm.state.value.category)
+        vm.setNote("Milk")
+        assertTrue(vm.state.value.suggestions.isEmpty())
+    }
+
+    @Test fun ownCategoryCanBeAddedUsedAndDeleted() = runTest {
+        val store = cats()
+        val vm = EntryViewModel(repo, prefs, clock, 0, TxnType.EXPENSE, store)
+        advanceUntilIdle()
+        assertNull(vm.addCategory("  Tea  &  snacks ", "☕"))
+        val tea = vm.state.value.category!!
+        assertEquals("Tea & snacks", tea.customName)
+        assertTrue(tea in vm.state.value.categories)
+        assertEquals(com.mayank.paisatrack.data.CategoryStore.Problem.DUPLICATE, vm.addCategory("tea & SNACKS", "☕"))
+        vm.setAmount("20"); vm.save(); advanceUntilIdle()
+        assertEquals(tea, repo.txns.value.single().category)
+
+        val settings = SettingsViewModel(repo, prefs, clock, store)
+        settings.deleteCategory(tea); advanceUntilIdle()
+        assertEquals(Category.OTHER_EXPENSE, repo.txns.value.single().category)
+        assertTrue(store.list.isEmpty())
+    }
+
+    private fun cats() = com.mayank.paisatrack.data.CategoryStore({ "" }, {})
 }
+

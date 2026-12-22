@@ -8,8 +8,8 @@
     <string name="welcome_point_2">Get reminded before insurance, PUC, road tax and service are due</string>
     <string name="welcome_point_3">Track fuel, mileage, repairs and every rupee spent</string>
     <string name="welcome_point_4">Works offline. Your data stays on your phone</string>
-    <string name="welcome_privacy">No account, no ads, no internet access.</string>
-    <string name="legal_last_updated">Last updated: 3 December 2026</string>
+    <string name="welcome_privacy">No account or sign-up. Free, with ads.</string>
+    <string name="legal_last_updated">Last updated: 22 December 2026</string>
     <string name="tab_garage">Garage</string>
     <string name="tab_expenses">Expenses</string>
     <string name="action_add_vehicle">Add vehicle</string>

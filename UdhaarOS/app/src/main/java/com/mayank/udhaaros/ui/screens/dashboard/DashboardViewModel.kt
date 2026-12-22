@@ -26,8 +26,10 @@ sealed interface DashboardUiState {
 class DashboardViewModel(private val repo: LedgerRepository) : ViewModel() {
     private val retry = MutableStateFlow(0)
     val state: StateFlow<DashboardUiState> = retry.flatMapLatest {
-        combine(repo.observeCustomers(), repo.observeRecentTxns(8)) { customers, recent ->
-            DashboardUiState.Content(ReportCalculator.shopTotals(customers), recent) as DashboardUiState
+        combine(repo.observeCustomers(), repo.observeRecentTxns(16)) { customers, recent ->
+            // Deleted / edited entries (cancelled pairs) are not "recent activity".
+            val visible = recent.filter { !it.isReversed && !it.isReversal }.take(8)
+            DashboardUiState.Content(ReportCalculator.shopTotals(customers), visible) as DashboardUiState
         }.catch { emit(DashboardUiState.Error(it.toMessageRes())) }
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), DashboardUiState.Loading)
 

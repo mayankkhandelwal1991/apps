@@ -10,5 +10,7 @@ object Brand {
     const val PRIMARY_CONTAINER = 0xFFD6E6FF
     const val ACCENT = 0xFFF9A825
     const val DARK_PRIMARY = 0xFFA8C8FF
+    /** The app's look (AppKit): top bar, bottom bar, corners and title font. */
+    val STYLE = com.mayank.appkit.Style.FLOATING
     const val HAS_REMINDERS = true
 }

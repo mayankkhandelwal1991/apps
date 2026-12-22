@@ -8,8 +8,8 @@
     <string name="welcome_point_2">Keep photos of each document, ready to share</string>
     <string name="welcome_point_3">Optional lock with your fingerprint or phone PIN</string>
     <string name="welcome_point_4">Works offline. Nothing is uploaded anywhere</string>
-    <string name="welcome_privacy">No account, no ads, no internet access.</string>
-    <string name="legal_last_updated">Last updated: 3 December 2026</string>
+    <string name="welcome_privacy">No account or sign-up. Free, with ads.</string>
+    <string name="legal_last_updated">Last updated: 22 December 2026</string>
     <string name="tab_docs">Documents</string>
     <string name="action_add_doc">Add document</string>
     <string name="action_renew">Renewed: set new expiry date</string>

@@ -3,6 +3,23 @@
 PadhaiPlan has **no INTERNET permission**, no account, no SDKs that send data (no Firebase, no analytics,
 no ads, no crash reporting). `scripts/verify-release.sh` fails the build if INTERNET or AD_ID ever appears.
 
+## Update 22 Dec 2026: ads (AppKit), read this first
+From this release the app shows Google AdMob ads (banner, interstitial, rewarded, rewarded
+interstitial, app open and native, set in `AppKit/ads.json`). Ads are non-personalised, rated PG,
+and the AD_ID permission is removed. This overrides any "no ads / no INTERNET" answer below.
+
+| Play Console section | New answer |
+|---|---|
+| Ads | **Yes, my app contains ads** |
+| Data safety: collects or shares data? | **Yes** |
+| Data types (collected and shared, by the Google Mobile Ads SDK) | Location: *Approximate location* (from IP); App activity: *App interactions*; App info and performance: *Diagnostics*, *Crash logs*; Device or other IDs: *Device or other IDs* (app set ID) |
+| Purposes | Advertising or marketing; Analytics; Fraud prevention, security and compliance |
+| Processed ephemerally? | No |
+| Required or optional? | Required (the free app shows ads) |
+| Encrypted in transit? | Yes |
+| Can users request deletion? | The app's own data: yes, it is on the phone. Ad data: handled by Google |
+| App data (entries, names) | Still stays on the phone. The Google Drive backup is a file the user sends to their own Drive through Android's share sheet; the developer never receives it |
+
 ## Data safety
 | Question | Answer |
 |---|---|

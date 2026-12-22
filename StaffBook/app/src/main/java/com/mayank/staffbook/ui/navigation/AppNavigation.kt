@@ -68,18 +68,19 @@ private fun MainNav() {
         restoreState = true
     }
 
+    // Coming back to a tab from an add/edit screen is a natural break for a full-screen ad.
+    com.mayank.appkit.KitNavWatcher(current, showBar)
+
     Scaffold(
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
         bottomBar = {
-            if (showBar) NavigationBar {
-                Tab.entries.forEach { t ->
-                    NavigationBarItem(
-                        selected = current == t.route, onClick = { goTab(t) },
-                        icon = { Text(t.emoji, style = MaterialTheme.typography.titleMedium) },
-                        label = { Text(stringResource(t.label), maxLines = 1) },
-                        modifier = Modifier.testTag(t.tag),
-                    )
-                }
+            if (showBar) androidx.compose.foundation.layout.Column {
+                com.mayank.appkit.KitBanner()
+                com.mayank.appkit.KitNavBar(
+                    com.mayank.staffbook.Brand.STYLE,
+                    Tab.entries.map { com.mayank.appkit.KitTab(stringResource(it.label), it.emoji, it.tag) },
+                    Tab.entries.indexOfFirst { it.route == current },
+                ) { goTab(Tab.entries[it]) }
             }
         },
     ) { pad ->

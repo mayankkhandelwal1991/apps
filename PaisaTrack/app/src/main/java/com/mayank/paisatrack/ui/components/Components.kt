@@ -52,6 +52,13 @@ import com.mayank.paisatrack.ui.theme.LocalMoneyColors
 import java.time.YearMonth
 
 @StringRes
+/** The category's name: the user's own text for their categories, else the translated label. */
+@Composable
+fun Category.label(): String = customName ?: stringResource(labelRes())
+
+/** Same as [label] outside composition. */
+fun Category.label(ctx: android.content.Context): String = customName ?: ctx.getString(labelRes())
+
 fun Category.labelRes(): Int = when (this) {
     Category.FOOD -> R.string.cat_food
     Category.GROCERY -> R.string.cat_grocery
@@ -70,6 +77,7 @@ fun Category.labelRes(): Int = when (this) {
     Category.INTEREST -> R.string.cat_interest
     Category.GIFT_IN -> R.string.cat_gift_in
     Category.OTHER_INCOME -> R.string.cat_other_income
+    else -> if (type == TxnType.INCOME) R.string.cat_other_income else R.string.cat_other_expense
 }
 
 @StringRes
@@ -192,7 +200,7 @@ fun TxnRow(txn: Txn, subtitle: String, onClick: (() -> Unit)? = null, modifier: 
         Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f)) {
             Text(
-                txn.note.ifBlank { stringResource(txn.category.labelRes()) },
+                txn.note.ifBlank { txn.category.label() },
                 style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis,
             )
             Text(subtitle, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -209,7 +217,7 @@ fun TxnRow(txn: Txn, subtitle: String, onClick: (() -> Unit)? = null, modifier: 
 /** "Food · UPI · Priya" style subtitle. */
 @Composable
 fun txnSubtitle(txn: Txn, showMember: Boolean, extra: String? = null): String = buildList {
-    if (txn.note.isNotBlank()) add(stringResource(txn.category.labelRes()))
+    if (txn.note.isNotBlank()) add(txn.category.label())
     add(stringResource(txn.mode.labelRes()))
     if (showMember) add(memberLabel(txn.member))
     if (extra != null) add(extra)
@@ -256,7 +264,7 @@ fun TabScaffold(
     content: @Composable (androidx.compose.foundation.layout.PaddingValues) -> Unit,
 ) {
     androidx.compose.material3.Scaffold(
-        topBar = { androidx.compose.material3.TopAppBar(title = { Text(title, maxLines = 1, overflow = TextOverflow.Ellipsis) }, actions = actions) },
+        topBar = { com.mayank.appkit.KitTopBar(com.mayank.paisatrack.ui.theme.LOOK, title, "PaisaTrack", "💰", actions) },
         floatingActionButton = fab,
         snackbarHost = snackbar,
         contentWindowInsets = androidx.compose.foundation.layout.WindowInsets(0, 0, 0, 0),

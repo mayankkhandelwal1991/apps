@@ -44,6 +44,7 @@ import com.mayank.paisatrack.ui.components.SectionTitle
 import com.mayank.paisatrack.ui.components.ShareBar
 import com.mayank.paisatrack.ui.components.TabScaffold
 import com.mayank.paisatrack.ui.components.TxnRow
+import com.mayank.paisatrack.ui.components.label
 import com.mayank.paisatrack.ui.components.labelRes
 import com.mayank.paisatrack.ui.components.txnSubtitle
 import com.mayank.paisatrack.ui.theme.LocalMoneyColors
@@ -137,7 +138,7 @@ fun HomeScreen(vm: HomeViewModel, outer: PaddingValues, onAdd: (TxnType) -> Unit
                                     Spacer(Modifier.width(12.dp))
                                     Column(Modifier.weight(1f)) {
                                         Row {
-                                            Text(stringResource(share.category.labelRes()), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
+                                            Text(share.category.label(), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
                                             AmountText(share.amount, MaterialTheme.typography.bodyMedium)
                                         }
                                         Spacer(Modifier.height(4.dp))

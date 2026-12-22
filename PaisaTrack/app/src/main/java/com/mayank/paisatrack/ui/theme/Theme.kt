@@ -55,6 +55,9 @@ private val DarkColors = darkColorScheme(
     outline = Color(0xFF90909A), outlineVariant = Color(0xFF45464F),
 )
 
+/** The app's look (AppKit): top bar, bottom bar, corners and title font. */
+val LOOK = com.mayank.appkit.Style.FLOATING
+
 /** Semantic money colours: expense (out) vs income (in). */
 @Immutable
 data class MoneyColors(
@@ -108,7 +111,7 @@ fun PaisaTheme(darkTheme: Boolean = isSystemInDarkTheme(), content: @Composable 
     CompositionLocalProvider(LocalMoneyColors provides if (darkTheme) DarkMoney else LightMoney) {
         MaterialTheme(
             colorScheme = if (darkTheme) DarkColors else LightColors,
-            typography = AppTypography, shapes = AppShapes, content = content,
+            typography = com.mayank.appkit.kitTypography(AppTypography, LOOK), shapes = com.mayank.appkit.kitShapes(LOOK), content = content,
         )
     }
 }

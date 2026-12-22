@@ -27,7 +27,9 @@ SEE YOUR MONTH
 
 YOUR BILLS STAY PRIVATE
 • No sign-up, and bills and reminders work offline
-• Free with a small banner ad, the only thing that uses the internet
+• Free, with ads shown by Google AdMob; only the ads use the internet. Watch a short video for 24 hours without ads
+• One-tap Google Drive backup of your bills
+• Free games for kids from Mayank Logic, one tap away (🎮)
 • Does not read your SMS and has no access to your bank
 • The bills you enter stay on your phone. Save a backup file (CSV, opens in Excel or Google Sheets) and restore it on a new phone
 

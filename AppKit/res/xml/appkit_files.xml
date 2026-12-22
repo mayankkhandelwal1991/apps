@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AppKit: only the folder that holds the backup file being sent to Google Drive. -->
+<paths>
+    <cache-path name="appkit_backup" path="appkit_backup/" />
+</paths>

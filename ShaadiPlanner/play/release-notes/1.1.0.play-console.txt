@@ -1,0 +1,14 @@
+<en-US>
+What's new in ShaadiPlanner 1.1.0:
+• New look
+• One-tap Google Drive backup
+• Free kids games from Mayank Logic (🎮 button)
+• The app is now free with ads. Watch a short video for 24 hours without ads
+</en-US>
+<hi-IN>
+ShaadiPlanner 1.1.0 में नया:
+• नया डिज़ाइन
+• एक टैप में Google Drive बैकअप
+• Mayank Logic के बच्चों के मुफ़्त गेम (🎮 बटन)
+• ऐप अब विज्ञापन के साथ मुफ़्त है। एक छोटा वीडियो देखें और 24 घंटे बिना विज्ञापन
+</hi-IN>

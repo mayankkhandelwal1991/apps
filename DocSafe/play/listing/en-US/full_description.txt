@@ -19,7 +19,10 @@ PHOTOS, READY TO SHARE
 
 PRIVATE AND OFFLINE
 • Optional app lock with your fingerprint, face or phone PIN
-• No sign-up, no ads, no internet permission, no camera permission
+• No sign-up. No camera permission
+• One-tap Google Drive backup: send the backup file straight to your own Drive
+• Free, with ads. Watch a short video any time to use the app with no ads for 24 hours
+• Free games for kids from Mayank Logic, one tap away (🎮)
 • Save a backup of your document list (CSV, opens in Excel or Google Sheets) and restore it on a new phone
 
 DocSafe is a personal reminder app. It is not DigiLocker or a government service, and its photos are not official copies.

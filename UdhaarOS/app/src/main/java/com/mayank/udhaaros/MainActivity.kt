@@ -16,7 +16,9 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContent {
             UdhaarTheme {
-                Surface(color = MaterialTheme.colorScheme.background) { UdhaarRoot() }
+                com.mayank.appkit.KitHost {
+                    Surface(color = MaterialTheme.colorScheme.background) { UdhaarRoot() }
+                }
             }
         }
     }

@@ -46,7 +46,6 @@ import androidx.core.app.NotificationManagerCompat
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.ui.viewinterop.AndroidView
-import com.mayank.billbuddy.LocalAds
 import com.mayank.billbuddy.R
 import com.mayank.billbuddy.domain.Bill
 import com.mayank.billbuddy.domain.BillKind
@@ -70,7 +69,6 @@ fun HomeScreen(vm: HomeViewModel, outer: PaddingValues, onAdd: (BillKind?) -> Un
     val s by vm.state.collectAsStateWithLifecycle()
     val mc = LocalMoneyColors.current
     val ctx = LocalContext.current
-    val ads = LocalAds.current
     var paying by remember { mutableStateOf<Bill?>(null) }
     var canNotify by remember { mutableStateOf(true) }
     LifecycleResumeEffect(Unit) {
@@ -152,16 +150,6 @@ fun HomeScreen(vm: HomeViewModel, outer: PaddingValues, onAdd: (BillKind?) -> Un
                     stringResource(R.string.home_all_clear), style = MaterialTheme.typography.bodyMedium,
                     color = mc.income, modifier = Modifier.padding(horizontal = 16.dp),
                 )
-            }
-            // Last in the list, so it never pushes a "Paid" button away from under a finger.
-            if (ads?.loaded == true) item(key = "ad") {
-                Column(Modifier.padding(top = 12.dp).testTag("home_ad")) {
-                    Text(
-                        stringResource(R.string.ad_label), style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(start = 16.dp, bottom = 4.dp),
-                    )
-                    AndroidView(factory = { ads.banner() }, modifier = Modifier.fillMaxWidth())
-                }
             }
         }
     }

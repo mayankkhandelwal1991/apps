@@ -94,6 +94,26 @@ class LedgerViewModelsTest {
         assertTrue(!vm.state.value.saved && !vm.state.value.saving)
     }
 
+    @Test fun editingAnEntryCancelsTheOldOneAndSavesTheNewAmount() = runTest {
+        val cid = repo.addCustomer("Sita", "", "")
+        val oldId = repo.addEntry(repo.customers.value.getValue(cid), TxnType.CREDIT, 50_000, "rice", 1_000)
+        val vm = EntryViewModel(repo, TxnType.CREDIT, cid, editTxnId = oldId) { 10_000_000L }
+        assertTrue(vm.state.value.isEdit)
+        assertEquals("rice", vm.state.value.note)
+        assertEquals(50_000L, repo.customers.value.getValue(cid).balancePaise)
+        vm.onAmount("300")
+        assertEquals(30_000L, vm.state.value.balanceAfterPaise) // old amount is taken out first
+        vm.save()
+        assertTrue(vm.state.value.saved)
+        val c = repo.customers.value.getValue(cid)
+        assertEquals(30_000L, c.balancePaise)
+        val l = repo.txns.value
+        assertEquals(3, l.size)
+        assertEquals(EntryViewModel.EDITED_NOTE, l.single { it.reversalOf == oldId }.note)
+        assertTrue(l.single { it.id == oldId }.isReversed)
+        assertTrue(LedgerMath.isConsistent(c, l))
+    }
+
     @Test fun reversalViaDetailViewModel() = runTest {
         val cid = repo.addCustomer("Sita", "", "")
         repo.addEntry(repo.customers.value.getValue(cid), TxnType.CREDIT, 5000, "", 1)

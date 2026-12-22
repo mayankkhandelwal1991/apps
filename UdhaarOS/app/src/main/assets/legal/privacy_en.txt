@@ -19,7 +19,13 @@ UdhaarOS is published on Google Play by its independent developer ("we"). Contac
 4. Diagnostics
 • Firebase Crashlytics collects crash reports (device model, OS version, stack trace) to fix bugs.
 • Firebase Analytics collects basic, non-advertising app usage events (for example, screens opened). The advertising ID is not collected and no ad personalisation is used.
-• We do not show ads and do not sell or share your data with advertisers or data brokers.
+• We do not sell or share your data with advertisers or data brokers.
+
+4a. Ads (from version 1.1.0)
+• UdhaarOS is free with ads from Google AdMob. To show and measure ads and to prevent fraud, the Google Mobile Ads software automatically collects and shares with Google: device or other IDs (such as the app set ID; the Android advertising ID is not used), approximate location from your IP address, app interactions (for example viewing or tapping an ad) and crash logs and diagnostics. Your customers, amounts and notes are never part of it. Ads are not personalised. Google's policy: https://policies.google.com/privacy and https://policies.google.com/technologies/partner-sites
+• In the European Economic Area, the UK and Switzerland, no ad is requested until Google's consent check allows it. Where the law requires it, you can change your choice in Settings → Ad privacy choices.
+• Watching an optional video in Settings turns ads off for 24 hours. The list of our games is a public file downloaded from GitHub Pages; nothing about you is sent with it.
+• "Back up to Drive" in Settings hands a spreadsheet file (CSV) of your customers and entries to the Google Drive app on your phone, which saves it in your own Google Drive. We cannot see that file.
 
 5. What we do NOT do
 • We do not lend money, hold money, or process payments.

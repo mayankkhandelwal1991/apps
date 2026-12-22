@@ -1,5 +1,12 @@
 package com.mayank.paisatrack.ui.screens.settings
 
+import com.mayank.paisatrack.ui.screens.entry.CategoryDialog
+import com.mayank.paisatrack.ui.components.label
+import com.mayank.paisatrack.domain.TxnType
+import com.mayank.paisatrack.domain.CustomCategories
+import com.mayank.paisatrack.domain.Category
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
@@ -146,6 +153,17 @@ fun SettingsScreen(vm: SettingsViewModel, outer: PaddingValues, onLegal: (String
                     Text(stringResource(R.string.settings_import))
                 }
             }
+            com.mayank.appkit.KitDriveBackupCard(
+                hasData = s.entryCount > 0,
+                makeBackup = { vm.exportCsv() },
+                onRestore = { importLauncher.launch(arrayOf("text/*", "application/octet-stream")) },
+            )
+
+            MyCategories(s.categories, vm)
+
+            com.mayank.appkit.KitAdsCard()
+            com.mayank.appkit.KitGamesRow()
+            com.mayank.appkit.KitNativeCard()
 
             SectionTitle(stringResource(R.string.settings_about))
             CardBox {
@@ -258,5 +276,59 @@ fun LegalScreen(kind: String, onBack: () -> Unit) {
             Spacer(Modifier.height(8.dp))
             Text(text, style = MaterialTheme.typography.bodyMedium)
         }
+    }
+}
+
+/** The user's own categories: add, rename / change icon, delete (entries move to Other). */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun MyCategories(list: List<Category>, vm: SettingsViewModel) {
+    var adding by remember { mutableStateOf<TxnType?>(null) }
+    var editing by remember { mutableStateOf<Category?>(null) }
+    var deleting by remember { mutableStateOf<Category?>(null) }
+    SectionTitle(stringResource(R.string.settings_my_categories))
+    Text(stringResource(R.string.settings_my_categories_hint), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    CardBox {
+        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            if (list.isEmpty()) Text(stringResource(R.string.settings_no_categories), style = MaterialTheme.typography.bodyMedium)
+            list.forEach { c ->
+                Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().testTag("mycat_${c.code}")) {
+                    Text(c.emoji, style = MaterialTheme.typography.titleLarge)
+                    Column(Modifier.weight(1f).padding(horizontal = 10.dp)) {
+                        Text(c.label(), style = MaterialTheme.typography.titleSmall)
+                        Text(stringResource(if (c.type == TxnType.EXPENSE) R.string.filter_expense else R.string.filter_income), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                    TextButton(onClick = { editing = c }) { Text(stringResource(R.string.cat_edit)) }
+                    TextButton(onClick = { deleting = c }) { Text(stringResource(R.string.action_delete), color = MaterialTheme.colorScheme.error) }
+                }
+            }
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                OutlinedButton(onClick = { adding = TxnType.EXPENSE }, modifier = Modifier.testTag("mycat_add_expense")) {
+                    Text("➕ " + stringResource(R.string.cat_new) + " · " + stringResource(R.string.filter_expense))
+                }
+                OutlinedButton(onClick = { adding = TxnType.INCOME }) {
+                    Text("➕ " + stringResource(R.string.cat_new) + " · " + stringResource(R.string.filter_income))
+                }
+            }
+        }
+    }
+    adding?.let { type ->
+        CategoryDialog(stringResource(R.string.cat_new), "", CustomCategories.EMOJIS.first(), onDismiss = { adding = null },
+            onSave = { n, e -> vm.addCategory(n, type, e).also { if (it == null) adding = null } })
+    }
+    editing?.let { c ->
+        CategoryDialog(stringResource(R.string.cat_edit), c.customName.orEmpty(), c.emoji, onDismiss = { editing = null },
+            onSave = { n, e -> vm.editCategory(c, n, e).also { if (it == null) editing = null } })
+    }
+    deleting?.let { c ->
+        AlertDialog(
+            onDismissRequest = { deleting = null },
+            title = { Text(stringResource(R.string.cat_delete_title)) },
+            text = { Text(stringResource(R.string.cat_delete_body, c.label())) },
+            confirmButton = {
+                TextButton(onClick = { vm.deleteCategory(c); deleting = null }) { Text(stringResource(R.string.action_delete), color = MaterialTheme.colorScheme.error) }
+            },
+            dismissButton = { TextButton(onClick = { deleting = null }) { Text(stringResource(R.string.action_cancel)) } },
+        )
     }
 }

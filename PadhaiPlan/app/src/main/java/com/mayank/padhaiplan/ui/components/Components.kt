@@ -384,7 +384,7 @@ fun TabScaffold(
     content: @Composable (PaddingValues) -> Unit,
 ) {
     Scaffold(
-        topBar = { TopAppBar(title = { Text(title, maxLines = 1, overflow = TextOverflow.Ellipsis) }, actions = actions) },
+        topBar = { com.mayank.appkit.KitTopBar(com.mayank.padhaiplan.Brand.STYLE, title, com.mayank.padhaiplan.Brand.NAME, com.mayank.padhaiplan.Brand.MARK, actions) },
         floatingActionButton = fab,
         snackbarHost = snackbar,
         contentWindowInsets = WindowInsets(0, 0, 0, 0),

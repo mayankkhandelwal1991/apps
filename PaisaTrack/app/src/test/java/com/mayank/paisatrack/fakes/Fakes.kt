@@ -34,6 +34,10 @@ class FakeRepository : ExpenseRepository {
         else b.copy(perCategory = if (v == null) b.perCategory - category else b.perCategory + (category to v))
     }
     override suspend fun renameMember(from: String, to: String) = txns.update { l -> l.map { if (it.member == from) it.copy(member = to) else it } }
+    override suspend fun recategorize(from: Category, to: Category) = txns.update { l -> l.map { if (it.category == from) it.copy(category = to) else it } }
+    override suspend fun itemNames(type: com.mayank.paisatrack.domain.TxnType) = txns.value.filter { it.type == type && it.note.isNotEmpty() }
+        .groupBy { it.note.lowercase() }.values.sortedByDescending { it.size }
+        .map { g -> com.mayank.paisatrack.data.ItemName(g.first().note, g.maxBy { it.dateMillis }.category, g.size) }
     override suspend fun snapshot() = txns.value to budgets.value
     override suspend fun replaceAll(txns: List<Txn>, budgets: Budgets) {
         this.txns.value = txns.map { it.copy(id = nextId++) }

@@ -7,8 +7,8 @@
     <string name="welcome_point_2">परिवार के सभी लोगों की एक सूची</string>
     <string name="welcome_point_3">पता चले कब दवा ख़त्म होने वाली है</string>
     <string name="welcome_point_4">बिना इंटरनेट चलता है। आपकी सेहत की जानकारी आपके फ़ोन पर ही रहती है</string>
-    <string name="welcome_privacy">न अकाउंट, न विज्ञापन, न इंटरनेट।</string>
-    <string name="legal_last_updated">अंतिम अपडेट: 7 दिसंबर 2026</string>
+    <string name="welcome_privacy">न अकाउंट, न साइन-अप। मुफ़्त, विज्ञापन के साथ।</string>
+    <string name="legal_last_updated">अंतिम अपडेट: 22 दिसंबर 2026</string>
     <string name="tab_today">आज</string>
     <string name="tab_medicines">दवाइयाँ</string>
     <string name="action_add_medicine">दवा जोड़ें</string>

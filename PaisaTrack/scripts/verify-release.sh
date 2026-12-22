@@ -2,7 +2,7 @@
 # Checks a release bundle before it is uploaded to Google Play.
 #   scripts/verify-release.sh app/build/outputs/bundle/release/app-release.aab
 # Fails unless: the bundle is signed with OUR upload key, it is not debuggable, it is the release
-# package, and it asks for no permissions (PaisaTrack is offline: no INTERNET, no AD_ID).
+# package, it has INTERNET only for AppKit ads and no AD_ID permission.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 . scripts/env.sh
@@ -32,8 +32,9 @@ grep -aq "com.mayank.paisatrack" "$MAN" || fail "applicationId com.mayank.paisat
 grep -aq "com.mayank.paisatrack.debug" "$MAN" && fail "debug applicationId in release bundle"
 grep -aq "debuggable" "$MAN" && fail "manifest declares debuggable"
 ok "manifest: release package, not debuggable"
-grep -aq "android.permission.INTERNET" "$MAN" && fail "INTERNET permission present (app must stay offline)"
+grep -aq "android.permission.INTERNET" "$MAN" || fail "INTERNET permission missing (AppKit ads need it)"
+grep -aq "com.google.android.gms.ads.APPLICATION_ID" "$MAN" || fail "AdMob APPLICATION_ID meta-data missing"
 grep -aq "permission.AD_ID" "$MAN" && fail "AD_ID permission present"
-ok "no INTERNET / advertising-ID permission"
+ok "ads: INTERNET + AdMob app id, no advertising-ID permission"
 
 echo "RELEASE BUNDLE OK: $AAB ($(du -h "$AAB" | cut -f1))"

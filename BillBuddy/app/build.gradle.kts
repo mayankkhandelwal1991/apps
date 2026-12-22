@@ -18,6 +18,14 @@ val signingProps = Properties().apply {
     if (signingPropsFile.exists()) signingPropsFile.inputStream().use { load(it) }
 }
 
+// AppKit (ads, our games, Google Drive backup, look) is shared by all utility apps: see ../AppKit.
+// This app's ad IDs are in AppKit/ads.json. The AdMob app ID is fixed at build time (AdMob reads it from the
+// manifest); the ad unit IDs built in here are only the starting values: the app downloads the same file.
+@Suppress("UNCHECKED_CAST")
+val appKitAds = ((groovy.json.JsonSlurper().parse(rootDir.resolve("../AppKit/ads.json")) as Map<String, Any>)["apps"]
+    as Map<String, Map<String, Any>>).getValue("com.mayank.billbuddy")
+fun kitQuoted(s: String) = "\"" + s.replace("\\", "\\\\").replace("\"", "\\\"") + "\""
+
 android {
     namespace = "com.mayank.billbuddy"
     compileSdk = 36
@@ -26,9 +34,11 @@ android {
         applicationId = "com.mayank.billbuddy"
         minSdk = 26
         targetSdk = 36
-        versionCode = 2
-        versionName = "1.1.0"
+        versionCode = 3
+        versionName = "1.2.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        manifestPlaceholders["admobAppId"] = appKitAds.getValue("appId") as String
+        buildConfigField("String", "APPKIT_ADS", kitQuoted(groovy.json.JsonOutput.toJson(appKitAds)))
     }
 
     signingConfigs {
@@ -46,19 +56,21 @@ android {
         debug {
             applicationIdSuffix = ".debug"
             versionNameSuffix = "-debug"
-            // Google's public test ads: never request real ads while developing.
+            // Debug builds always show Google's test ads (every format) and never real ones.
             manifestPlaceholders["admobAppId"] = "ca-app-pub-3940256099942544~3347511713"
-            buildConfigField("String", "AD_BANNER", "\"ca-app-pub-3940256099942544/9214589741\"")
+            buildConfigField("String", "APPKIT_ADS", kitQuoted("""{"banner":"ca-app-pub-3940256099942544/9214589741","interstitial":"ca-app-pub-3940256099942544/1033173712","rewarded":"ca-app-pub-3940256099942544/5224354917","rewardedInterstitial":"ca-app-pub-3940256099942544/5354046379","appOpen":"ca-app-pub-3940256099942544/9257395921","native":"ca-app-pub-3940256099942544/2247696110"}"""))
         }
         release {
-            manifestPlaceholders["admobAppId"] = "ca-app-pub-6850862418034067~7540103618"
-            buildConfigField("String", "AD_BANNER", "\"ca-app-pub-6850862418034067/7279928365\"")
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             signingConfig = signingConfigs.findByName("release")
         }
     }
+
+    // AppKit sources and its one resource (the Drive backup file share).
+    sourceSets["main"].java.srcDir("../../AppKit/src")
+    sourceSets["main"].res.srcDir("../../AppKit/res")
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17

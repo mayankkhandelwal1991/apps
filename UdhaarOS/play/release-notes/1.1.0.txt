@@ -1,0 +1,6 @@
+What's new in UdhaarOS 1.1.0:
+• Edit or delete any entry: tap it in the customer's history. The old entry is kept in a hidden list
+• New look
+• One-tap Google Drive backup
+• Free kids games from Mayank Logic (🎮 button)
+• The app is now free with ads. Watch a short video for 24 hours without ads

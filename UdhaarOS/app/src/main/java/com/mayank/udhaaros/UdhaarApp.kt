@@ -9,6 +9,7 @@ class UdhaarApp : Application() {
 
     override fun onCreate() {
         super.onCreate()
+        com.mayank.appkit.AppKit.init("UdhaarOS", BuildConfig.APPKIT_ADS)
         container = AppContainer(this)
     }
 }

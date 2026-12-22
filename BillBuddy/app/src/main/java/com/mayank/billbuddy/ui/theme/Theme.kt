@@ -103,12 +103,15 @@ private val AppShapes = Shapes(
     extraLarge = RoundedCornerShape(28.dp),
 )
 
+/** The app's look (AppKit): top bar, bottom bar, corners and title font. */
+val LOOK = com.mayank.appkit.Style.CLASSIC
+
 @Composable
 fun BillTheme(darkTheme: Boolean = isSystemInDarkTheme(), content: @Composable () -> Unit) {
     CompositionLocalProvider(LocalMoneyColors provides if (darkTheme) DarkMoney else LightMoney) {
         MaterialTheme(
             colorScheme = if (darkTheme) DarkColors else LightColors,
-            typography = AppTypography, shapes = AppShapes, content = content,
+            typography = com.mayank.appkit.kitTypography(AppTypography, LOOK), shapes = com.mayank.appkit.kitShapes(LOOK), content = content,
         )
     }
 }

@@ -16,7 +16,9 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContent {
             AppTheme {
-                Surface(color = MaterialTheme.colorScheme.background) { AppRoot() }
+                com.mayank.appkit.KitHost {
+                    Surface(color = MaterialTheme.colorScheme.background) { AppRoot() }
+                }
             }
         }
     }

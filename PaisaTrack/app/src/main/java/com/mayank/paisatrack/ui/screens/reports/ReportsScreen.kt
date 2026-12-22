@@ -43,6 +43,7 @@ import com.mayank.paisatrack.ui.components.MonthSwitcher
 import com.mayank.paisatrack.ui.components.SectionTitle
 import com.mayank.paisatrack.ui.components.ShareBar
 import com.mayank.paisatrack.ui.components.TabScaffold
+import com.mayank.paisatrack.ui.components.label
 import com.mayank.paisatrack.ui.components.labelRes
 import com.mayank.paisatrack.ui.components.memberLabel
 import com.mayank.paisatrack.ui.theme.LocalMoneyColors
@@ -126,7 +127,7 @@ private fun Shares(list: List<CategoryShare>) {
                 Spacer(Modifier.width(12.dp))
                 Column(Modifier.weight(1f)) {
                     Row {
-                        Text(stringResource(sh.category.labelRes()), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
+                        Text(sh.category.label(), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
                         Text("${(sh.fraction * 100).roundToInt()}%  ", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         AmountText(sh.amount, MaterialTheme.typography.bodyMedium)
                     }

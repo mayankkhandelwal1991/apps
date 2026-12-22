@@ -1,5 +1,8 @@
 package com.mayank.paisatrack.ui.screens.entry
 
+import com.mayank.paisatrack.domain.CustomCategories
+import com.mayank.paisatrack.data.CategoryStore
+import androidx.compose.material3.SuggestionChip
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -62,6 +65,7 @@ import com.mayank.paisatrack.ui.EntryError
 import com.mayank.paisatrack.ui.EntryViewModel
 import com.mayank.paisatrack.ui.components.PrimaryButton
 import com.mayank.paisatrack.ui.components.SegmentedTwo
+import com.mayank.paisatrack.ui.components.label
 import com.mayank.paisatrack.ui.components.labelRes
 import com.mayank.paisatrack.ui.components.memberLabel
 import com.mayank.paisatrack.ui.theme.AmountStyle
@@ -78,6 +82,7 @@ fun EntryScreen(vm: EntryViewModel, onDone: () -> Unit) {
     val mc = LocalMoneyColors.current
     var pickDate by rememberSaveable { mutableStateOf(false) }
     var confirmDelete by rememberSaveable { mutableStateOf(false) }
+    var newCategory by rememberSaveable { mutableStateOf(false) }
     val amountFocus = remember { FocusRequester() }
 
     LaunchedEffect(s.saved, s.deleted) { if (s.saved || s.deleted) onDone() }
@@ -116,10 +121,31 @@ fun EntryScreen(vm: EntryViewModel, onDone: () -> Unit) {
                 supportingText = if (s.error == EntryError.AMOUNT) { { Text(stringResource(R.string.error_amount)) } } else null,
                 modifier = Modifier.fillMaxWidth().focusRequester(amountFocus).testTag("entry_amount"),
             )
+            // What it was: an item or expense name (stored as the entry's note). Past names are suggested.
+            OutlinedTextField(
+                value = s.note, onValueChange = vm::setNote, singleLine = true,
+                label = { Text(stringResource(if (s.type == TxnType.EXPENSE) R.string.entry_note else R.string.entry_income_name)) },
+                placeholder = { Text(stringResource(if (s.type == TxnType.EXPENSE) R.string.entry_note_hint else R.string.entry_income_hint)) },
+                modifier = Modifier.fillMaxWidth().testTag("entry_note"),
+            )
+            val suggestions = s.suggestions
+            if (suggestions.isNotEmpty()) {
+                Text(stringResource(R.string.entry_used_before), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    suggestions.forEach { n ->
+                        SuggestionChip(
+                            onClick = { vm.pickName(n) },
+                            label = { Text((n.category?.emoji?.plus(" ") ?: "") + n.name, maxLines = 1) },
+                            modifier = Modifier.testTag("suggest_${n.name}"),
+                        )
+                    }
+                }
+            }
             Text(stringResource(R.string.entry_category), style = MaterialTheme.typography.titleSmall,
                 color = if (s.error == EntryError.CATEGORY) MaterialTheme.colorScheme.error else Color.Unspecified)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Category.of(s.type).forEach { c -> CategoryChip(c, s.category == c) { vm.setCategory(c) } }
+                s.categories.forEach { c -> CategoryChip(c, s.category == c) { vm.setCategory(c) } }
+                NewCategoryChip { newCategory = true }
             }
             if (s.error == EntryError.CATEGORY) Text(stringResource(R.string.error_category), color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
 
@@ -143,11 +169,6 @@ fun EntryScreen(vm: EntryViewModel, onDone: () -> Unit) {
                 Text(if (s.date == s.today) stringResource(R.string.entry_today) else Dates.date(s.date))
             }
             if (s.error == EntryError.FUTURE_DATE) Text(stringResource(R.string.error_future_date), color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
-            OutlinedTextField(
-                value = s.note, onValueChange = vm::setNote, singleLine = true,
-                label = { Text(stringResource(R.string.entry_note)) },
-                modifier = Modifier.fillMaxWidth().testTag("entry_note"),
-            )
             PrimaryButton(
                 stringResource(if (s.type == TxnType.EXPENSE) R.string.entry_save_expense else R.string.entry_save_income),
                 vm::save, Modifier.testTag("entry_save"), enabled = !s.loading, container = color,
@@ -174,6 +195,15 @@ fun EntryScreen(vm: EntryViewModel, onDone: () -> Unit) {
             },
             dismissButton = { TextButton(onClick = { pickDate = false }) { Text(stringResource(R.string.action_cancel)) } },
         ) { DatePicker(state) }
+    }
+
+    if (newCategory) {
+        CategoryDialog(
+            title = stringResource(R.string.cat_new),
+            initialName = "", initialEmoji = CustomCategories.EMOJIS.first(),
+            onDismiss = { newCategory = false },
+            onSave = { name, emoji -> vm.addCategory(name, emoji).also { if (it == null) newCategory = false } },
+        )
     }
 
     if (confirmDelete) {
@@ -203,7 +233,74 @@ private fun CategoryChip(c: Category, selected: Boolean, onClick: () -> Unit) {
         Column(Modifier.padding(vertical = 10.dp, horizontal = 6.dp), horizontalAlignment = Alignment.CenterHorizontally) {
             Text(c.emoji, style = MaterialTheme.typography.titleLarge)
             Spacer(Modifier.height(4.dp))
-            Text(stringResource(c.labelRes()), style = MaterialTheme.typography.labelMedium, textAlign = TextAlign.Center, maxLines = 2)
+            Text(c.label(), style = MaterialTheme.typography.labelMedium, textAlign = TextAlign.Center, maxLines = 2)
         }
     }
+}
+
+@Composable
+private fun NewCategoryChip(onClick: () -> Unit) {
+    Surface(
+        onClick = onClick,
+        shape = MaterialTheme.shapes.small,
+        color = MaterialTheme.colorScheme.surface,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary),
+        modifier = Modifier.width(104.dp).testTag("cat_new"),
+    ) {
+        Column(Modifier.padding(vertical = 10.dp, horizontal = 6.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+            Text("➕", style = MaterialTheme.typography.titleLarge)
+            Spacer(Modifier.height(4.dp))
+            Text(stringResource(R.string.cat_new), style = MaterialTheme.typography.labelMedium, textAlign = TextAlign.Center, maxLines = 2, color = MaterialTheme.colorScheme.primary)
+        }
+    }
+}
+
+/**
+ * Name + icon for the user's own category. [onSave] returns null when saved, else the problem to show.
+ */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+fun CategoryDialog(
+    title: String, initialName: String, initialEmoji: String,
+    onDismiss: () -> Unit, onSave: (String, String) -> CategoryStore.Problem?,
+) {
+    var name by rememberSaveable { mutableStateOf(initialName) }
+    var emoji by rememberSaveable { mutableStateOf(initialEmoji) }
+    var problem by remember { mutableStateOf<CategoryStore.Problem?>(null) }
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(title) },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                OutlinedTextField(
+                    value = name, onValueChange = { name = it.take(CustomCategories.NAME_MAX); problem = null }, singleLine = true,
+                    label = { Text(stringResource(R.string.cat_name)) },
+                    isError = problem != null,
+                    supportingText = problem?.let { p ->
+                        { Text(stringResource(when (p) {
+                            CategoryStore.Problem.NAME -> R.string.cat_error_name
+                            CategoryStore.Problem.DUPLICATE -> R.string.cat_error_duplicate
+                            CategoryStore.Problem.TOO_MANY -> R.string.cat_error_many
+                        })) }
+                    },
+                    modifier = Modifier.fillMaxWidth().testTag("cat_name"),
+                )
+                Text(stringResource(R.string.cat_icon), style = MaterialTheme.typography.labelLarge)
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    CustomCategories.EMOJIS.forEach { e ->
+                        Surface(
+                            onClick = { emoji = e },
+                            shape = MaterialTheme.shapes.small,
+                            color = if (e == emoji) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surface,
+                            border = if (e == emoji) BorderStroke(2.dp, MaterialTheme.colorScheme.primary) else null,
+                        ) { Text(e, style = MaterialTheme.typography.titleLarge, modifier = Modifier.padding(6.dp)) }
+                    }
+                }
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = { problem = onSave(name, emoji) }, modifier = Modifier.testTag("cat_save")) { Text(stringResource(R.string.action_save)) }
+        },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) } },
+    )
 }

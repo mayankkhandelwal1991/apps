@@ -11,6 +11,12 @@ plugins {
 val signingPropsFile = File(System.getProperty("user.home"), "keystores/fourpiconeword/keystore.properties")
 val signingProps = Properties().apply { if (signingPropsFile.exists()) signingPropsFile.inputStream().use { load(it) } }
 
+// AdMob IDs: Games/ads.json, entry "com.mk.fourpiconeword".
+@Suppress("UNCHECKED_CAST")
+val adIds = ((groovy.json.JsonSlurper().parse(rootDir.resolve("../ads.json")) as Map<String, Any>)["games"]
+    as Map<String, Map<String, Any>>).getValue("com.mk.fourpiconeword")
+fun ad(key: String) = adIds.getValue(key) as String
+
 android {
     namespace = "com.mk.fourpiconeword"
     compileSdk = 36
@@ -19,8 +25,8 @@ android {
         applicationId = "com.mk.fourpiconeword" // must never change: this is the app on Google Play
         minSdk = 24
         targetSdk = 36
-        versionCode = 40 // Play already has 39
-        versionName = "40.0"
+        versionCode = 41 // Play already has 40
+        versionName = "41.0"
     }
 
     signingConfigs {
@@ -48,9 +54,10 @@ android {
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             signingConfig = signingConfigs.findByName("release")
             // AdMob app 4 PIC 1 WORD; "new_Interstitial" and "new_Rewarded" units (v38).
-            manifestPlaceholders["admobAppId"] = "ca-app-pub-6850862418034067~4617309633"
-            buildConfigField("String", "AD_INTERSTITIAL", "\"ca-app-pub-6850862418034067/8106876560\"")
-            buildConfigField("String", "AD_REWARDED", "\"ca-app-pub-6850862418034067/1768010564\"")
+            // IDs from Games/ads.json (this app's entry). The app also downloads that file, so unit IDs change without a release.
+            manifestPlaceholders["admobAppId"] = ad("appId")
+            buildConfigField("String", "AD_INTERSTITIAL", "\"${ad("interstitial")}\"")
+            buildConfigField("String", "AD_REWARDED", "\"${ad("rewarded")}\"")
         }
     }
 

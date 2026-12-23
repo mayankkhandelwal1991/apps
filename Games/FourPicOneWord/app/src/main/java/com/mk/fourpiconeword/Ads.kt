@@ -30,9 +30,14 @@ class Ads(private val activity: Activity) {
     private var lastShown = SystemClock.elapsedRealtime()
     private val handler = Handler(Looper.getMainLooper())
 
+    private var ids = AdConfig.Ids(BuildConfig.AD_INTERSTITIAL, BuildConfig.AD_REWARDED)
+
     fun start() {
         Thread {
             MobileAds.initialize(activity.applicationContext) {}
+            // Unit IDs from Games/ads.json (online, else last copy, else built in); null = ads off.
+            val got = AdConfig.resolve(activity.applicationContext, ids) ?: return@Thread
+            ids = got
             activity.runOnUiThread { load(); loadRewarded() }
         }.start()
     }
@@ -40,7 +45,7 @@ class Ads(private val activity: Activity) {
     private fun load() {
         if (ad != null || loading || activity.isDestroyed) return
         loading = true
-        InterstitialAd.load(activity, BuildConfig.AD_INTERSTITIAL, AdRequest.Builder().build(), object : InterstitialAdLoadCallback() {
+        InterstitialAd.load(activity, ids.interstitial, AdRequest.Builder().build(), object : InterstitialAdLoadCallback() {
             override fun onAdLoaded(a: InterstitialAd) { ad = a; loading = false; fails = 0 }
             override fun onAdFailedToLoad(e: LoadAdError) {
                 loading = false
@@ -72,7 +77,7 @@ class Ads(private val activity: Activity) {
     private fun loadRewarded() {
         if (rewarded != null || loadingR || activity.isDestroyed) return
         loadingR = true
-        RewardedAd.load(activity, BuildConfig.AD_REWARDED, AdRequest.Builder().build(), object : RewardedAdLoadCallback() {
+        RewardedAd.load(activity, ids.rewarded, AdRequest.Builder().build(), object : RewardedAdLoadCallback() {
             override fun onAdLoaded(a: RewardedAd) { rewarded = a; loadingR = false; failsR = 0; answer(true) }
             override fun onAdFailedToLoad(e: LoadAdError) {
                 loadingR = false

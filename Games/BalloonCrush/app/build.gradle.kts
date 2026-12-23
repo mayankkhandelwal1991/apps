@@ -11,6 +11,12 @@ plugins {
 val signingPropsFile = File(System.getProperty("user.home"), "keystores/ballooncrush/keystore.properties")
 val signingProps = Properties().apply { if (signingPropsFile.exists()) signingPropsFile.inputStream().use { load(it) } }
 
+// AdMob IDs: Games/ads.json, entry "com.mk.balloonCrush".
+@Suppress("UNCHECKED_CAST")
+val adIds = ((groovy.json.JsonSlurper().parse(rootDir.resolve("../ads.json")) as Map<String, Any>)["games"]
+    as Map<String, Map<String, Any>>).getValue("com.mk.balloonCrush")
+fun ad(key: String) = adIds.getValue(key) as String
+
 android {
     namespace = "com.mk.balloonCrush"
     compileSdk = 36
@@ -19,8 +25,8 @@ android {
         applicationId = "com.mk.balloonCrush" // must never change: this is the app on Google Play
         minSdk = 24
         targetSdk = 36
-        versionCode = 9 // Play already has 8
-        versionName = "9.0"
+        versionCode = 10 // Play already has 9
+        versionName = "10.0"
     }
 
     signingConfigs {
@@ -48,9 +54,10 @@ android {
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             signingConfig = signingConfigs.findByName("release")
             // AdMob app Balloon Pop; "new_banner", "new_Interstitial", "new_Rewarded" units (v8).
-            manifestPlaceholders["admobAppId"] = "ca-app-pub-6850862418034067~6851124518"
-            buildConfigField("String", "AD_INTERSTITIAL", "\"ca-app-pub-6850862418034067/8932359729\"")
-            buildConfigField("String", "AD_REWARDED", "\"ca-app-pub-6850862418034067/1819981458\"")
+            // IDs from Games/ads.json (this app's entry). The app also downloads that file, so unit IDs change without a release.
+            manifestPlaceholders["admobAppId"] = ad("appId")
+            buildConfigField("String", "AD_INTERSTITIAL", "\"${ad("interstitial")}\"")
+            buildConfigField("String", "AD_REWARDED", "\"${ad("rewarded")}\"")
         }
     }
 

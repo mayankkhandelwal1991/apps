@@ -10,6 +10,12 @@ plugins {
 val signingPropsFile = File(System.getProperty("user.home"), "keystores/pianoplay/keystore.properties")
 val signingProps = Properties().apply { if (signingPropsFile.exists()) signingPropsFile.inputStream().use { load(it) } }
 
+// AdMob IDs: Games/ads.json, entry "com.mk.piano".
+@Suppress("UNCHECKED_CAST")
+val adIds = ((groovy.json.JsonSlurper().parse(rootDir.resolve("../ads.json")) as Map<String, Any>)["games"]
+    as Map<String, Map<String, Any>>).getValue("com.mk.piano")
+fun ad(key: String) = adIds.getValue(key) as String
+
 android {
     namespace = "com.mk.piano"
     compileSdk = 36
@@ -18,8 +24,8 @@ android {
         applicationId = "com.mk.piano" // must never change: this is the app on Google Play
         minSdk = 24
         targetSdk = 36
-        versionCode = 6 // Play already has 5
-        versionName = "6.0"
+        versionCode = 7 // Play already has 6
+        versionName = "7.0"
     }
 
     signingConfigs {
@@ -47,9 +53,10 @@ android {
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
             signingConfig = signingConfigs.findByName("release")
             // AdMob app "Piano Play"
-            manifestPlaceholders["admobAppId"] = "ca-app-pub-6850862418034067~4107291633"
-            buildConfigField("String", "AD_INTERSTITIAL", "\"ca-app-pub-6850862418034067/8118688838\"")
-            buildConfigField("String", "AD_REWARDED", "\"ca-app-pub-6850862418034067/9699993984\"") // "new_Rewarded"
+            // IDs from Games/ads.json (this app's entry). The app also downloads that file, so unit IDs change without a release.
+            manifestPlaceholders["admobAppId"] = ad("appId")
+            buildConfigField("String", "AD_INTERSTITIAL", "\"${ad("interstitial")}\"")
+            buildConfigField("String", "AD_REWARDED", "\"${ad("rewarded")}\"")
         }
     }
 

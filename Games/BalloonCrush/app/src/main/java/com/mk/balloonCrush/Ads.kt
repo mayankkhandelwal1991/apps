@@ -28,12 +28,17 @@ class Ads(private val activity: Activity) {
     private var showing = false
     private var lastShown = SystemClock.elapsedRealtime()
 
+    private var ids = AdConfig.Ids(BuildConfig.AD_INTERSTITIAL, BuildConfig.AD_REWARDED)
+
     fun start() {
         MobileAds.setRequestConfiguration(RequestConfiguration.Builder()
             .setTagForChildDirectedTreatment(RequestConfiguration.TAG_FOR_CHILD_DIRECTED_TREATMENT_TRUE)
             .setMaxAdContentRating(RequestConfiguration.MAX_AD_CONTENT_RATING_G).build())
         Thread {
             MobileAds.initialize(activity.applicationContext) {}
+            // Unit IDs from Games/ads.json (online, else last copy, else built in); null = ads off.
+            val got = AdConfig.resolve(activity.applicationContext, ids) ?: return@Thread
+            ids = got
             activity.runOnUiThread { if (!activity.isDestroyed) { ready = true; load(); loadRewarded() } }
         }.start()
     }
@@ -41,7 +46,7 @@ class Ads(private val activity: Activity) {
     private fun load() {
         if (!ready || ad != null || loading || activity.isDestroyed) return
         loading = true
-        InterstitialAd.load(activity, BuildConfig.AD_INTERSTITIAL, AdRequest.Builder().build(), object : InterstitialAdLoadCallback() {
+        InterstitialAd.load(activity, ids.interstitial, AdRequest.Builder().build(), object : InterstitialAdLoadCallback() {
             override fun onAdLoaded(a: InterstitialAd) { ad = a; loading = false }
             override fun onAdFailedToLoad(e: LoadAdError) { loading = false }
         })
@@ -67,7 +72,7 @@ class Ads(private val activity: Activity) {
     private fun loadRewarded() {
         if (!ready || rewarded != null || loadingR || activity.isDestroyed) return
         loadingR = true
-        RewardedAd.load(activity, BuildConfig.AD_REWARDED, AdRequest.Builder().build(), object : RewardedAdLoadCallback() {
+        RewardedAd.load(activity, ids.rewarded, AdRequest.Builder().build(), object : RewardedAdLoadCallback() {
             override fun onAdLoaded(a: RewardedAd) { rewarded = a; loadingR = false }
             override fun onAdFailedToLoad(e: LoadAdError) { loadingR = false }
         })

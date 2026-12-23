@@ -82,6 +82,8 @@ dependencies {
     implementation("com.google.android.gms:play-services-ads:25.5.0")
     // Hides the other part of the Kids Quiz website before a page draws (addDocumentStartJavaScript)
     implementation("androidx.webkit:webkit:1.12.1")
+    // ActivityResult APIs need Fragment 1.3+ (it came with the sign-in libraries in Kids Quiz)
+    implementation("androidx.fragment:fragment-ktx:1.8.5")
 
     // No AdMob mediation adapters (removed in 1.0.22, Dec 2026). Google Play rejected
     // the app under the Families policy for ad content above the app's rating. Our

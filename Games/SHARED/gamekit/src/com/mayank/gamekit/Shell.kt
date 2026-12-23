@@ -103,6 +103,20 @@ private fun Shell(game: GameActivity) {
     var panel by remember { mutableStateOf<String?>(null) }   // settings / help / more / exit
     var gateAction by remember { mutableStateOf<(() -> Unit)?>(null) }
     kit.gated = { gateAction = it }
+    // Promotions (admin console): our other children's apps; every tap goes through the parental gate.
+    var promoDue by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) {
+        Promo.start(kit.activity)
+        val pl = Promo.places ?: return@LaunchedEffect
+        if (!pl.timer) return@LaunchedEffect
+        val prefs = kit.activity.getSharedPreferences("promo_feed", android.content.Context.MODE_PRIVATE)
+        val today = java.time.LocalDate.now().toString()
+        if (prefs.getString("timer_day", "") == today) return@LaunchedEffect
+        kotlinx.coroutines.delay((Promo.places?.timerMin ?: pl.timerMin) * 60_000L)
+        if (Promo.places?.timer == true && Promo.items(kit.activity).isNotEmpty()) { prefs.edit().putString("timer_day", today).apply(); promoDue = true }
+    }
+    // Shown at a natural break only: back on the home screen with nothing else open.
+    LaunchedEffect(promoDue, screen, panel) { if (promoDue && screen == Screen.MENU && panel == null) { promoDue = false; panel = "promo" } }
 
     Column(Modifier.fillMaxSize().background(p.skyBottom.darker(.35f))) {
         // While the banner strip is there it takes the navigation-bar space, so the screens above must not add it again.
@@ -126,7 +140,10 @@ private fun Shell(game: GameActivity) {
             }
             kit.intro.value?.let { text -> LevelIntro(text) { kit.intro.value = null } }
         }
-        if (strip) kit.ads.BannerStrip()
+        if (strip) kit.ads.BannerStrip {
+            val g = remember { Promo.items(kit.activity).randomOrNull() }
+            if (Promo.places?.fill == true && g != null) Box(Modifier.padding(horizontal = 8.dp, vertical = 4.dp)) { PromoRow(g) { gateAction = { Store.open(kit.activity, g.pkg) } } }
+        }
     }
     if (screen == Screen.MENU) BackHandler { panel = "exit" }
 
@@ -165,9 +182,29 @@ private fun Shell(game: GameActivity) {
             MoreGamesList(kit.activity.packageName) { g -> gateAction = { Store.open(kit.activity, g.pkg) } }
             BigButton("Close", p.primary, Modifier.fillMaxWidth(), height = 54.dp, fontSize = 20) { panel = null }
         }
+        "promo" -> PopupPanel({ panel = null }) {
+            Title("Try another game!", size = 24)
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                AdTag(text = "ADVERT")
+                Text("Our other games on Google Play", style = Kid.copy(fontSize = 13.sp, color = Color(0xFF5F5F5F)), modifier = Modifier.padding(start = 8.dp))
+            }
+            val g = remember { Promo.items(kit.activity).randomOrNull() }
+            if (g != null) PromoRow(g) { gateAction = { Store.open(kit.activity, g.pkg) } }
+            BigButton("Not now", p.primary, Modifier.fillMaxWidth(), height = 54.dp, fontSize = 20, tag = "promo_close") { panel = null }
+        }
         "exit" -> PopupPanel({ panel = null }) {
             Text("👋", fontSize = 56.sp)
             Title("Leave the game?", size = 24)
+            if (Promo.places?.exit == true) {
+                val g = remember { Promo.items(kit.activity).randomOrNull() }
+                if (g != null) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        AdTag(text = "ADVERT")
+                        Text("Another game from us", style = Kid.copy(fontSize = 13.sp, color = Color(0xFF5F5F5F)), modifier = Modifier.padding(start = 8.dp))
+                    }
+                    PromoRow(g) { gateAction = { Store.open(kit.activity, g.pkg) } }
+                }
+            }
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 BigButton("Stay", p.secondary, Modifier.weight(1f), height = 54.dp, fontSize = 20, tag = "exit_stay") { panel = null }
                 BigButton("Exit", Color(0xFFFF6B6B), Modifier.weight(1f), height = 54.dp, fontSize = 20, tag = "exit_yes") { kit.activity.finish() }

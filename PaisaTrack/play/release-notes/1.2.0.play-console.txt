@@ -1,0 +1,10 @@
+<en-US>
+What's new in PaisaTrack 1.2.0:
+• More apps and games from us, one tap away
+• Small fixes
+</en-US>
+<hi-IN>
+PaisaTrack 1.2.0 में नया:
+• हमारे और ऐप और गेम, एक टैप पर
+• छोटे सुधार
+</hi-IN>

@@ -1,0 +1,10 @@
+<en-US>
+What's new in BillBuddy 1.3.0:
+• More apps and games from us, one tap away
+• Small fixes
+</en-US>
+<hi-IN>
+BillBuddy 1.3.0 में नया:
+• हमारे और ऐप और गेम, एक टैप पर
+• छोटे सुधार
+</hi-IN>

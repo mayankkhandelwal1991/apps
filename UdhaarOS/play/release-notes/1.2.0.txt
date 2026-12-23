@@ -1,0 +1,3 @@
+What's new in UdhaarOS 1.2.0:
+• More apps and games from us, one tap away
+• Small fixes

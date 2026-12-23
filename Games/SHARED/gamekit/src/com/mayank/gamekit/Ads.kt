@@ -18,6 +18,10 @@ import androidx.compose.ui.viewinterop.AndroidView
 import com.google.android.gms.ads.AdRequest
 import com.google.android.gms.ads.AdSize
 import com.google.android.gms.ads.AdView
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import com.google.android.gms.ads.AgeRestrictedTreatment
 import com.google.android.gms.ads.FullScreenContentCallback
 import com.google.android.gms.ads.LoadAdError
@@ -115,17 +119,29 @@ class Ads(private var ids: AdIds, private val everyN: Int = 3, private val minGa
 
     /** The one banner of the app, under every screen except the splash. Its height is reserved, so nothing jumps when the ad arrives. */
     @Composable
-    fun BannerStrip() {
+    fun BannerStrip(fill: @Composable () -> Unit = {}) {
         val unit = bannerUnit ?: return
+        var failed by remember(unit) { mutableStateOf(false) }
         val context = LocalContext.current
         val width = LocalConfiguration.current.screenWidthDp
         val size = remember(width) { AdSize.getCurrentOrientationAnchoredAdaptiveBannerAdSize(context, width) }
         Column(Modifier.fillMaxWidth().background(Color(0xFFEDEDED)).navigationBarsPadding().testTag("banner"), horizontalAlignment = Alignment.CenterHorizontally) {
             Text("Advert", style = Kid.copy(fontSize = 10.sp, color = Color(0xFF5F5F5F)), modifier = Modifier.padding(vertical = 3.dp))
+            // No ad could be loaded: one of our own children's apps instead (when the admin allows it).
+            if (failed) fill()
             key(unit, width) {
                 AndroidView(
                     modifier = Modifier.fillMaxWidth().height(size.height.dp),
-                    factory = { AdView(it).apply { setAdSize(size); adUnitId = unit; loadAd(request()) } },
+                    factory = {
+                        AdView(it).apply {
+                            setAdSize(size); adUnitId = unit
+                            adListener = object : com.google.android.gms.ads.AdListener() {
+                                override fun onAdLoaded() { failed = false }
+                                override fun onAdFailedToLoad(e: LoadAdError) { failed = true }
+                            }
+                            loadAd(request())
+                        }
+                    },
                     onRelease = { it.destroy() },
                 )
             }

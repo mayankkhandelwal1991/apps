@@ -23,7 +23,10 @@ class MainActivity : ComponentActivity() {
         val save = Save(this)
         ads = Ads(this).apply { start() }
         sounds = Sounds(this, save.sound)
-        setContent { App(save, sounds, ads, visible.value, onRate = ::rate, onExit = ::finish) }
+        setContent {
+            App(save, sounds, ads, visible.value, onRate = ::rate, onExit = { Promo.askLeave(this) { finish() } })
+            PromoLayer(this)
+        }
     }
 
     override fun onResume() { super.onResume(); visible.value = true; sounds.visible(true) }

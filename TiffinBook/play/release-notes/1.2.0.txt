@@ -1,0 +1,4 @@
+What's new in TiffinBook 1.2.0:
+• More apps and games from us, one tap away
+• Ad improvements
+• Small fixes

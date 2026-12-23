@@ -1,0 +1,12 @@
+<en-US>
+What's new in PadhaiPlan 1.2.0:
+• More apps and games from us, one tap away
+• Ad improvements
+• Small fixes
+</en-US>
+<hi-IN>
+PadhaiPlan 1.2.0 में नया:
+• हमारे और ऐप और गेम, एक टैप पर
+• विज्ञापनों में सुधार
+• छोटे सुधार
+</hi-IN>

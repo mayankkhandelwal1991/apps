@@ -79,6 +79,7 @@ dependencies {
     implementation(libs.androidx.ui)
     implementation(libs.androidx.ui.graphics)
     implementation("androidx.compose.foundation:foundation")
+    implementation("androidx.compose.material3:material3")   // dialogs of Promo.kt
     implementation(libs.play.services.ads)
     testImplementation(libs.junit)
 }

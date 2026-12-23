@@ -194,7 +194,7 @@ internal fun HomeScreen(onPlay: () -> Unit, onDaily: () -> Unit, onPanel: (Strin
                     RoundButton("⭐", p.accent.darker(0.15f), size = b, label = "Rate us", tag = "menu_rate", onClick = onRate)
                     RoundButton("📤", p.accent.darker(0.15f), size = b, label = "Share", tag = "menu_share", onClick = onShare)
                 }
-                AppLink("🎮", "More games", "See our games on Google Play", "menu_more") { onPanel("more") }
+                if (Promo.places?.button == true) AppLink("🎮", "More games", "See our games on Google Play", "menu_more") { onPanel("more") }
                 AppLink("🎓", "Kids Quiz", "Get it on Google Play ↗", "menu_kidsquiz", onKidsQuiz)
             }
             Spacer(Modifier.height(18.dp))

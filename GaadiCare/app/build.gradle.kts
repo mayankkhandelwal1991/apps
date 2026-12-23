@@ -37,8 +37,8 @@ android {
         applicationId = "com.mayank.gaadicare"
         minSdk = 26
         targetSdk = 36
-        versionCode = 2
-        versionName = "1.1.0"
+        versionCode = 3
+        versionName = "1.2.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         manifestPlaceholders["admobAppId"] = appKitBuild.getValue("appId") as String
         buildConfigField("String", "APPKIT_ADS", kitQuoted(groovy.json.JsonOutput.toJson(appKitBuild)))

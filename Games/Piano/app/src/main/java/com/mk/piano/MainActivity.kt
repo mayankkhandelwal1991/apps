@@ -23,7 +23,11 @@ class MainActivity : ComponentActivity() {
         sounds = Sounds(this)
         val save = Save(this)
         ads = Ads(this).apply { start() }
-        setContent { App(save, sounds, ads, ::store, onMore = { open("https://play.google.com/store/apps/developer?id=Mayank+Logic") }) }
+        setContent {
+            PromoBack(this)   // Back on the home screen: "Leave?" with one of our games (the game's own Back comes first)
+            App(save, sounds, ads, ::store, onMore = { Promo.more(this) })
+            PromoLayer(this)
+        }
     }
 
     override fun onResume() { super.onResume(); sounds.resume() }

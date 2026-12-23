@@ -18,7 +18,10 @@ class MainActivity : ComponentActivity() {
         val levels = parseLevels(assets.open("levels.txt").bufferedReader().use { it.readText() })
         val save = Save(this, levels)
         val ads = Ads(this).apply { start() }
-        setContent { App(levels, save, onAd = ads::between, findVideo = ads::findVideo, onVideo = ads::showVideo, onRate = { store("com.mk.fourpiconeword") }, onKidsQuiz = { store("com.mk.kidsquiz") }, onMore = ::moreGames, onExit = ::finish) }
+        setContent {
+            App(levels, save, onAd = ads::between, findVideo = ads::findVideo, onVideo = ads::showVideo, onRate = { store("com.mk.fourpiconeword") }, onKidsQuiz = { store("com.mk.kidsquiz") }, onMore = ::moreGames, onExit = ::finish)
+            PromoLayer(this)
+        }
     }
 
     override fun onWindowFocusChanged(hasFocus: Boolean) {
@@ -32,7 +35,8 @@ class MainActivity : ComponentActivity() {
     private fun store(id: String) =
         open("market://details?id=$id") || open("https://play.google.com/store/apps/details?id=$id")
 
-    private fun moreGames() = open("https://play.google.com/store/apps/developer?id=Mayank+Logic")
+    /** Our other games, as chosen in the admin console (Promotions); the Play page of all our games if switched off. */
+    private fun moreGames() = Promo.more(this)
 
     private fun open(url: String): Boolean = try {
         startActivity(Intent(Intent.ACTION_VIEW, url.toUri()))

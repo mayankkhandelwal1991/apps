@@ -118,30 +118,34 @@ fun ParentalGate(p: Palette, onPass: () -> Unit, onCancel: () -> Unit) {
     }
 }
 
-/** List of our other released games; each opens its Play page (after the parental gate, handled by the caller). */
+/** One of our children's apps as a row; [onOpen] goes through the parental gate (handled by the caller). */
 @Composable
-fun MoreGamesList(selfPkg: String, onOpen: (CatalogGame) -> Unit) {
-    val others = Catalog.games.filter { it.released && it.pkg != selfPkg.removeSuffix(".debug") }
+internal fun PromoRow(g: PromoFeed.Item, onOpen: () -> Unit) {
+    Row(
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp)).background(Color(0xFFF1F1F1)).clickable(onClick = onOpen).padding(12.dp).testTag("promo_row"),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Box(Modifier.size(52.dp).clip(RoundedCornerShape(14.dp)).background(Color(g.color)), contentAlignment = Alignment.Center) { Text(g.emoji, fontSize = 28.sp) }
+        Column(Modifier.weight(1f).padding(start = 12.dp)) {
+            Text(g.name, style = Kid.copy(fontSize = 18.sp))
+            Text(g.line, style = Kid.copy(fontSize = 14.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Medium, color = Color(0xFF6B6380)))
+        }
+        Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            AdTag()
+            Text("Google Play ↗", style = Kid.copy(fontSize = 11.sp, color = Color(0xFF5F5F5F)))
+        }
+    }
+}
+
+/** Our other children's apps, as chosen in the admin console; each opens its Play page (after the parental gate, handled by the caller). */
+@Composable
+internal fun MoreGamesList(selfPkg: String, onOpen: (PromoFeed.Item) -> Unit) {
+    val others = Promo.feed?.items.orEmpty().filter { it.pkg != selfPkg.removeSuffix(".debug") }
     Column(Modifier.fillMaxWidth().heightIn(max = 360.dp).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         if (others.isEmpty()) {
             Text("🚀", fontSize = 48.sp, modifier = Modifier.align(Alignment.CenterHorizontally))
             Text("More fun games are coming soon!", style = Kid.copy(fontSize = 19.sp, textAlign = TextAlign.Center), modifier = Modifier.fillMaxWidth())
         }
-        others.forEach { g ->
-            Row(
-                Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp)).background(Color(0xFFF1F1F1)).clickable { onOpen(g) }.padding(12.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Box(Modifier.size(52.dp).clip(RoundedCornerShape(14.dp)).background(g.color), contentAlignment = Alignment.Center) { Text(g.emoji, fontSize = 28.sp) }
-                Column(Modifier.weight(1f).padding(start = 12.dp)) {
-                    Text(g.title, style = Kid.copy(fontSize = 18.sp))
-                    Text(g.tagline, style = Kid.copy(fontSize = 14.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Medium, color = Color(0xFF6B6380)))
-                }
-                Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    AdTag()
-                    Text("Google Play ↗", style = Kid.copy(fontSize = 11.sp, color = Color(0xFF5F5F5F)))
-                }
-            }
-        }
+        others.forEach { g -> PromoRow(g) { onOpen(g) } }
     }
 }

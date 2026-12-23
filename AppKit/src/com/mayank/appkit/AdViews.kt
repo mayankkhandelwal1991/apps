@@ -16,6 +16,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.wrapContentHeight
@@ -75,8 +76,14 @@ internal fun Context.findActivity(): Activity? {
 @Composable
 fun KitHost(content: @Composable () -> Unit) {
     val activity = LocalContext.current.findActivity()
-    LaunchedEffect(Unit) { activity?.let { AdManager.start(it) } }
-    content()
+    val ctx = LocalContext.current
+    LaunchedEffect(Unit) { Promo.start(ctx); activity?.let { AdManager.start(it) } }
+    // Before content: the app's own back handling (navigation) comes first; this only catches Back on the first screen.
+    androidx.compose.foundation.layout.Box(Modifier.fillMaxSize()) {
+        if (activity != null) PromoExitHandler(activity)
+        content()
+        if (activity != null) PromoTimerCard()
+    }
     if (AdManager.rewardedInterstitialNotice && activity != null) RewardedInterstitialNotice(activity)
 }
 
@@ -141,17 +148,20 @@ private fun AdTag() {
 @Composable
 fun KitBanner(modifier: Modifier = Modifier) {
     val unit = AdManager.ids?.banner
-    if (unit.isNullOrEmpty() || AdManager.adFree) return
+    if (AdManager.adFree) return
+    // No banner unit, or no ad could be loaded: one of our own apps instead (when the admin allows it).
+    if (unit.isNullOrEmpty()) { if (AdManager.ids != null) PromoFill(modifier); return }
     val ctx = LocalContext.current
     val width = LocalConfiguration.current.screenWidthDp
     var loaded by remember(unit) { mutableStateOf(false) }
+    var failed by remember(unit) { mutableStateOf(false) }
     val view = remember(unit) {
         AdView(ctx).apply {
             adUnitId = unit
             setAdSize(AdSize.getCurrentOrientationAnchoredAdaptiveBannerAdSize(ctx, width))
             adListener = object : AdListener() {
-                override fun onAdLoaded() { loaded = true }
-                override fun onAdFailedToLoad(e: LoadAdError) { loaded = false }
+                override fun onAdLoaded() { loaded = true; failed = false }
+                override fun onAdFailedToLoad(e: LoadAdError) { loaded = false; failed = true }
             }
             loadAd(AdManager.request())
         }
@@ -166,6 +176,7 @@ fun KitBanner(modifier: Modifier = Modifier) {
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         if (loaded) Row(Modifier.fillMaxWidth().padding(start = 8.dp, top = 4.dp, bottom = 2.dp)) { AdTag() }
+        if (failed && !loaded) PromoFill()
         AndroidView({ view }, Modifier.fillMaxWidth().wrapContentHeight())
     }
 }

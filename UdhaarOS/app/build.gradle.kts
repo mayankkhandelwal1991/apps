@@ -66,8 +66,8 @@ android {
         applicationId = "com.mayank.udhaaros"
         minSdk = 24
         targetSdk = 36
-        versionCode = 3
-        versionName = "1.1.0"
+        versionCode = 4
+        versionName = "1.2.0"
         buildConfigField("String", "GOOGLE_WEB_CLIENT_ID", "\"$googleWebClientId\"")
         buildConfigField("boolean", "PHONE_LOGIN_ENABLED", phoneLoginEnabled.toString())
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"

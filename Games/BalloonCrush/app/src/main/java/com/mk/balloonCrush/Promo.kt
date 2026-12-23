@@ -1,0 +1,228 @@
+package com.mk.balloonCrush
+
+import android.app.Activity
+import android.content.ActivityNotFoundException
+import android.content.Context
+import android.content.Intent
+import android.net.Uri
+import android.os.Handler
+import android.os.Looper
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import kotlin.concurrent.thread
+import kotlin.random.Random
+
+/**
+ * Promotions of our other children's apps, as chosen in the Kids Quiz admin console (Promotions), see [PromoFeed]:
+ * the "More games" list, a question on leaving, and once a day a card after a few minutes of play.
+ * Every tap first asks a grown-up (a sum a young child cannot do). No release needed to change the list.
+ */
+internal object Promo {
+    /** Live on Google Play on 23 Dec 2026: used until the admin list has been downloaded once. */
+    private val builtIn = listOf(
+        PromoFeed.Item("com.mk.kidsquiz", "Kids Quiz", "किड्स क्विज़", "🧠", "LKG to Class 10 quizzes", "LKG से कक्षा 10 तक क्विज़", 0xFF5E35B1, kids = true),
+        PromoFeed.Item("com.mk.fourpiconeword", "4 Pics 1 Word", "4 चित्र 1 शब्द", "🖼️", "Guess the word", "शब्द पहचानें", 0xFF00897B, kids = true),
+        PromoFeed.Item("com.mk.piano", "Piano", "पियानो", "🎹", "Play real songs", "गाने बजाएँ", 0xFF3949AB, kids = true),
+        PromoFeed.Item("com.mk.balloonCrush", "Balloon Pop", "बलून पॉप", "🎈", "Pop the balloons", "गुब्बारे फोड़ें", 0xFFE53935, kids = true),
+        PromoFeed.Item("com.mayank.colorsortkids", "Color Sort Kids", "कलर सॉर्ट", "🎨", "Sort the colourful balls", "रंगीन गेंदें छाँटें", 0xFF7C4DFF, kids = true),
+        PromoFeed.Item("com.mayank.happypetworld", "Happy Pet World", "हैप्पी पेट", "🐶", "Feed, wash and play", "खिलाएँ, नहलाएँ, खेलें", 0xFFFF8A65, kids = true),
+        PromoFeed.Item("com.mayank.fruitmatchmania", "Fruit Match Mania", "फ्रूट मैच", "🍓", "Match three fruits", "तीन फल मिलाएँ", 0xFFEF5350, kids = true),
+        PromoFeed.Item("com.mayank.magicdrawingkids", "Magic Drawing", "मैजिक ड्रॉइंग", "✏️", "Colour and draw", "रंग भरें, चित्र बनाएँ", 0xFFEC407A, kids = true),
+        PromoFeed.Item("com.mayank.animalrescuepuzzle", "Animal Rescue", "एनिमल रेस्क्यू", "🐰", "Lead animals to safety", "जानवरों को बचाएँ", 0xFF66BB6A, kids = true),
+        PromoFeed.Item("com.mayank.sweetcandysort", "Sweet Candy Sort", "कैंडी सॉर्ट", "🍬", "Candy jar puzzles", "कैंडी पज़ल", 0xFFFF7043, kids = true),
+        PromoFeed.Item("com.mayank.tinychefworld", "Tiny Chef World", "टाइनी शेफ़", "🍕", "Cook pizzas and cakes", "पिज़्ज़ा और केक बनाएँ", 0xFFFFA726, kids = true),
+        PromoFeed.Item("com.mayank.jigsawpuzzlekids", "Jigsaw Puzzle Kids", "जिगसॉ पज़ल", "🧩", "Put the picture together", "चित्र जोड़ें", 0xFF5C6BC0, kids = true),
+        PromoFeed.Item("com.mayank.babypianomusic", "Baby Piano Music", "बेबी पियानो", "🎵", "Songs and sounds", "गाने और आवाज़ें", 0xFFAB47BC, kids = true),
+        PromoFeed.Item("com.mayank.abctracing", "ABC Tracing", "ABC ट्रेसिंग", "🔤", "Learn to write letters", "अक्षर लिखना सीखें", 0xFF26A69A, kids = true),
+        PromoFeed.Item("com.mayank.dottodotpictures", "Dot to Dot", "डॉट टू डॉट", "🔵", "Join the dots", "बिंदु जोड़ें", 0xFF8D6E63, kids = true),
+        PromoFeed.Item("com.mayank.hiddenobjectsfun", "Hidden Objects", "छिपी चीज़ें", "🔎", "Find the hidden things", "छिपी चीज़ें खोजें", 0xFF78909C, kids = true),
+    )
+
+    var feed by mutableStateOf<PromoFeed.Feed?>(PromoFeed.parse(null, "", kidsHost = true, builtIn = builtIn))
+        private set
+    private var started = false
+
+    /** Open the "More games" list. */
+    var showList by mutableStateOf(false)
+    /** Non-null while asking "Leave?": runs when the player really leaves. */
+    var leave by mutableStateOf<(() -> Unit)?>(null)
+
+    fun start(context: Context) {
+        if (started) return
+        started = true
+        val app = context.applicationContext
+        feed = PromoFeed.cached(app, app.packageName, kidsHost = true, builtIn = builtIn)
+        thread(name = "promo") {
+            val f = PromoFeed.load(app, app.packageName, kidsHost = true, builtIn = builtIn)
+            Handler(Looper.getMainLooper()).post { feed = f }
+        }
+    }
+
+    fun items(context: Context): List<PromoFeed.Item> =
+        feed?.items.orEmpty().filter { it.pkg != context.packageName.removeSuffix(".debug") }
+
+    /** "More games": our list in the app (or the Play page of all our games when the admin switched the list off). */
+    fun more(activity: Activity) {
+        if (feed?.places?.button == true && items(activity).isNotEmpty()) showList = true
+        else open(activity, "https://play.google.com/store/apps/developer?id=Mayank+Logic")
+    }
+
+    /** Leaving the game: first one of our other games, if the admin allows it; else [finish] at once. */
+    fun askLeave(activity: Activity, finish: () -> Unit) {
+        if (feed?.places?.exit == true && items(activity).isNotEmpty()) leave = finish else finish()
+    }
+
+    fun store(activity: Activity, pkg: String) {
+        if (!open(activity, "market://details?id=$pkg")) open(activity, "https://play.google.com/store/apps/details?id=$pkg")
+    }
+
+    private fun open(activity: Activity, url: String): Boolean = try {
+        activity.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+        true
+    } catch (_: ActivityNotFoundException) {
+        false
+    }
+}
+
+/** Put before the game's own content: Back with nothing else to close asks "Leave?" (the game's own Back handling comes first). */
+@Composable
+internal fun PromoBack(activity: Activity) {
+    val places = Promo.feed?.places
+    BackHandler(enabled = places?.exit == true && Promo.items(activity).isNotEmpty()) { Promo.askLeave(activity) { activity.finish() } }
+}
+
+/** Put after the game's content: the dialogs (list, leaving, the daily card) and the parental gate. */
+@Composable
+internal fun PromoLayer(activity: Activity) {
+    var gateFor by remember { mutableStateOf<String?>(null) }
+    var daily by remember { mutableStateOf<PromoFeed.Item?>(null) }
+    val open: (PromoFeed.Item) -> Unit = { gateFor = it.pkg }
+    LaunchedEffect(Unit) {
+        Promo.start(activity)
+        val pl = Promo.feed?.places ?: return@LaunchedEffect
+        if (!pl.timer) return@LaunchedEffect
+        val prefs = activity.getSharedPreferences("promo_feed", Context.MODE_PRIVATE)
+        val today = java.time.LocalDate.now().toString()
+        if (prefs.getString("timer_day", "") == today) return@LaunchedEffect
+        kotlinx.coroutines.delay((Promo.feed?.places?.timerMin ?: pl.timerMin) * 60_000L)
+        if (Promo.feed?.places?.timer != true) return@LaunchedEffect
+        val g = Promo.items(activity).randomOrNull() ?: return@LaunchedEffect
+        prefs.edit().putString("timer_day", today).apply()
+        daily = g
+    }
+
+    if (Promo.showList) AlertDialog(
+        onDismissRequest = { Promo.showList = false },
+        title = { Text("More games") },
+        text = {
+            Column(Modifier.heightIn(max = 380.dp).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text("Advert · our other games on Google Play", fontSize = 12.sp, color = Color(0xFF6B6B6B))
+                Promo.items(activity).forEach { g -> PromoItemRow(g) { open(g) } }
+            }
+        },
+        confirmButton = { TextButton(onClick = { Promo.showList = false }) { Text("Close") } },
+    )
+
+    Promo.leave?.let { finish ->
+        val g = remember { Promo.items(activity).randomOrNull() }
+        AlertDialog(
+            onDismissRequest = { Promo.leave = null },
+            title = { Text("Leave the game?") },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    if (g != null) {
+                        Text("Advert · another game from us", fontSize = 12.sp, color = Color(0xFF6B6B6B))
+                        PromoItemRow(g) { open(g) }
+                    }
+                }
+            },
+            confirmButton = { TextButton(onClick = { Promo.leave = null; finish() }) { Text("Exit") } },
+            dismissButton = { TextButton(onClick = { Promo.leave = null }) { Text("Stay") } },
+        )
+    }
+
+    daily?.let { g ->
+        AlertDialog(
+            onDismissRequest = { daily = null },
+            title = { Text("Try another game!") },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text("Advert · our other games on Google Play", fontSize = 12.sp, color = Color(0xFF6B6B6B))
+                    PromoItemRow(g) { daily = null; open(g) }
+                }
+            },
+            confirmButton = { TextButton(onClick = { daily = null }) { Text("Not now") } },
+        )
+    }
+
+    gateFor?.let { pkg -> ParentGate(onPass = { gateFor = null; Promo.showList = false; Promo.store(activity, pkg) }, onCancel = { gateFor = null }) }
+}
+
+@Composable
+private fun PromoItemRow(g: PromoFeed.Item, onClick: () -> Unit) {
+    Row(
+        Modifier.fillMaxWidth().background(Color(g.color).copy(alpha = 0.12f), RoundedCornerShape(14.dp)).clickable(onClick = onClick).padding(10.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Box(Modifier.size(44.dp).background(Color(g.color), RoundedCornerShape(12.dp)), contentAlignment = Alignment.Center) { Text(g.emoji, fontSize = 24.sp) }
+        Column(Modifier.weight(1f).padding(start = 10.dp)) {
+            Text(g.name, fontWeight = FontWeight.Bold, fontSize = 16.sp)
+            Text(g.line, fontSize = 13.sp, color = Color(0xFF5F5F5F))
+        }
+        Text("Play ↗", fontSize = 12.sp, color = Color(0xFF3F51B5), fontWeight = FontWeight.Bold)
+    }
+}
+
+/** Families policy: anything that leaves the game first asks a sum a young child cannot do. */
+@Composable
+private fun ParentGate(onPass: () -> Unit, onCancel: () -> Unit) {
+    val a = remember { Random.nextInt(3, 10) }
+    val b = remember { Random.nextInt(12, 20) }
+    var typed by remember { mutableStateOf("") }
+    var wrong by remember { mutableStateOf(false) }
+    AlertDialog(
+        onDismissRequest = onCancel,
+        title = { Text("Ask a grown-up") },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text("For parents: what is $a × $b?")
+                OutlinedTextField(
+                    value = typed, onValueChange = { typed = it.filter(Char::isDigit).take(3); wrong = false },
+                    singleLine = true, isError = wrong, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                )
+            }
+        },
+        confirmButton = { TextButton(onClick = { if (typed == (a * b).toString()) onPass() else { wrong = true; typed = "" } }) { Text("OK") } },
+        dismissButton = { TextButton(onClick = onCancel) { Text("Cancel") } },
+    )
+}

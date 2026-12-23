@@ -391,16 +391,16 @@ class MainActivity : ComponentActivity() {
     // LIVE IDS
     // ==================================================
     private val liveBannerAdId =
-        "ca-app-pub-6850862418034067/4864230581"
+        "ca-app-pub-6850862418034067/6717045644"
 
     private val liveInterstitialAdId =
-        "ca-app-pub-6850862418034067/4864230581"
+        "ca-app-pub-6850862418034067/4090882304"
 
     private val liveRewardedInterstitialAdId =
-        "ca-app-pub-6850862418034067/4864230581"
+        "ca-app-pub-6850862418034067/5493947947"
 
     private val liveRewardedAdId =
-        "ca-app-pub-6850862418034067/4864230581"
+        "ca-app-pub-6850862418034067/6535036644"
 
     // ==================================================
     // FINAL IDS

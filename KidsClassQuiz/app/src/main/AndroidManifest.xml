@@ -68,7 +68,7 @@
 
         <meta-data
             android:name="com.google.android.gms.ads.APPLICATION_ID"
-            android:value="ca-app-pub-6850862418034067~4947991067"/>
+            android:value="ca-app-pub-6850862418034067~3871390457"/>
 
 
         <!-- Share-score pictures (Android.shareImage) are handed to other apps through this -->

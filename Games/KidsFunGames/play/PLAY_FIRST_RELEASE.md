@@ -31,7 +31,7 @@ Category: **Education** · Contact email: the Play account's Gmail · Website: h
 ## 4. App content (you, in Play Console → Policy → App content)
 | Section | Answer |
 |---|---|
-| Privacy policy | https://mayankkhandelwal1991.github.io/kidsQuiz/privacy_policy.html (the same website and data as Kids Quiz) |
+| Privacy policy | https://mayankkhandelwal1991.github.io/apps/Games/KidsFunGames/web/privacy.html |
 | App access | All functionality is available without special access (no login; everyone plays as a guest) |
 | Ads | **Yes, contains ads** (AdMob only, child-directed, G rated, no personalised ads) |
 | Content rating | Questionnaire: category *Reference, News or Educational*; no violence, no user chat, no purchases → **Everyone / PEGI 3** |

@@ -1,0 +1,3 @@
+• "More games" now shows our games as bright picture cards
+• No banner ads: only child-safe ads between levels
+• Small fixes

@@ -175,7 +175,7 @@ private fun Shell(game: GameActivity) {
             BigButton("Let's play!", p.secondary, Modifier.fillMaxWidth(), height = 56.dp, fontSize = 21, tag = "help_ok") { panel = null; kit.prefs.setHelpSeen() }
         }
         "more" -> PopupPanel({ panel = null }) {
-            Title("More games")
+            Title("🎮 More games", size = 26)
             Row(verticalAlignment = Alignment.CenterVertically) {
                 AdTag(text = "ADVERT")
                 Text("Our other games on Google Play", style = Kid.copy(fontSize = 13.sp, color = Color(0xFF5F5F5F)), modifier = Modifier.padding(start = 8.dp))
@@ -204,7 +204,7 @@ private fun Shell(game: GameActivity) {
                         AdTag(text = "ADVERT")
                         Text("Another game from us", style = Kid.copy(fontSize = 13.sp, color = Color(0xFF5F5F5F)), modifier = Modifier.padding(start = 8.dp))
                     }
-                    PromoRow(g) { gateAction = { Store.open(kit.activity, g.pkg) } }
+                    PromoCard(g) { gateAction = { Store.open(kit.activity, g.pkg) } }
                 }
             }
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {

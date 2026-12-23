@@ -158,17 +158,19 @@ internal fun PromoLayer(activity: Activity) {
         daily = g
     }
 
-    if (Promo.showList) AlertDialog(
-        onDismissRequest = { Promo.showList = false },
-        title = { Text("More games") },
-        text = {
-            Column(Modifier.heightIn(max = 380.dp).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text("Advert · our other games on Google Play", fontSize = 12.sp, color = Color(0xFF6B6B6B))
+    if (Promo.showList) androidx.compose.ui.window.Dialog(onDismissRequest = { Promo.showList = false }) {
+        Column(
+            Modifier.fillMaxWidth().clip(RoundedCornerShape(32.dp)).background(Color.White).padding(18.dp),
+            horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            Text("🎮 More games", fontSize = 24.sp, fontWeight = FontWeight.ExtraBold, color = Color(0xFF2B2140), textAlign = TextAlign.Center)
+            Text("Advert · our other games, free on Google Play", fontSize = 13.sp, color = Color(0xFF8A82A0), textAlign = TextAlign.Center)
+            Column(Modifier.heightIn(max = 420.dp).verticalScroll(rememberScrollState()).padding(vertical = 4.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Promo.items(activity).forEach { g -> PromoItemRow(g) { open(g) } }
             }
-        },
-        confirmButton = { TextButton(onClick = { Promo.showList = false }) { Text("Close") } },
-    )
+            Text("Close", fontSize = 16.sp, fontWeight = FontWeight.Bold, color = Color(0xFF8A82A0), modifier = Modifier.clickable { Promo.showList = false }.padding(6.dp))
+        }
+    }
 
     Promo.leave?.let { finish ->
         val g = remember { Promo.items(activity).randomOrNull() }
@@ -178,7 +180,7 @@ internal fun PromoLayer(activity: Activity) {
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     if (g != null) {
-                        Text("Advert · another game from us", fontSize = 12.sp, color = Color(0xFF6B6B6B))
+                        Text("Advert · another game from us, free on Google Play", fontSize = 12.sp, color = Color(0xFF6B6B6B))
                         PromoItemRow(g) { open(g) }
                     }
                 }
@@ -211,18 +213,44 @@ internal fun PromoLayer(activity: Activity) {
     gateFor?.let { pkg -> ParentGate(onPass = { gateFor = null; Promo.showList = false; Promo.store(activity, pkg) }, onCancel = { gateFor = null }) }
 }
 
+/** One game as a small spotlight card: its colours, its icon bobbing in a white tile, name, line and "FREE". */
 @Composable
 private fun PromoItemRow(g: PromoFeed.Item, onClick: () -> Unit) {
-    Row(
-        Modifier.fillMaxWidth().background(Color(g.color).copy(alpha = 0.12f), RoundedCornerShape(14.dp)).clickable(onClick = onClick).padding(10.dp),
-        verticalAlignment = Alignment.CenterVertically,
+    val c = Color(g.color)
+    val t = rememberInfiniteTransition(label = "card")
+    val bob by t.animateFloat(-3f, 3f, infiniteRepeatable(tween(1000, easing = FastOutSlowInEasing), RepeatMode.Reverse), label = "bob")
+    val twinkle by t.animateFloat(0.25f, 1f, infiniteRepeatable(tween(800), RepeatMode.Reverse), label = "twinkle")
+    Box(
+        Modifier.fillMaxWidth().shadow(4.dp, RoundedCornerShape(22.dp)).clip(RoundedCornerShape(22.dp))
+            .background(Brush.linearGradient(listOf(lerp(c, Color.White, 0.4f), c, lerp(c, Color.Black, 0.25f))))
+            .clickable(onClick = onClick).padding(12.dp),
     ) {
-        Box(Modifier.size(44.dp).background(Color(g.color), RoundedCornerShape(12.dp)), contentAlignment = Alignment.Center) { Text(g.emoji, fontSize = 24.sp) }
-        Column(Modifier.weight(1f).padding(start = 10.dp)) {
-            Text(g.name, fontWeight = FontWeight.Bold, fontSize = 16.sp)
-            Text(g.line, fontSize = 13.sp, color = Color(0xFF5F5F5F))
+        Text("✨", fontSize = 14.sp, modifier = Modifier.align(Alignment.BottomEnd).graphicsLayer { alpha = twinkle })
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Box(Modifier.size(62.dp), contentAlignment = Alignment.Center) {
+                Box(Modifier.size(62.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.25f)))
+                Box(
+                    Modifier.size(50.dp).graphicsLayer { translationY = bob * density }
+                        .shadow(6.dp, RoundedCornerShape(16.dp)).clip(RoundedCornerShape(16.dp)).background(Color.White),
+                    contentAlignment = Alignment.Center,
+                ) { Text(g.emoji, fontSize = 30.sp) }
+            }
+            Column(Modifier.weight(1f).padding(horizontal = 12.dp)) {
+                Text(g.name, fontSize = 18.sp, fontWeight = FontWeight.ExtraBold, color = Color.White, maxLines = 1,
+                    style = TextStyle(shadow = Shadow(Color.Black.copy(alpha = 0.25f), Offset(0f, 2f), 4f)))
+                Text(g.line, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = Color.White.copy(alpha = 0.92f), maxLines = 1)
+            }
+            Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Text(
+                    "AD", fontSize = 10.sp, fontWeight = FontWeight.ExtraBold, color = Color(0xFF3C3C3C),
+                    modifier = Modifier.clip(RoundedCornerShape(4.dp)).background(Color(0xFFFFD54F)).padding(horizontal = 5.dp),
+                )
+                Text(
+                    "FREE ▶", fontSize = 12.sp, fontWeight = FontWeight.ExtraBold, color = lerp(c, Color.Black, 0.35f),
+                    modifier = Modifier.clip(RoundedCornerShape(50)).background(Color.White).padding(horizontal = 10.dp, vertical = 4.dp),
+                )
+            }
         }
-        Text("Play ↗", fontSize = 12.sp, color = Color(0xFF3F51B5), fontWeight = FontWeight.Bold)
     }
 }
 

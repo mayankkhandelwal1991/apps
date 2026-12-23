@@ -144,12 +144,61 @@ internal fun PromoRow(g: PromoFeed.Item, onOpen: () -> Unit) {
 @Composable
 internal fun MoreGamesList(selfPkg: String, onOpen: (PromoFeed.Item) -> Unit) {
     val others = Promo.feed?.items.orEmpty().filter { it.pkg != selfPkg.removeSuffix(".debug") }
-    Column(Modifier.fillMaxWidth().heightIn(max = 360.dp).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+    Column(Modifier.fillMaxWidth().heightIn(max = 400.dp).verticalScroll(rememberScrollState()).padding(vertical = 4.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         if (others.isEmpty()) {
             Text("🚀", fontSize = 48.sp, modifier = Modifier.align(Alignment.CenterHorizontally))
             Text("More fun games are coming soon!", style = Kid.copy(fontSize = 19.sp, textAlign = TextAlign.Center), modifier = Modifier.fillMaxWidth())
         }
-        others.forEach { g -> PromoRow(g) { onOpen(g) } }
+        others.forEach { g -> PromoCard(g) { onOpen(g) } }
+    }
+}
+
+/** One game as a small spotlight card (same look as "Try another game!"): its colours, its icon bobbing in a white tile, name, line and "FREE". */
+@Composable
+internal fun PromoCard(g: PromoFeed.Item, onOpen: () -> Unit) {
+    val c = Color(g.color)
+    val t = androidx.compose.animation.core.rememberInfiniteTransition(label = "card")
+    fun loop(ms: Int) = androidx.compose.animation.core.infiniteRepeatable<Float>(
+        androidx.compose.animation.core.tween(ms, easing = androidx.compose.animation.core.FastOutSlowInEasing),
+        androidx.compose.animation.core.RepeatMode.Reverse,
+    )
+    val bob by t.animateFloat(-3f, 3f, loop(1000), label = "bob")
+    val twinkle by t.animateFloat(0.25f, 1f, loop(800), label = "twinkle")
+    Box(
+        Modifier.fillMaxWidth()
+            .shadow(4.dp, RoundedCornerShape(22.dp))
+            .clip(RoundedCornerShape(22.dp))
+            .background(androidx.compose.ui.graphics.Brush.linearGradient(listOf(c.lighter(0.4f), c, c.darker(0.25f))))
+            .clickable(onClick = onOpen)
+            .padding(12.dp)
+            .testTag("promo_row"),
+    ) {
+        Text("✨", fontSize = 14.sp, modifier = Modifier.align(Alignment.BottomEnd).graphicsLayer { alpha = twinkle })
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Box(Modifier.size(62.dp), contentAlignment = Alignment.Center) {
+                Box(Modifier.size(62.dp).clip(androidx.compose.foundation.shape.CircleShape).background(Color.White.copy(alpha = 0.25f)))
+                Box(
+                    Modifier.size(50.dp)
+                        .graphicsLayer { translationY = bob * density }
+                        .shadow(6.dp, RoundedCornerShape(16.dp))
+                        .clip(RoundedCornerShape(16.dp))
+                        .background(Color.White),
+                    contentAlignment = Alignment.Center,
+                ) { Text(g.emoji, fontSize = 30.sp) }
+            }
+            Column(Modifier.weight(1f).padding(horizontal = 12.dp)) {
+                Text(g.name, maxLines = 1, style = Kid.copy(color = Color.White, fontSize = 18.sp, shadow = androidx.compose.ui.graphics.Shadow(Color.Black.copy(alpha = 0.25f), androidx.compose.ui.geometry.Offset(0f, 2f), 4f)))
+                Text(g.line, maxLines = 1, style = Kid.copy(color = Color.White.copy(alpha = 0.92f), fontSize = 13.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold))
+            }
+            Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                AdTag()
+                Text(
+                    "FREE ▶",
+                    style = Kid.copy(color = c.darker(0.35f), fontSize = 12.sp),
+                    modifier = Modifier.clip(RoundedCornerShape(50)).background(Color.White).padding(horizontal = 10.dp, vertical = 4.dp),
+                )
+            }
+        }
     }
 }
 

@@ -33,6 +33,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -183,14 +184,15 @@ private fun Shell(game: GameActivity) {
             BigButton("Close", p.primary, Modifier.fillMaxWidth(), height = 54.dp, fontSize = 20) { panel = null }
         }
         "promo" -> PopupPanel({ panel = null }) {
-            Title("Try another game!", size = 24)
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                AdTag(text = "ADVERT")
-                Text("Our other games on Google Play", style = Kid.copy(fontSize = 13.sp, color = Color(0xFF5F5F5F)), modifier = Modifier.padding(start = 8.dp))
-            }
+            Title("🎁 Try another game!", size = 26)
+            Text("Free, from the makers of ${kit.info.name}", style = Kid.copy(fontSize = 14.sp, color = Color(0xFF8A82A0), textAlign = TextAlign.Center))
             val g = remember { Promo.items(kit.activity).randomOrNull() }
-            if (g != null) PromoRow(g) { gateAction = { Store.open(kit.activity, g.pkg) } }
-            BigButton("Not now", p.primary, Modifier.fillMaxWidth(), height = 54.dp, fontSize = 20, tag = "promo_close") { panel = null }
+            if (g != null) {
+                val open = { gateAction = { Store.open(kit.activity, g.pkg) } }
+                PromoSpotlight(g) { open() }
+                BigButton("Play free", Color(g.color).darker(0.1f), Modifier.fillMaxWidth(), emoji = "▶️", height = 60.dp, fontSize = 22, tag = "promo_get") { open() }
+            }
+            Text("Not now", style = Kid.copy(fontSize = 16.sp, color = Color(0xFF8A82A0)), modifier = Modifier.clickable { panel = null }.padding(6.dp).testTag("promo_close"))
         }
         "exit" -> PopupPanel({ panel = null }) {
             Text("👋", fontSize = 56.sp)

@@ -8,6 +8,23 @@ import android.net.Uri
 import android.os.Handler
 import android.os.Looper
 import androidx.activity.compose.BackHandler
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Shadow
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -172,17 +189,23 @@ internal fun PromoLayer(activity: Activity) {
     }
 
     daily?.let { g ->
-        AlertDialog(
-            onDismissRequest = { daily = null },
-            title = { Text("Try another game!") },
-            text = {
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text("Advert · our other games on Google Play", fontSize = 12.sp, color = Color(0xFF6B6B6B))
-                    PromoItemRow(g) { daily = null; open(g) }
-                }
-            },
-            confirmButton = { TextButton(onClick = { daily = null }) { Text("Not now") } },
-        )
+        androidx.compose.ui.window.Dialog(onDismissRequest = { daily = null }) {
+            Column(
+                Modifier.fillMaxWidth().clip(RoundedCornerShape(32.dp)).background(Color.White).padding(18.dp),
+                horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                Text("🎁 Try another game!", fontSize = 24.sp, fontWeight = FontWeight.ExtraBold, color = Color(0xFF2B2140), textAlign = TextAlign.Center)
+                Text("Free, from the makers of this game", fontSize = 13.sp, color = Color(0xFF8A82A0))
+                PromoSpotlight(g) { daily = null; open(g) }
+                Box(
+                    Modifier.fillMaxWidth().height(58.dp).shadow(6.dp, RoundedCornerShape(20.dp)).clip(RoundedCornerShape(20.dp))
+                        .background(Brush.verticalGradient(listOf(lerp(Color(g.color), Color.White, 0.15f), lerp(Color(g.color), Color.Black, 0.15f))))
+                        .clickable { daily = null; open(g) },
+                    contentAlignment = Alignment.Center,
+                ) { Text("▶  Play free", fontSize = 21.sp, fontWeight = FontWeight.ExtraBold, color = Color.White) }
+                Text("Not now", fontSize = 15.sp, fontWeight = FontWeight.Bold, color = Color(0xFF8A82A0), modifier = Modifier.clickable { daily = null }.padding(6.dp))
+            }
+        }
     }
 
     gateFor?.let { pkg -> ParentGate(onPass = { gateFor = null; Promo.showList = false; Promo.store(activity, pkg) }, onCancel = { gateFor = null }) }
@@ -225,4 +248,45 @@ private fun ParentGate(onPass: () -> Unit, onCancel: () -> Unit) {
         confirmButton = { TextButton(onClick = { if (typed == (a * b).toString()) onPass() else { wrong = true; typed = "" } }) { Text("OK") } },
         dismissButton = { TextButton(onClick = onCancel) { Text("Cancel") } },
     )
+}
+
+/** The game's own colours, its icon bobbing on a glowing halo, sparkles, name and line. */
+@Composable
+private fun PromoSpotlight(g: PromoFeed.Item, onClick: () -> Unit) {
+    val c = Color(g.color)
+    val t = rememberInfiniteTransition(label = "spotlight")
+    val bob by t.animateFloat(-7f, 7f, infiniteRepeatable(tween(900, easing = FastOutSlowInEasing), RepeatMode.Reverse), label = "bob")
+    val tilt by t.animateFloat(-7f, 7f, infiniteRepeatable(tween(1400, easing = FastOutSlowInEasing), RepeatMode.Reverse), label = "tilt")
+    val glow by t.animateFloat(0.86f, 1.08f, infiniteRepeatable(tween(1100), RepeatMode.Reverse), label = "glow")
+    val twinkle by t.animateFloat(0.25f, 1f, infiniteRepeatable(tween(700), RepeatMode.Reverse), label = "twinkle")
+    Box(
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(28.dp))
+            .background(Brush.linearGradient(listOf(lerp(c, Color.White, 0.45f), c, lerp(c, Color.Black, 0.3f))))
+            .clickable(onClick = onClick).padding(horizontal = 16.dp, vertical = 18.dp),
+    ) {
+        Text("✨", fontSize = 22.sp, modifier = Modifier.align(Alignment.TopStart).graphicsLayer { alpha = twinkle })
+        Text("⭐", fontSize = 14.sp, modifier = Modifier.align(Alignment.CenterEnd).padding(end = 8.dp, bottom = 40.dp).graphicsLayer { alpha = twinkle })
+        Text("✨", fontSize = 18.sp, modifier = Modifier.align(Alignment.BottomEnd).graphicsLayer { alpha = 1.25f - twinkle })
+        Text(
+            "AD", fontSize = 11.sp, fontWeight = FontWeight.ExtraBold, color = Color(0xFF3C3C3C),
+            modifier = Modifier.align(Alignment.TopEnd).clip(RoundedCornerShape(4.dp)).background(Color(0xFFFFD54F)).padding(horizontal = 6.dp, vertical = 1.dp),
+        )
+        Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+            Box(Modifier.size(120.dp), contentAlignment = Alignment.Center) {
+                Box(Modifier.size(112.dp).graphicsLayer { scaleX = glow; scaleY = glow }.clip(CircleShape).background(Color.White.copy(alpha = 0.28f)))
+                Box(
+                    Modifier.size(90.dp).graphicsLayer { translationY = bob * density; rotationZ = tilt }
+                        .shadow(12.dp, RoundedCornerShape(26.dp)).clip(RoundedCornerShape(26.dp)).background(Color.White),
+                    contentAlignment = Alignment.Center,
+                ) { Text(g.emoji, fontSize = 54.sp) }
+            }
+            Text(g.name, fontSize = 25.sp, fontWeight = FontWeight.ExtraBold, color = Color.White, textAlign = TextAlign.Center,
+                style = TextStyle(shadow = Shadow(Color.Black.copy(alpha = 0.25f), Offset(0f, 3f), 6f)))
+            Text(g.line, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = Color.White.copy(alpha = 0.92f), textAlign = TextAlign.Center)
+            Text(
+                "FREE on Google Play", fontSize = 12.sp, fontWeight = FontWeight.ExtraBold, color = lerp(c, Color.Black, 0.35f),
+                modifier = Modifier.padding(top = 8.dp).clip(RoundedCornerShape(50)).background(Color.White).padding(horizontal = 12.dp, vertical = 4.dp),
+            )
+        }
+    }
 }

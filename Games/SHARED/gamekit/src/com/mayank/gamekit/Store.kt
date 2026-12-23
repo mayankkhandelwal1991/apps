@@ -25,7 +25,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.animation.core.animateFloat
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextAlign
@@ -147,5 +150,59 @@ internal fun MoreGamesList(selfPkg: String, onOpen: (PromoFeed.Item) -> Unit) {
             Text("More fun games are coming soon!", style = Kid.copy(fontSize = 19.sp, textAlign = TextAlign.Center), modifier = Modifier.fillMaxWidth())
         }
         others.forEach { g -> PromoRow(g) { onOpen(g) } }
+    }
+}
+
+/**
+ * The "Try another game!" spotlight: the game's own colours, its icon bobbing on a glowing halo, sparkles,
+ * name and line. A tap goes to [onOpen] (the caller puts the parental gate in front).
+ */
+@Composable
+internal fun PromoSpotlight(g: PromoFeed.Item, onOpen: () -> Unit) {
+    val c = Color(g.color)
+    val t = androidx.compose.animation.core.rememberInfiniteTransition(label = "spotlight")
+    fun loop(ms: Int) = androidx.compose.animation.core.infiniteRepeatable<Float>(
+        androidx.compose.animation.core.tween(ms, easing = androidx.compose.animation.core.FastOutSlowInEasing),
+        androidx.compose.animation.core.RepeatMode.Reverse,
+    )
+    val bob by t.animateFloat(-7f, 7f, loop(900), label = "bob")
+    val tilt by t.animateFloat(-7f, 7f, loop(1400), label = "tilt")
+    val glow by t.animateFloat(0.86f, 1.08f, loop(1100), label = "glow")
+    val twinkle by t.animateFloat(0.25f, 1f, loop(700), label = "twinkle")
+    Box(
+        Modifier.fillMaxWidth()
+            .clip(RoundedCornerShape(30.dp))
+            .background(androidx.compose.ui.graphics.Brush.linearGradient(listOf(c.lighter(0.45f), c, c.darker(0.3f))))
+            .clickable(onClick = onOpen)
+            .padding(horizontal = 16.dp, vertical = 20.dp)
+            .testTag("promo_spotlight"),
+    ) {
+        Text("✨", fontSize = 22.sp, modifier = Modifier.align(Alignment.TopStart).graphicsLayer { alpha = twinkle })
+        Text("⭐", fontSize = 16.sp, modifier = Modifier.align(Alignment.CenterStart).padding(start = 8.dp).graphicsLayer { alpha = 1.25f - twinkle })
+        Text("✨", fontSize = 18.sp, modifier = Modifier.align(Alignment.BottomEnd).graphicsLayer { alpha = 1.25f - twinkle })
+        Text("⭐", fontSize = 14.sp, modifier = Modifier.align(Alignment.CenterEnd).padding(end = 10.dp, bottom = 40.dp).graphicsLayer { alpha = twinkle })
+        AdTag(Modifier.align(Alignment.TopEnd))
+        Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+            Box(Modifier.size(128.dp), contentAlignment = Alignment.Center) {
+                Box(Modifier.size(120.dp).graphicsLayer { scaleX = glow; scaleY = glow }.clip(androidx.compose.foundation.shape.CircleShape).background(Color.White.copy(alpha = 0.28f)))
+                Box(
+                    Modifier.size(96.dp)
+                        .graphicsLayer { translationY = bob * density; rotationZ = tilt }
+                        .shadow(12.dp, RoundedCornerShape(28.dp))
+                        .clip(RoundedCornerShape(28.dp))
+                        .background(Color.White),
+                    contentAlignment = Alignment.Center,
+                ) { Text(g.emoji, fontSize = 58.sp) }
+            }
+            androidx.compose.foundation.layout.Spacer(Modifier.size(10.dp))
+            Text(g.name, style = Kid.copy(color = Color.White, fontSize = 27.sp, textAlign = TextAlign.Center, shadow = androidx.compose.ui.graphics.Shadow(Color.Black.copy(alpha = 0.25f), androidx.compose.ui.geometry.Offset(0f, 3f), 6f)))
+            Text(g.line, style = Kid.copy(color = Color.White.copy(alpha = 0.92f), fontSize = 16.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold, textAlign = TextAlign.Center))
+            androidx.compose.foundation.layout.Spacer(Modifier.size(8.dp))
+            Text(
+                "FREE on Google Play",
+                style = Kid.copy(color = c.darker(0.35f), fontSize = 13.sp),
+                modifier = Modifier.clip(RoundedCornerShape(50)).background(Color.White).padding(horizontal = 12.dp, vertical = 4.dp),
+            )
+        }
     }
 }

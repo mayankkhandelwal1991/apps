@@ -1,0 +1,3 @@
+What's new in TuitionFees 1.2.1:
+• Ad improvements
+• Small fixes

@@ -38,6 +38,8 @@ data class AdIds(
     val rewardedInterstitial: String,
     val appOpen: String,
     val native: String,
+    /** The AdMob app ID these units belong to ("" = not known). */
+    val appId: String = "",
 ) {
     /** True for Google's public test units (debug builds). */
     val isTest get() = listOf(banner, interstitial, rewarded).any { it.startsWith(TEST_ACCOUNT) }
@@ -68,6 +70,7 @@ data class AdIds(
                 rewardedInterstitial = id("rewardedInterstitial", old.rewardedInterstitial),
                 appOpen = id("appOpen", old.appOpen),
                 native = id("native", old.native),
+                appId = e.optString("appId", old.appId).trim(),
             )
         }
     }

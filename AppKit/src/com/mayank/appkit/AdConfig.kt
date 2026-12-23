@@ -35,7 +35,16 @@ internal object AdConfig {
     fun idsFor(file: JSONObject?, packageName: String, builtIn: AdIds): AdIds? {
         if (builtIn.isTest) return builtIn   // debug builds always use Google's test ads
         val entry = file?.optJSONObject("apps")?.optJSONObject(packageName.removeSuffix(".debug")) ?: return builtIn
-        return AdIds.from(entry, builtIn)
+        if (!entry.optBoolean("ads", true)) return null
+        // Ad units only serve under the AdMob app ID in this build's manifest. An entry may hold the units of
+        // two AdMob apps: the top level (older builds) and "own" (the app's own AdMob app, newer builds).
+        val own = entry.optJSONObject("own")
+        val pick = when {
+            own != null && own.optString("appId") == builtIn.appId -> own
+            builtIn.appId.isEmpty() || entry.optString("appId", builtIn.appId) == builtIn.appId -> entry
+            else -> return builtIn
+        }
+        return AdIds.from(pick, builtIn)
     }
 
     private fun download(): String {

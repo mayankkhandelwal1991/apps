@@ -53,6 +53,9 @@ val signingProps = Properties().apply {
 @Suppress("UNCHECKED_CAST")
 val appKitAds = ((groovy.json.JsonSlurper().parse(rootDir.resolve("../AppKit/ads.json")) as Map<String, Any>)["apps"]
     as Map<String, Map<String, Any>>).getValue("com.mayank.udhaaros")
+// "own" = the app's own AdMob app (app ID + units); the top level stays for builds made before it.
+@Suppress("UNCHECKED_CAST")
+val appKitBuild = (appKitAds["own"] as Map<String, Any>?) ?: appKitAds
 fun kitQuoted(s: String) = "\"" + s.replace("\\", "\\\\").replace("\"", "\\\"") + "\""
 
 android {
@@ -68,8 +71,8 @@ android {
         buildConfigField("String", "GOOGLE_WEB_CLIENT_ID", "\"$googleWebClientId\"")
         buildConfigField("boolean", "PHONE_LOGIN_ENABLED", phoneLoginEnabled.toString())
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-        manifestPlaceholders["admobAppId"] = appKitAds.getValue("appId") as String
-        buildConfigField("String", "APPKIT_ADS", kitQuoted(groovy.json.JsonOutput.toJson(appKitAds)))
+        manifestPlaceholders["admobAppId"] = appKitBuild.getValue("appId") as String
+        buildConfigField("String", "APPKIT_ADS", kitQuoted(groovy.json.JsonOutput.toJson(appKitBuild)))
         vectorDrawables { useSupportLibrary = true }
     }
 
